@@ -1,16 +1,18 @@
-# 句读
+# 句读 JuDu Reader
 
-句读是一款适用于电脑和平板的英语精读工具。先读英文，再按需查常用词义、拆句，最后看整句译文。阅读页面的左栏是英文和练习，右栏是词典或句子详解。
+## 下载最新版
 
-## 使用
+| 设备 | 下载 | 打开方式 |
+| --- | --- | --- |
+| Windows | [下载 Windows 安装版](https://github.com/lilinmadoka/judu-reader/releases/latest/download/JuDu-Windows.cmd) | 下载后双击。以后用桌面的「句读」，联网时会自动检查更新。 |
+| Mac / Windows | [下载通用离线版 ZIP](https://github.com/lilinmadoka/judu-reader/releases/latest/download/JuDu-Offline.zip) | 解压到固定文件夹，双击「打开句读.html」。 |
+| 浏览器 | [打开在线试读](https://lilinmadoka.github.io/judu-reader/) | 点击即用，可先体验。 |
 
-- **网页版** [打开句读](https://lilinmadoka.github.io/judu-reader/)。iPad 可以用 Safari 添加到主屏幕，Windows 可以用 Edge 作为应用安装。首次完整缓存后可离线阅读。联网时应用会检查更新，下载好后由你选择什么时候切换。
-- **电脑离线版** 在 [GitHub Releases](https://github.com/lilinmadoka/judu-reader/releases/latest) 下载 ZIP，完整解压后用浏览器打开 `打开句读.html`。
-- **在本机运行源码** 用 Python 3 在仓库根目录启动本地服务，然后用浏览器访问 `http://127.0.0.1:8768/`。
+公开下载附原创练习和离线词典。可以在「试卷库」导入自己的资料，学习记录保存在当前设备。
 
-```sh
-python3 -m http.server 8768 --bind 127.0.0.1
-```
+[最新版发布说明](https://github.com/lilinmadoka/judu-reader/releases/latest) · [历次版本](https://github.com/lilinmadoka/judu-reader/releases)
+
+句读用于英语精读、查词与计时复习。阅读页面的左栏是英文和练习，右栏是词典、句子详解或复习。
 
 ## 精读流程
 
@@ -18,7 +20,7 @@ python3 -m http.server 8768 --bind 127.0.0.1
 2. 点段落旁的「选句」，再点目标句子。右栏先给意群与结构，接着解释读法，完整译文在最后。
 3. 做完本篇可以查看段落译文和参考答案。读完后可标为「已精读」，试卷库会显示完成篇数。
 4. 向下读时每篇会自动记住续读位置，也可点段旁的书签手动指定。点「阅读」从续读位置接着读，侧边回形针跳到最新一处胶带。
-5. 侧边「复习」在原文旁练习本篇标记过的词。可按原文或乱序练习，作答和反馈分别计时。右栏的「全部生词」打开跨文章复习。
+5. 右栏「复习」在原文旁练习本篇标记过的单词和表达。可按原文或乱序练习，作答和反馈分别计时。
 6. 点 `Aa` 可调整正文字号、行宽和计时显示。连续五分钟无操作时，学习计时暂停。
 
 ## 导入和保存
@@ -27,7 +29,7 @@ python3 -m http.server 8768 --bind 127.0.0.1
 
 导入内容、生词、作答和进度由当前浏览器保存，各设备单独记录。通过「试卷库 → 备份和导入帮助」可以导入和导出学习记录。另存原始资料文件便于恢复。直接打开离线 HTML 时，保留同一文件路径，并使用同一浏览器读取原来的学习记录。
 
-## 构建电脑离线版
+## 从仓库源码构建离线试读版
 
 ```sh
 python3 tools/build_offline.py /tmp/judu-reader-offline.zip
