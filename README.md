@@ -5,10 +5,11 @@
 | 设备 | 下载 | 打开方式 |
 | --- | --- | --- |
 | Windows | [下载 Windows 安装版](https://github.com/lilinmadoka/judu-reader/releases/latest/download/JuDu-Windows.cmd) | 下载后双击。以后用桌面的「句读」，联网时会自动检查更新。 |
-| Mac / Windows | [下载通用离线版 ZIP](https://github.com/lilinmadoka/judu-reader/releases/latest/download/JuDu-Offline.zip) | 解压到固定文件夹，双击「打开句读.html」。 |
+| macOS | [下载 Mac 桌面版](https://github.com/lilinmadoka/judu-reader/releases/latest/download/JuDu-macOS.dmg) | 打开 DMG，把「句读」拖进「应用程序」。支持 Apple 芯片与 Intel，系统需为 macOS 13.3 或更新。 |
+| Mac / Windows 便携使用 | [下载通用离线版 ZIP](https://github.com/lilinmadoka/judu-reader/releases/latest/download/JuDu-Offline.zip) | 解压到固定文件夹，双击「打开句读.html」。 |
 | 浏览器 | [打开在线试读](https://lilinmadoka.github.io/judu-reader/) | 点击即用，可先体验。 |
 
-公开下载附原创练习和离线词典。可以在「试卷库」导入自己的资料，学习记录保存在当前设备。
+Mac 与 Windows 桌面版使用同一发布渠道，联网打开时检查程序更新。公开下载附原创练习和离线词典。可以在「试卷库」导入自己的资料，学习记录保存在当前设备。
 
 [最新版发布说明](https://github.com/lilinmadoka/judu-reader/releases/latest) · [历次版本](https://github.com/lilinmadoka/judu-reader/releases)
 
