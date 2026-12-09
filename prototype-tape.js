@@ -1,7 +1,52 @@
 "use strict";
 
-const tapeColors = ["#e9ca8a","#b8cba9","#c5a9d1","#b8c6d7","#e3adb3","#c2c594","#f2bb8e","#e6c3a0"];
+const tapeColors = ["#d875a5","#69b8a0","#a28bd7","#76afe1","#e38980","#75aa82","#8397d7","#bf82c0"];
+const tapeParts = Object.freeze({
+  noun:{label:"名词",color:"#76afe1"},
+  verb:{label:"动词",color:"#e38980"},
+  adjective:{label:"形容词",color:"#d875a5"},
+  adverb:{label:"副词",color:"#a28bd7"},
+  phrase:{label:"短语",color:"#69b8a0"},
+  other:{label:"其他或不确定",color:"#879dbd"},
+});
 let tapeGrain;
+
+function partForTape(label) {
+  const part = String(label || "").trim().toLowerCase();
+  if (/^(?:名词|专有名词|n(?:oun)?\b)/.test(part)) return "noun";
+  if (/^(?:形容词|adj(?:ective)?\b)/.test(part)) return "adjective";
+  if (/^(?:副词|adv(?:erb)?\b)/.test(part)) return "adverb";
+  if (/^(?:(?:及物|不及物|助|情态)?动词|v(?:erb|t|i)?\b)/.test(part)) return "verb";
+  return null;
+}
+
+function renderTapeStack(stack, targets, colorFor) {
+  const count = targets.length;
+  const width = count ? Math.min(17,5 + (count-1)*1.55,9 + Math.sqrt(count)*1.95) : 2;
+  const countChanged = stack.dataset.count !== String(count);
+  stack.dataset.count = count;
+  const visible = targets.slice(-6).map((target) => [markKey(target),colorFor(target)]);
+  const pattern = JSON.stringify([width,visible]);
+  if (pattern === stack.dataset.pattern) return;
+  stack.dataset.pattern = pattern;
+  stack.style.setProperty("--stack-width",width+"px");
+  const step = count > 1 ? (width-5)/Math.max(1,visible.length-1) : 0;
+  const layers = visible.map(([key,color],index) => {
+    const random = tapeRandom(key+"/edge");
+    const layer = document.createElement("i");
+    layer.style.setProperty("--offset",((visible.length-1-index)*step)+"px");
+    layer.style.setProperty("--length",(27 + random()*6)+"px");
+    layer.style.setProperty("--shift",(random()*3.5)+"px");
+    layer.style.setProperty("--nick",(16 + random()*20)+"%");
+    layer.style.setProperty("--edge-color",color);
+    return layer;
+  });
+  stack.replaceChildren(...layers);
+  if (countChanged && count && !reduceMotion.matches) {
+    stack.animate?.([{opacity:.7,transform:"translateX(1px)"},{opacity:1,transform:"none"}],
+      {duration:160,easing:"cubic-bezier(.22,1,.36,1)"});
+  }
+}
 
 function tapeSeed(key) {
   let hash = 2166136261;
@@ -109,7 +154,8 @@ function tapeLineRects(first,last) {
   const lines = [];
   for (const rect of range.getClientRects()) {
     if (rect.width < .5) continue;
-    const line = lines.find((row) => Math.abs(row.top-rect.top) < 3);
+    const line = lines.find((row) => Math.abs(row.top-rect.top) < 3 &&
+      rect.left <= row.right+22 && rect.right >= row.left-22);
     if (line) {
       line.left = Math.min(line.left,rect.left);
       line.right = Math.max(line.right,rect.right);
@@ -196,9 +242,10 @@ function createTapeLayer(layer) {
   layer.style.setProperty("--tape-grain",paperTapeGrain());
   return (targets,changedKey,peeling = false) => {
     const origin = layer.getBoundingClientRect();
-    if (!origin.width) return;
+    if (!origin.width || !layer.offsetWidth) return;
+    const scale = origin.width / layer.offsetWidth;
     const seen = new Set();
-    for (const {key,first,last} of targets) {
+    for (const {key,first,last,color} of targets) {
       tapeLineRects(first,last).forEach((rect,index) => {
         const id = key + "/" + index;
         seen.add(id);
@@ -221,7 +268,6 @@ function createTapeLayer(layer) {
           layer.append(node);
           const style = tapeShape(key,index);
           node.style.setProperty("--tape-outline",style.shape);
-          node.style.setProperty("--tape-tint",style.color);
           node.style.setProperty("--tape-opacity",style.opacity);
           node.style.setProperty("--tape-grain-position",style.grainPosition);
           node.style.setProperty("--tape-bloom",style.bloom);
@@ -229,15 +275,21 @@ function createTapeLayer(layer) {
           placements.set(id,placement);
         }
         const {node,style} = placement;
-        const textHeight = rect.bottom - rect.top;
+        const tint = color || style.color;
+        if (placement.tint !== tint) {
+          node.style.setProperty("--tape-tint",tint);
+          placement.tint = tint;
+        }
+        const textHeight = (rect.bottom - rect.top) / scale;
         const height = textHeight*1.12;
-        const width = rect.right-rect.left+style.left+style.right;
+        const width = (rect.right-rect.left) / scale + style.left + style.right;
         placement.width = width;
         placement.height = height;
         const angleLimit = Math.atan(4/width)*180/Math.PI;
         const angle = Math.max(-angleLimit,Math.min(angleLimit,style.angle));
         const layout = {
-          left:(rect.left-origin.left-style.left) + "px",top:(rect.top-origin.top-textHeight*.055) + "px",
+          left:(rect.left-origin.left) / scale - style.left + "px",
+          top:(rect.top-origin.top) / scale - textHeight*.055 + "px",
           width:width + "px",height:height + "px",
           transform:"rotate(" + angle.toFixed(2) + "deg)",
         };

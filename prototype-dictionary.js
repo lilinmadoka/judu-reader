@@ -116,6 +116,7 @@ const morphologyPrefixes = new Map([
   ["non","表示不属于或没有"],["im","否定前缀 in- 的一种拼写"],
   ["in","可表示否定"],["il","否定前缀 in- 的一种拼写"],["ir","否定前缀 in- 的一种拼写"],
   ["mis","表示做错或理解错误"],["re","表示再次或恢复"],
+  ["over","表示过多、过度"],["under","表示不足或低于"],["pre","表示在……之前"],
 ]);
 const morphologySuffixes = new Map([
   ["ness","构成名词，表示性质或状态"],["ment","常把动词变成名词，表示行为、结果或状态"],
@@ -136,7 +137,33 @@ const morphologySuffixes = new Map([
 ]);
 const supplementalFamilyLinks = new Map([
   ["helpful",[["help","derived"]]],
+  ["unhelpful",[["helpful","base"]]],
+  ["unhelpfully",[["unhelpful","base"]]],
+  ["unhelpfulness",[["unhelpful","base"]]],
+  ["unethical",[["ethical","base"]]],
+  ["ethical",[["ethic","base"]]],
   ["unethically",[["unethical","base"]]],
+  ["predictable",[["predict","base"]]],
+  ["unpredictable",[["predictable","base"]]],
+  ["unpredictability",[["unpredictable","base"]]],
+  ["prediction",[["predict","base"]]],
+  ["transportation",[["transport","base"]]],
+  ["happiness",[["happy","base"]]],["unhappiness",[["unhappy","base"]]],
+  ["unhappy",[["happy","base"]]],["carelessness",[["careless","base"]]],
+  ["careless",[["care","base"]]],
+]);
+
+// These spellings are word-specific, so no match is inferred from a shared stem alone.
+const rootsByWord = new Map([
+  ["predict",{parts:[["pre-","预先"],["dict","说，宣告"]],
+    note:"可从「预先说」联想到「预测」。词根对应拉丁语 dīcere（说）。",
+    source:"https://www.ahdictionary.com/word/indoeurop.html"}],
+  ["contradict",{parts:[["contra-","相反，对立"],["dict","说，宣告"]],
+    note:"可记成「说出相反的话」，即反驳某人，或者两种说法相矛盾。",
+    source:"https://www.ahdictionary.com/word/indoeurop.html"}],
+  ["transport",{parts:[["trans-","跨越，从一处到另一处"],["port","搬运，携带"]],
+    note:"来自拉丁语 trānsportāre，可从「搬到另一处」联想到「运输」。",
+    source:"https://logeion.org/transportare"}],
 ]);
 
 function familyLinks(word) {
@@ -185,13 +212,91 @@ function wordFormation(form,item) {
     if (!related.length) related = first.filter(([,relation]) => relation === "derived").map(([word]) => word);
     const steps = [];
     let word = head;
-    while (steps.length < 2) {
+    while (steps.length < 4) {
       const step = familyLinks(word).map(([base,relation]) => derivationStep(word,base,relation)).find(Boolean);
       if (!step) break;
       steps.push(step);
       word = step.base;
     }
-    if (steps.length) return {steps,related:related.filter((word) => !steps.some((step) => step.base === word)).slice(0,3)};
+    const root = rootsByWord.get(word);
+    if (steps.length || root) return {steps,root,rootWord:word,
+      related:related.filter((word) => !steps.some((step) => step.base === word)).slice(0,3)};
   }
   return {steps:[],related:related.slice(0,3)};
+}
+
+function dictionarySearchSpelling(form) {
+  if (!/^[a-z]{4,24}$/.test(form) || typeof OFFLINE_DICTIONARY === "undefined") return [];
+  const suggestions = new Set();
+  const entries = OFFLINE_DICTIONARY.entries;
+  const add = (word) => {
+    if (word !== form && Object.hasOwn(entries,word)) suggestions.add(word);
+  };
+  for (let i=0;i<=form.length;i++) {
+    const before = form.slice(0,i), from = form.slice(i), after = from.slice(1);
+    if (from) add(before+after);
+    if (from.length > 1) add(before+from[1]+from[0]+from.slice(2));
+    for (const letter of "abcdefghijklmnopqrstuvwxyz") {
+      add(before+letter+from);
+      if (from) add(before+letter+after);
+    }
+  }
+  return [...suggestions].sort((a,b)=>Number(CET4_WORDS.has(b))-Number(CET4_WORDS.has(a)) ||
+    a.localeCompare(b)).slice(0,5);
+}
+
+function bindDictionarySearch() {
+  const dialog = get("dictionary-search"), input = get("dictionary-search-input");
+  const status = get("dictionary-search-status"), result = get("dictionary-search-result");
+  let sourceId = "", language = "en";
+
+  function search() {
+    const text = input.value.normalize("NFKC").replace(/[–‑]/g,"-").trim()
+      .replace(/^["“‘]+|["”.,!?;:。！？；：]+$/g,"").trim();
+    result.replaceChildren();
+    if (!text) { status.textContent = "输入要查的单词或短语。"; return; }
+    const words = tokensFor(text,language);
+    const target = {text,language,materialId:sourceId,start:0,end:Math.max(0,words.length-1),dictionarySearch:true};
+    const cached = isEnglishLanguage(language) && curatedReviewWords.get(norm(text));
+    const item = dictionaryEntry(target) || (cached && {head:cached.head,senses:[[cached.pos,cached.zh,cached.en]]});
+    const online = '<a href="https://en.wiktionary.org/wiki/Special:Search?' + new URLSearchParams({search:text}) +
+      '" target="_blank" rel="noopener noreferrer">在 Wiktionary 查这个词 ↗</a>';
+    status.textContent = item ? "找到词条。" : "本地词典暂未收录。";
+    if (item) {
+      result.innerHTML = dictionaryHeading(target,item) + dictionaryDetails(target,item);
+      hydrateRelatedWords(result);
+      return;
+    }
+    const terms = words.length > 1 ? [...new Set(words.map(({text})=>text))].slice(0,10) :
+      isEnglishLanguage(language) ? dictionarySearchSpelling(norm(text)) : [];
+    const alternatives = terms.map(word=>'<button type="button" class="ghost" data-dictionary-term="' +
+      esc(word)+'">'+esc(word)+'</button>').join("");
+    result.innerHTML = relatedWordsPanel(target,{includeSelf:true}) + (terms.length ? '<p class="muted">'+(words.length > 1 ? "也可以拆开查" : "可能的拼写")+
+      '</p><div class="lookup-parts">'+alternatives+'</div>' : "") + online;
+    hydrateRelatedWords(result);
+  }
+
+  function open(target) {
+    closePeek();
+    sourceId = target?.materialId || "";
+    language = target?.language || "en";
+    input.value = target?.text || "";
+    search();
+    dialog.showModal();
+    input.select();
+  }
+
+  get("vocab-dictionary").onclick = () => open();
+  get("inspect-dictionary-search").onclick = () => open(activeLookup || {materialId:material.id,language:material.language});
+  get("inspector").addEventListener("click",event=>{
+    if (event.target.closest("[data-lookup-search]") && activeLookup && !articleReview.active()) open(activeLookup);
+  });
+  get("dictionary-search-form").addEventListener("submit",event=>{ event.preventDefault(); search(); });
+  result.addEventListener("click",event=>{
+    const button = event.target.closest("[data-dictionary-term]");
+    if (!button) return;
+    input.value = button.dataset.dictionaryTerm;
+    search();
+    input.focus();
+  });
 }

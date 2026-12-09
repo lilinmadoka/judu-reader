@@ -1,478 +1,166 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
+<meta name="judu-version" content="0.14.8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>句读 · 英语精读</title>
-<meta name="theme-color" content="#fefdfa">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<style>
-:root{color-scheme:light;--paper:#fefdfa;--outer:#f3f0ea;--side:#f6f3ef;--ink:#22262b;--ink-soft:#4b5056;--muted:#6b655e;--line:#e2ded7;--line-strong:#ccc6bd;--green:#207463;--green-deep:#0a5c4e;--pale:#dff2eb;--wash:#f3fbf8;--accent-line:#9acaba;--focus:#328c78;--tip:#183e38;--mark:#a46b32;--serif:Georgia,"Times New Roman",serif;
-  --leaf-ink:#28633c;--leaf-line:#459b61;--leaf-edge:#9cc7a6;--leaf-wash:#f4fbf5;--leaf-tint:#ddf1e1;
-  --blue-ink:#2d5883;--blue-edge:#9bbee3;--blue-wash:#f6fafe;--blue-tint:#deedfe;
-  --amber-ink:#744c0e;--amber-line:#b27923;--amber-edge:#d5b48d;--amber-wash:#fef8f1;--amber-tint:#f8e8d6;
-  --violet-ink:#61477d;--violet-edge:#c4b1dd;--violet-wash:#faf8fe;
-  --coral-ink:#804036;--coral-line:#c4685a;--coral-edge:#e1aca2;--coral-tint:#ffe4df}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--outer);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}button,input{font:inherit}a{color:var(--green)}button{cursor:pointer;color:inherit}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:3px}button:disabled{cursor:default}button[hidden],[hidden]{display:none!important}button{min-height:30px}h1,h2,h3,p{margin-top:0}h2{line-height:1.35}em{font-style:normal}::selection{background:#c1e8db}
-.muted{color:var(--muted);font-size:12px}
-.tab,.plain,.primary,.ghost{border:1px solid transparent;border-radius:6px;background:transparent;padding:5px 10px}.tab{color:var(--muted)}.tab[aria-current="page"]{background:var(--pale);color:var(--green);font-weight:600}.plain:hover,.ghost:hover{background:var(--pale)}.primary{background:var(--green);color:#fff;border-color:var(--green)}.primary:hover{background:var(--green-deep);border-color:var(--green-deep)}.ghost{border-color:var(--line);color:var(--green);background:var(--paper)}.count{margin-left:3px}
-.workspace{--gutter:14px;display:grid;grid-template-columns:minmax(0,1fr) var(--gutter) var(--aside,340px);height:100dvh;overflow:hidden}
-.reader,.inspector{overflow:auto;min-width:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}.reader{--base-reading-size:18px;background:var(--paper);scroll-padding-top:18px}
-.paper{max-width:var(--reading-width,790px);margin:auto;padding:26px clamp(34px,6vw,84px) 36px clamp(23px,4vw,54px)}.paper-head{border-bottom:1px solid var(--line);margin-bottom:20px;padding-bottom:14px}.meta{color:var(--muted);font-size:12px;margin:0 0 7px}.paper-title-row{display:flex;justify-content:space-between;align-items:center;gap:8px}.paper-title-row button{font-size:12px;color:var(--green);flex:none}.paper h1{font:700 clamp(25px,3vw,37px)/1.05 var(--serif);letter-spacing:-.015em;margin:0 0 8px}.help{color:var(--muted);font-size:12px;margin:0}.help summary{cursor:pointer;width:fit-content}.help p{margin:7px 0 0}
-.paragraph{position:relative;margin:0 0 21px}.paragraph .english{font:var(--reading-size,var(--base-reading-size))/1.87 var(--serif);overflow-wrap:break-word;margin:0}.para-actions{position:absolute;left:calc(100% + 9px);top:2px;display:flex;flex-direction:column;gap:2px;align-items:flex-start}.para-actions button{min-height:24px;border:1px solid transparent;background:transparent;color:var(--green);white-space:nowrap;font-size:11px;border-radius:5px;padding:2px 5px}.para-actions button:hover,.para-actions button[aria-pressed="true"],.para-actions button[aria-expanded="true"]{background:var(--pale);border-color:var(--line)}
-.word{cursor:help;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.word:hover,.word.current{background:var(--pale)}.word.marked{background:transparent}
-#passage{position:relative;isolation:isolate}
-#passage .paragraph{z-index:1}
-.tape-layer,.tape-print,.tape-shadow,.tape-face,.tape-lift,.tape-cast{position:absolute;pointer-events:none}
-.tape-layer{inset:0}
-.tape-placement{position:absolute}
-.tape-print,.tape-shadow{inset:0}
-.tape-face,.tape-shadow::before{clip-path:var(--tape-outline)}
-.tape-shadow{transform:translateY(1.30px);filter:blur(.70px);
-  mask-image:linear-gradient(to bottom,transparent 72%,#000 99%);opacity:.43}
-.tape-shadow::before{content:"";position:absolute;inset:0;background:#745338}
-.tape-face{inset:0;background-color:var(--tape-tint);opacity:var(--tape-opacity,.84);
-  background-image:var(--tape-grain,none),radial-gradient(ellipse at var(--tape-bloom),#fff0d58a,transparent 73%),
-    linear-gradient(174deg,#fff5e164,transparent 42%,transparent 72%,#9257373b);
-  background-position:var(--tape-grain-position,0 0),center,center;
-  background-size:80px 24px,100% 100%,100% 100%;background-repeat:repeat,no-repeat,no-repeat}
-.tape-lift,.tape-cast{left:0;top:0;bottom:0;width:26px;opacity:0;transform-origin:0 50%}
-.tape-lift{
-  clip-path:polygon(0 0,89% 2%,94% 0,99% 23%,93% 43%,100% 66%,92% 97%,0 100%);
-  background-color:var(--tape-tint);
-  background-image:linear-gradient(90deg,#57412f65 0%,transparent 19%,#fffbedb3 63%,#fff8df 93%),var(--tape-grain,none);
-  background-size:100% 100%,80px 24px;
-}
-.tape-cast{background:radial-gradient(ellipse at 37% 53%,#4f3529a8,transparent 72%);filter:blur(2px)}
-.hint-mark{color:inherit;background:var(--tape-color,#e8dec7);background:color-mix(in srgb,var(--tape-color,#e8dec7) 72%,var(--paper));padding-inline:.12em;
-  box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.paragraph .sentence{border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.sentence[data-inspected]{background:#e5ebf35e;box-shadow:inset 0 -1px 0 #7d94b4a8}
-.sentence .word[data-chunk-highlight]{background:#cbd9f0b5;box-shadow:inset 0 -2px #476282}
-::highlight(judu-chunk){background:#cbd9f0;color:#243e61;text-decoration:underline #476282}
-.picking .sentence{background:#dbe8f1a6;box-shadow:inset 0 -1px #8ba7bf;cursor:pointer}
-.picking .sentence:is(:hover,:focus-visible,:active){background:#bed4e9;box-shadow:inset 0 -2px #334f72,0 0 0 1px #5b7b9d}
-.picking .sentence:focus-visible{outline:2px solid #334f72;outline-offset:3px}
-.picking .sentence .word{cursor:inherit;background:transparent}
-.para-actions [data-pick][aria-pressed="true"]{background:#345576;border-color:#345576;color:#fff}
-.para-actions [data-pick][data-has-note]{color:#365675;border-color:#aab9ca}
-.reader:not(:has(.picking)) .word.current{box-shadow:inset 0 -2px var(--focus)}
-.reader:not(:has(.picking)) .word:active{background:#b6d9cb;transition:none}
-.paragraph-translation{margin:9px 0 0;padding:9px 0 8px 13px;border-left:2px solid var(--accent-line);color:var(--ink-soft);font-size:14px;line-height:1.75}.paragraph-translation p{margin:5px 0 0}.caption{display:block;font-size:11px;color:var(--muted);font-weight:600}
-.finish{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0 8px;border-top:1px solid var(--line)}.finish .muted{margin:0}.questions{scroll-margin-top:14px;padding-top:14px;margin-top:13px;border-top:1px solid var(--line)}.questions h2{font:700 23px var(--serif);margin:0 0 10px}.question{border:0;padding:0;margin:0 0 17px;min-width:0}.question legend{font:700 16px/1.5 var(--serif);margin:0 0 4px}.question label{display:flex;align-items:baseline;gap:7px;padding:4px 0;cursor:pointer;font:16px/1.45 var(--serif)}.question input{accent-color:var(--green);margin:0;flex:none}.reference{color:var(--green);font-size:12px}.source{padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
-.divider{cursor:col-resize;touch-action:none;background:linear-gradient(to right,var(--paper) calc(50% - 1px),var(--line) calc(50% - 1px) 50%,var(--side) 50%);position:relative;z-index:1}
-.divider:after{content:"";position:absolute;left:50%;top:47%;width:3px;height:32px;transform:translateX(-50%);background:var(--line-strong);border-radius:4px}
-.divider:is(:hover,:focus-visible,[data-dragging]):after{background:var(--green);width:5px}
-.divider[data-dragging]{background:linear-gradient(90deg,var(--paper),var(--pale),var(--side))}
-.workspace:has(.divider[data-dragging]){cursor:col-resize;user-select:none}
-.inspector{background:var(--side);padding:18px clamp(14px,2.4vw,24px) 28px}.inspect-title{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:9px;border-bottom:1px solid var(--line);margin-bottom:15px;color:var(--green);font-weight:650;font-size:13px}.inspect-title small{font-size:11px;color:var(--muted);font-weight:400}.inspector h2{font:700 25px/1.22 var(--serif);overflow-wrap:anywhere;margin:0 0 5px}.inspector .sentence-title{font-size:19px;line-height:1.55}.inspector .definition{font-weight:600;color:var(--green);font-size:15px;margin:3px 0 9px}.inspector .muted{margin:0 0 10px}.inspector h3{margin:0 0 4px;font-size:12px;color:var(--green)}.inspector section{margin:13px 0 0;padding-top:10px;border-top:1px solid var(--line)}.inspector section p{font-size:13px;margin:0 0 5px}.inspect-actions{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0;font-size:12px}.inspector .compare{font-size:13px;padding-left:9px;border-left:2px solid var(--line-strong)}.compare b{font-family:var(--serif);letter-spacing:.015em}.analysis-block ol,.analysis-block ul{margin:0;padding-left:20px;font-size:12px}.analysis-block li{margin:3px 0}.analysis-block dt{font:14px/1.4 var(--serif);margin-top:6px}.analysis-block dd{margin:0 0 4px;color:var(--muted);font-size:12px}.analysis-block dl{margin:0}
-.tooltip{position:fixed;z-index:8;background:var(--tip);color:#f3f8f6;pointer-events:none;padding:7px 11px;max-width:min(340px,calc(100vw - 16px));min-width:120px;border-radius:7px;box-shadow:0 6px 18px #0f1f1d33;font-size:13px}.tooltip b{display:block;font:700 15px/1.3 var(--serif);margin-bottom:2px}
-.toast{position:fixed;z-index:9;bottom:16px;left:50%;transform:translateX(-50%);background:var(--tip);color:#f3f8f6;padding:7px 13px;border-radius:6px;font-size:12px;pointer-events:none;max-width:calc(100vw - 25px)}
-.review{min-height:100dvh;padding:clamp(20px,6vw,64px) 16px 24px}.review-inner{margin:auto;max-width:650px}.review-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}.review-head h1{font-size:21px;margin:0}.review-card{background:var(--paper);border:1px solid var(--line);padding:clamp(18px,4vw,35px);border-radius:11px;box-shadow:0 1px 2px #2a241a0a,0 12px 32px #2a241a0d}.review-card h2{font:700 clamp(31px,6vw,48px)/1.15 var(--serif);margin:0 0 15px;overflow-wrap:anywhere}.review-card h3{font-size:16px;margin:0 0 5px}.review-tools,.rating{display:flex;gap:7px;flex-wrap:wrap}.review-hint{font:19px/1.6 var(--serif);margin:13px 0;color:var(--ink)}.review-answer{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}.review-answer p{margin:0 0 8px}.review-results{list-style:none;padding:0}.review-results li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}.review-results b{font-family:var(--serif);font-size:16px}
-@media (max-width:780px){.workspace{grid-template-columns:minmax(0,1fr) var(--gutter) var(--aside,max(228px,33vw))}.paper{padding-right:46px;padding-left:19px}.reader{--base-reading-size:17px}}
-@media (max-width:570px){.workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,68fr) minmax(0,32fr)}.divider{display:none}.inspector{border-top:1px solid var(--line);padding:12px 18px}.paper{padding-top:15px}.reader{--base-reading-size:16px}}
-
-/* Quiet section colors. Labels carry the meaning even when the colors look alike. */
-.explain {
-  --section-bg:var(--wash);
-  --section-edge:var(--accent-line);
-  --section-ink:#174941;
-  background:var(--section-bg);
-  border-inline-start:2px solid var(--section-edge);
-  border-radius:0 7px 7px 0;
-  box-shadow:0 1px 2px #3a32240d;
-}
-.explain[data-topic="usage"],.explain[data-topic="structure"] {
-  --section-bg:var(--blue-wash);--section-edge:var(--blue-edge);--section-ink:var(--blue-ink);
-}
-.explain[data-topic="confusion"] {
-  --section-bg:var(--amber-wash);--section-edge:var(--amber-edge);--section-ink:var(--amber-ink);
-}
-.explain[data-topic="morph"],.explain[data-topic="chunks"] {
-  --section-bg:var(--violet-wash);--section-edge:var(--violet-edge);--section-ink:var(--violet-ink);
-}
-.inspector section.explain,.review-answer section.explain {
-  margin:8px 0 0;
-  padding:8px 10px;
-  border-top:0;
-}
-.explain h3,.inspector .explain h3 {color:var(--section-ink);font-size:12px;margin:0 0 4px}
-.explain p:last-child,.inspector .explain p:last-child {margin-bottom:0}
-.inspector .explain .definition {color:var(--section-ink);margin:0;line-height:1.6}
-.inspector .analysis-block{--analysis-ink:#345576}
-.inspector .analysis-block .sentence-title{
-  padding-inline-start:11px;border-inline-start:2px solid #627b9b;
-  color:#263e58;font-size:clamp(16px,1.6vw,20px);line-height:1.4;margin:1px 0 14px;
-}
-.inspector .analysis-block .explain{
-  background:transparent;box-shadow:none;border-radius:0;
-  border:0;border-block-start:1px solid var(--line);padding:8px 0 3px;margin:6px 0 0;
-}
-.inspector .analysis-block .explain h3{margin-bottom:6px;letter-spacing:.055em}
-.inspector .analysis-block [data-topic="chunks"]{--section-ink:var(--analysis-ink)}
-.analysis-block .chunk-row{padding:4px 0 5px}
-.analysis-block .chunk-row+.chunk-row{border-top:1px solid #e9e3db}
-.analysis-block .chunk-row dt{margin-top:0}
-.chunk-link{
-  border:0;background:transparent;min-height:25px;padding:2px 6px;margin-inline-start:-6px;
-  text-align:start;color:var(--analysis-ink);border-radius:3px;font:inherit;
-  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#98acc6;
-}
-.chunk-link:is(:hover,[aria-pressed="true"]){background:#dde6f2;text-decoration-color:var(--analysis-ink)}
-.chunk-link[aria-pressed="true"]{box-shadow:inset 2px 0 var(--analysis-ink)}
-.word,.paragraph .sentence {transition:background-color 145ms var(--settle),box-shadow 145ms var(--settle)}
-.motion-clipping {overflow:hidden}
-.tooltip {min-width:0;padding:5px 9px;font-size:12px;line-height:1.5}
-.tooltip b {display:inline;font-size:14px;line-height:inherit;margin:0 7px 0 0}
-.spell-pair {display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 4px;color:var(--amber-ink)}
-.spell-pair b {font:700 15px/1.4 var(--serif);letter-spacing:.02em}
-.spell-difference {background:#eed3ac;border-radius:2px;padding:0 1px}
-
-[data-memory] {--memory-ink:var(--muted);--memory-wash:#eeebe5}
-[data-memory="again"] {--memory-ink:var(--coral-ink);--memory-wash:var(--coral-tint)}
-[data-memory="hinted"] {--memory-ink:var(--amber-ink);--memory-wash:var(--amber-tint)}
-[data-memory="remembered"] {--memory-ink:var(--leaf-ink);--memory-wash:var(--leaf-tint)}
-.memory-tag {
-  display:inline-flex;align-items:center;gap:5px;
-  color:var(--memory-ink);background:var(--memory-wash);
-  padding:1px 7px;border-radius:5px;font:600 11px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
-}
-.memory-tag::before {content:"";width:11px;height:5px;border-bottom:1px dotted currentColor;flex:none}
-.rating button[data-memory] {color:var(--memory-ink);background:var(--memory-wash)}
-.rating button[data-memory]:hover {border-color:var(--memory-ink)}
-.review-answer .rating {margin-top:12px}
-.review-results li {align-items:center;flex-wrap:wrap}
-.review-status-text {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.review-jump {font-size:12px;color:var(--green);min-height:26px}
-@media (prefers-reduced-motion:reduce) {
-  .word,.paragraph .sentence,.tab,.plain,.primary,.ghost {transition:none}
-}
-
-/* Floating controls give the passage the full height of the window. */
-:root {--settle:cubic-bezier(.22,1,.36,1);--float-inset:15px}
-.workspace {height:100dvh}
-.reader,.inspector {scroll-padding-bottom:74px}
-.inspector {padding-bottom:74px}
-.review {height:auto;min-height:100dvh;padding-bottom:90px}
-.study-float {
-  position:fixed;right:max(var(--float-inset),env(safe-area-inset-right));
-  bottom:max(var(--float-inset),env(safe-area-inset-bottom));
-  z-index:7;display:flex;gap:7px;align-items:center;max-width:calc(100vw - 20px);
-}
-.study-float nav,.study-clock {
-  display:flex;gap:2px;align-items:center;padding:3px;
-  background:#fefdfae8;border:1px solid var(--line);border-radius:12px;
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  box-shadow:0 1px 2px #2a241a0f,0 6px 20px #2a241a14;
-}
-.study-float .tab {white-space:nowrap;border-radius:8px}
-.study-float[data-appearance-open]{z-index:11}
-.appearance-toggle {font:700 15px/1 var(--serif);color:var(--green)}
-.appearance-toggle[aria-expanded="true"]{background:var(--pale)}
-.appearance-menu{
-  position:absolute;right:0;bottom:calc(100% + 9px);width:min(236px,calc(100vw - 24px));
-  color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:11px;
-  box-shadow:0 6px 22px #2a241a20;padding:10px 12px;font-size:13px;
-}
-.appearance-menu label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0}
-.appearance-menu select{font:inherit;color:var(--ink);max-width:120px;padding:4px 6px;background:var(--paper);
-  border:1px solid var(--line-strong);border-radius:5px}
-.appearance-menu label:last-child{border-top:1px solid var(--line);margin-top:5px;padding-top:9px}
-.appearance-menu input{accent-color:var(--green)}
-.study-clock[data-compact] .clock-dot,.study-clock[data-compact] .clock-time {display:none}
-.study-clock[data-compact] .clock-toggle{font-size:0;min-width:30px}
-.study-clock[data-compact] .clock-toggle::before{
-  content:"";width:15px;height:15px;display:block;border:1.5px solid currentColor;border-radius:50%;
-  background:linear-gradient(currentColor,currentColor) 50% 1px / 1.5px 5px no-repeat,
-    linear-gradient(currentColor,currentColor) 70% 54% / 5px 1.5px no-repeat;
-}
-.study-clock[data-compact][data-clock="running"] .clock-toggle{color:var(--green);background:var(--pale)}
-.review-float {
-  position:fixed;right:var(--float-inset);bottom:calc(var(--float-inset) + 51px);z-index:7;
-  border:1px solid var(--line);border-radius:11px;background:#fefdfae8;color:var(--green);
-  padding:5px 10px;min-height:34px;backdrop-filter:blur(12px);box-shadow:0 1px 2px #2a241a0f,0 6px 20px #2a241a14;
-}
-.review-float:hover {background:var(--pale)}
-.review-float .count {display:inline-block;min-width:1.25em;font-size:11px}
-.anchor-float {bottom:calc(var(--float-inset) + 92px);display:flex;align-items:center;gap:4px;
-  min-height:34px;padding-inline:8px;font-size:12px}
-.anchor-float:disabled {opacity:.55}
-.paper-meta-row {display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.progress-tag {color:var(--muted);font-size:11px;white-space:nowrap}
-.progress-tag[data-progress="reading"] {color:var(--blue-ink)}
-.progress-tag[data-progress="complete"],.progress-count {color:var(--green-deep);font-weight:700}
-.paper-meta-row .progress-tag {padding:0 7px;border-radius:999px;background:#eeebe5;line-height:18px}
-.paper-meta-row .progress-tag[data-progress="reading"] {background:var(--blue-tint)}
-.paper-meta-row .progress-tag[data-progress="complete"] {background:var(--pale)}
-.paper-sections .progress-tag {display:block;margin:0}
-.paper-sections [data-open] {text-align:left}
-.paper-sections .continue-tag{display:block;color:var(--green-deep);font-size:11px}
-.para-actions .resume-pin{display:grid;place-items:center;width:25px;color:#64706b}
-.resume-pin::before{
-  content:"";display:block;width:9px;height:13px;background:currentColor;
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%,0 0,20% 15%,20% 70%,50% 51%,80% 70%,80% 15%,20% 15%);
-}
-.resume-pin[data-saved]{color:var(--green-deep);background:var(--pale)}
-.resume-pin[data-saved]::before{clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
-.word.resume-target{background:#e4eee7;outline:1px solid #638e78;outline-offset:2px}
-.library-progress {font-size:13px;margin:5px 0 0}
-.anchor-target {outline:2px solid var(--focus);outline-offset:3px}
-.idle-dialog {width:min(360px,calc(100vw - 34px));border:1px solid var(--line);border-radius:15px;
-  background:var(--paper);color:var(--ink);padding:21px 22px;box-shadow:0 18px 60px #1f1a1233}
-.idle-dialog::backdrop {background:#1e1c19a8;backdrop-filter:blur(2px)}
-.idle-dialog h2 {font-size:20px;margin:0 0 7px}
-.idle-dialog p {margin-bottom:16px;color:var(--muted)}
-.idle-dialog .dialog-actions {display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.library {min-height:100dvh;padding:clamp(22px,5vw,54px) 18px 100px}
-.library-inner {width:min(760px,100%);margin:auto}
-.library h1 {margin:0 0 3px;font-size:27px}
-.library-head,.paper-item header {display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.library-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.paper-filter {width:100%;border:1px solid var(--line);border-radius:7px;background:var(--paper);padding:8px 11px;margin:12px 0 7px;color:var(--ink)}
-.paper-filter:focus-visible {outline:2px solid var(--focus);outline-offset:2px}
-.import-status {margin:0 0 10px;color:var(--green);font-size:13px;overflow-wrap:anywhere}
-.import-status:empty {display:none}
-.import-status[data-outcome="error"] {color:var(--coral-ink)}
-.transfer-tools {margin-bottom:12px;font-size:13px;color:var(--muted)}
-.transfer-tools summary {width:fit-content;cursor:pointer}
-.transfer-tools .library-actions {margin-top:8px;justify-content:flex-start}
-.prompt-dialog {width:min(660px,calc(100vw - 34px))}
-.prompt-dialog textarea {display:block;width:100%;height:min(50vh,390px);margin-bottom:12px;padding:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:13px}
-.update-panel {position:fixed;right:var(--float-inset,14px);top:var(--float-inset,14px);z-index:20;
-  padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--paper);box-shadow:var(--shadow);font-size:13px}
-.update-panel .ghost {margin-left:5px}
-.library.drop-ready .paper-filter {outline:2px dashed var(--green);outline-offset:3px}
-.paper-item {padding:14px 0;border-bottom:1px solid var(--line)}
-.paper-item h2 {font-size:16px;margin:0}
-.paper-item p {margin:6px 0 0}
-.paper-sections {display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
-.paper-sections small {font-size:10px;margin-left:5px;color:var(--muted)}
-.pdf-link {white-space:nowrap;font-size:12px}
-.word-bank {display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:2px 14px;margin:9px 0 12px;font:16px/1.42 var(--serif)}
-.choice-select {color:var(--ink);font:inherit;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:4px 7px}
-.blank {display:inline-block;white-space:nowrap;padding:0 3px;border-bottom:1px solid #97918a;color:var(--green);font:600 12px system-ui;vertical-align:baseline}
-.question-note {font-size:12px;margin:0 0 4px}
-.questions {position:relative}
-.questions > :not(.tape-layer) {position:relative}
-.question .question-choice {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:7px;font:16px/1.45 var(--serif)}
-.question .question-choice label {align-items:center}
-.question-translation {color:var(--ink-soft);margin:4px 0 7px;font:13px/1.6 var(--sans)}
-.question-translation summary {width:fit-content;cursor:pointer;color:var(--green)}
-.question-translation p,.question-translation ul {margin:3px 0 4px}
-.context-save {min-height:28px;text-decoration:underline;text-underline-offset:2px;font-size:12px;color:var(--green)}
-.lookup-parts,.review-filters {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.review-filters button[aria-pressed="true"] {border-color:var(--green);color:var(--green);background:var(--pale)}
-.review-mask {margin:12px 0;min-height:50px;width:100%;text-align:left}
-.review-mask#reveal-answer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px}
-.review-mask#reveal-answer::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 3px 3px 0}
-.review-mask#reveal-answer[aria-expanded="true"]::after{transform:rotate(225deg);margin-block:4px 0}
-.review-card{scroll-margin-top:16px}
-.review-reply{position:relative;display:flow-root}
-.review-reply .review-answer{margin-top:0;padding-top:6px}
-.review-paper-screen{
-  position:absolute;inset:0;pointer-events:none;transform-origin:right center;
-  border-inline-start:1px solid #d2bd9f;border-radius:4px;
-  background:linear-gradient(90deg,#ece0cd,#f6efe3 9%,#f9f2e7 87%,#eee2d0);
-  box-shadow:-7px 0 16px #533b2426;
-}
-.toast {bottom:62px}
-.study-clock {gap:6px;color:var(--ink-soft);padding:3px 5px 3px 9px;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.clock-dot {width:6px;height:6px;border-radius:50%;display:inline-block;background:var(--line-strong)}
-.study-clock[data-clock="running"] .clock-dot {background:var(--leaf-line)}
-.study-clock[data-clock="paused"] .clock-dot {background:var(--amber-line)}
-.clock-time {min-width:36px;text-align:center}
-.clock-toggle {padding:3px 7px;white-space:nowrap;font-size:11px}
-.tooltip {
-  --peek-nub:15px;z-index:10;transform-origin:var(--peek-nub) 0;
-  max-width:min(330px,calc(100vw - 20px));
-  background:#23433f;color:#fffdf4;border:1px solid #42655b;border-radius:5px;
-  padding:8px 11px;box-shadow:0 2px 3px #222d2818,0 8px 20px #26383125;
-}
-.tooltip::before {
-  content:"";position:absolute;left:var(--peek-nub);top:-3px;
-  width:7px;height:7px;background:inherit;transform:translateX(-50%) rotate(45deg);
-}
-.peek-senses {display:inline;overflow-wrap:anywhere}
-.peek-sense {display:inline-block;max-width:100%;vertical-align:top}
-.peek-pos {font-size:10px;margin-right:3px}
-.tooltip .peek-pos{color:#b8dace}
-.tooltip[data-compact]{padding:4px 8px;white-space:nowrap}
-.peek-dock{padding:7px 9px;margin:0 0 12px;border-inline-start:2px solid #508374;background:#e5eee8;color:#24493d;font-size:12px}
-.peek-dock b{margin-inline-end:8px;font:700 15px var(--serif)}
-.peek-dock .peek-pos{color:#386a5d}
-.lex-senses {margin:0;padding:0 0 0 20px;font-size:13px;line-height:1.5}
-.lex-senses li+li {margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
-.lex-senses .lex-pos {color:var(--green);font-size:11px;margin-right:5px}
-.lex-senses p {margin:3px 0 0;font-size:12px}
-.lex-senses .lex-example {color:var(--ink-soft);font-style:italic}
-.lex-english {margin-top:8px;font-size:12px}
-.lex-english summary {cursor:pointer;color:var(--green)}
-.lex-english ul {padding-inline-start:18px;margin:5px 0 0}
-.lex-source {display:block;margin:7px 0 0;color:var(--muted);font-size:11px}
-.formation-step+.formation-step {margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
-.formation-formula {display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
-.formation-formula b {font:700 15px/1.3 var(--serif)}
-.formation-formula .affix {color:var(--violet-ink)}
-.formation-family {margin-top:7px}
-.explain .sentence-words {margin:0;padding-left:0;list-style:none}
-.sentence-words li {margin:0 0 6px}
-.sentence-words li:last-child {margin-bottom:0}
-.sentence-words .sentence-word-head {font-weight:650;color:var(--blue-ink)}
-.sentence-words p {margin:2px 0 0}
-.sentence-more {margin-top:8px}
-.sentence-more summary {cursor:pointer;font-size:12px;color:var(--blue-ink)}
-.sentence-more[open] summary {margin-bottom:6px}
-[data-memory] {--memory-line:var(--muted)}
-[data-memory="again"] {--memory-line:var(--coral-line)}
-[data-memory="hinted"] {--memory-line:var(--amber-line)}
-[data-memory="remembered"] {--memory-line:var(--leaf-line)}
-.memory-tag::before {border-color:var(--memory-line)}
-
-.match-page {min-height:100dvh;padding:clamp(20px,5vw,58px) 13px 92px}
-.match-inner {width:min(680px,100%);margin:auto}
-.match-head {display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0 0 10px}
-.match-head h1 {font-size:22px;margin:0}
-.match-card {background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px #2a241a0a,0 12px 32px #2a241a0d;padding:clamp(12px,3vw,22px)}
-.match-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,10vw,100px)}
-.match-board {position:relative}
-.match-lines {pointer-events:none;position:absolute;inset:0}
-.match-line {position:absolute;height:2px;background:var(--green);border-radius:2px;transform-origin:left center}
-.match-list {display:grid;gap:6px;min-width:0}
-.match-list h2 {margin:0 0 1px;color:var(--muted);font-size:12px;font-weight:600}
-.match-option {
-  position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:4px;
-  text-align:left;min-height:40px;border:1px solid var(--line);border-radius:7px;background:var(--paper);padding:5px 9px;
-}
-.match-option[lang="en"] {font:600 clamp(14px,2.4vw,19px)/1.3 var(--serif);overflow-wrap:anywhere}
-.match-option:hover:enabled,.match-option[aria-pressed="true"] {border-color:#70ad99;background:var(--wash)}
-.match-option:disabled {color:var(--leaf-ink);border-color:var(--leaf-edge);background:var(--leaf-wash)}
-.match-option[data-miss] {border-color:var(--coral-line);background:var(--coral-tint)}
-.match-label {min-width:0}
-.match-check {flex:none;color:var(--leaf-ink);min-width:12px;text-align:center;font:600 13px system-ui}
-.match-feedback {margin:12px 0 8px;min-height:24px;color:var(--green);font-size:13px}
-.match-feedback[data-result="retry"] {color:var(--coral-ink)}
-.workspace[data-article-review] .inspector{
-  background:var(--wash);padding-bottom:110px;
-}
-.workspace[data-article-review] .word {cursor:text}
-.workspace[data-article-review] .word:hover:not(.article-review-highlight){background-color:transparent}
-.workspace[data-article-review] .word.article-review-highlight{
-  background:#145c4a;color:white;outline:2px solid #145c4a;outline-offset:1px;
-  box-shadow:none;text-decoration:none;
-}
-.article-review-head{
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;
-  border-bottom:1px solid var(--accent-line);padding-bottom:7px;color:var(--green-deep);font-size:13px;
-}
-.article-review-head button,.article-review-links button{font-size:12px}
-.article-review-links{display:flex;flex-wrap:wrap;gap:3px 6px}
-.article-review-controls{margin:9px 0;color:var(--green-deep);font-size:12px}
-.article-review-controls summary{cursor:pointer;width:fit-content}
-.article-review-controls[open] summary{margin-bottom:7px}
-.article-review-fields{display:grid;gap:6px;padding:7px 9px;background:var(--paper);border-radius:6px;border:1px solid var(--line)}
-.article-review-fields label{display:flex;align-items:center;justify-content:space-between;gap:5px}
-.article-review-fields :is(input,select){
-  max-width:56%;min-width:0;padding:3px;font:inherit;background:var(--paper);color:var(--ink);
-  border:1px solid var(--line-strong);border-radius:4px;
-}
-.article-review-fields input{width:57px}
-#article-review-progress,#article-review-seconds{font-variant-numeric:tabular-nums}
-.article-review-timing{margin:0 0 9px;color:var(--muted);font-size:12px}
-.article-review-timing span{display:block}
-.article-review-timing progress{display:block;width:100%;height:5px;margin-top:4px;accent-color:var(--green)}
-[data-phase="feedback"] .article-review-timing progress{accent-color:var(--blue-line)}
-.article-review-body h2{margin:0 0 9px}
-.article-review-body h2[lang="en"]{font-size:clamp(25px,3vw,38px)}
-.article-review-body h2:focus{outline:none}
-.article-review-body > p{font-size:13px;line-height:1.55;margin:0 0 9px}
-.article-review-options,.article-review-feedback{display:grid;gap:5px;text-align:left}
-.article-review-option{
-  min-height:36px;width:100%;text-align:left;font-size:14px;line-height:1.35;border-radius:6px;
-  border:1px solid var(--line);background:var(--paper);padding:6px 9px;
-}
-.article-review-option:is(:hover,:focus-visible){border-color:var(--focus);background:var(--pale)}
-.article-review-forgot{color:var(--muted);border-style:dashed;background:transparent}
-.article-review-feedback{margin:0;padding:0;list-style:none}
-.article-review-feedback li{border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:5px 8px;font-size:13px}
-.article-review-feedback li > div{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
-.article-review-feedback li b{font:700 16px var(--serif);margin-right:.42em}
-.article-review-feedback strong{font-size:10px;white-space:nowrap}
-.article-review-feedback [data-result="correct"]{background:var(--leaf-wash);border-color:var(--leaf-line);color:var(--leaf-ink)}
-.article-review-feedback [data-result="miss"]{background:var(--coral-tint);border-color:var(--coral-line);color:var(--coral-ink)}
-.article-review-gloss{font:12px/1.35 var(--serif);color:var(--ink-soft);overflow-wrap:anywhere}
-.article-review-skipped{margin-top:10px!important}
-@media(max-width:570px) {
-  .workspace[data-article-review]{grid-template-rows:minmax(0,38fr) minmax(0,62fr)}
-  .article-review-option{min-height:39px}
-}
-@media (prefers-reduced-motion:no-preference) {
-  .idle-dialog[open]::backdrop {animation:veil-in 170ms var(--settle)}
-  @keyframes veil-in {from {opacity:0} to {opacity:1}}
-  .tab,.plain,.primary,.ghost,.match-option,.para-actions button,.article-review-option {
-    transition:background-color 145ms var(--settle),border-color 145ms var(--settle),
-      color 145ms var(--settle),transform 175ms var(--settle);
-  }
-  button:is(.tab,.plain,.primary,.ghost,.match-option,.article-review-option):active:enabled,.para-actions button:active:enabled {
-    transform:scale(.975);transition-duration:85ms;
-  }
-}
-@media(max-width:570px) {
-  :root {--float-inset:8px}
-  .study-float {gap:4px}
-  .study-float .tab {padding:4px 6px;font-size:12px}
-  .inspector {padding-bottom:68px}
-  .match-option {padding-inline:6px}
-}
-@media (pointer:coarse) {
-  .workspace{--gutter:22px}
-  .chunk-link{min-height:36px}
-  .para-actions button {min-height:33px}
-  .review-float,#mark-entry {min-height:40px}
-  .anchor-float {bottom:calc(var(--float-inset) + 100px)}
-}
-</style>
+<title>句读 · 阅读与复习</title>
+<link rel="stylesheet" href="./prototype-reader.css?v=ff12b9502ec9">
+<link rel="stylesheet" href="./prototype-book-theme.css?v=cb1f4b58e215">
+<body data-study-page="home">
 <div class="study-float">
+  <button id="desktop-update-toggle" class="study-brand" type="button" aria-label="句读程序更新"
+    aria-haspopup="dialog" aria-controls="desktop-update-dialog" aria-describedby="desktop-logo-tooltip">
+    <span class="study-brand-icon" aria-hidden="true"></span><span class="study-brand-name" aria-hidden="true">句读</span>
+    <span id="desktop-logo-tooltip" class="desktop-logo-tooltip" role="tooltip">
+      <span>当前版本 <strong id="desktop-logo-current">—</strong></span>
+      <span>最新版本 <strong id="desktop-logo-latest">尚未检查</strong></span>
+    </span>
+  </button>
   <section class="study-clock" id="study-clock" data-clock="idle" aria-label="学习计时">
     <span class="clock-dot" aria-hidden="true"></span>
     <span class="clock-time" id="clock-time" role="timer" aria-label="学习时长">00:00</span>
     <button class="plain clock-toggle" id="clock-toggle" type="button">开始</button>
+    <button class="plain clock-relax" id="clock-relax" type="button" aria-haspopup="dialog" aria-controls="idle-dialog">放松</button>
   </section>
   <nav aria-label="学习页面">
-    <button class="tab" id="library-tab" type="button">试卷库</button>
-    <button class="tab" id="read-tab" type="button" aria-current="page">阅读</button>
-    <button class="tab" id="match-tab" type="button">连线</button>
+    <button class="tab" id="home-tab" type="button">首页</button>
+    <button class="tab" id="library-tab" type="button">资料库</button>
+    <button class="tab" id="read-tab" type="button">阅读</button>
+    <button class="tab" id="vocabulary-tab" type="button">词库</button>
+    <button class="tab" id="records-tab" type="button">学习记录</button>
+    <button class="tab" id="activity-grid-toggle" type="button" aria-label="打开学习记录" title="学习记录">
+      <span data-activity-grid aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
     <button class="tab appearance-toggle" id="appearance-toggle" type="button" aria-label="阅读排版" aria-controls="appearance-menu" aria-expanded="false">Aa</button>
+    <button class="tab" id="reader-settings-toggle" type="button" aria-haspopup="dialog" aria-controls="reader-settings">设置</button>
   </nav>
   <section class="appearance-menu" id="appearance-menu" aria-label="阅读排版" hidden>
-    <label for="reading-size">正文字号<select id="reading-size"><option value="default">随窗口</option><option value="16">16</option><option value="18">18</option><option value="20">20</option><option value="22">22</option></select></label>
-    <label for="reading-width">正文行宽<select id="reading-width"><option value="620">窄</option><option value="790">标准</option><option value="940">宽</option></select></label>
+    <label for="reading-folios">纸页水印<input id="reading-folios" type="checkbox" checked></label>
+    <label for="reading-size"><span id="reading-size-label">正文字号</span><select id="reading-size"><option value="default">随窗口</option><option value="16">16</option><option value="18">18</option><option value="20">20</option><option value="22">22</option></select></label>
+    <label for="reading-width"><span id="reading-width-label">正文行宽</span><select id="reading-width"><option value="620">窄</option><option value="790">标准</option><option value="940">宽</option></select></label>
+    <label for="tape-palette">贴纸颜色<select id="tape-palette"><option value="original">原来的配色</option><option value="part">按词性着色</option></select></label>
     <label for="clock-compact">收起计时<input id="clock-compact" type="checkbox"></label>
   </section>
 </div>
 <button class="tab review-float anchor-float" id="reading-anchor" type="button" disabled
   title="贴上第一张胶带后即可返回"><span aria-hidden="true">📎</span>最新贴纸</button>
-<button class="tab review-float" id="review-tab" type="button" aria-label="复习本篇" aria-controls="article-review" aria-expanded="false">复习<span class="count" id="review-count" aria-hidden="true">0</span></button>
+<div class="review-float-group">
+  <div class="tape-progress" id="tape-progress">
+    <button class="tape-progress-toggle" id="tape-progress-toggle" type="button"
+      aria-label="本篇贴纸进度" aria-controls="tape-progress-note" aria-expanded="false">
+      <span class="tape-stack" id="tape-reviewed-stack" aria-hidden="true"></span>
+      <span class="tape-stack" id="tape-new-stack" aria-hidden="true"></span>
+    </button>
+    <section class="tape-progress-note" id="tape-progress-note" aria-label="本篇贴纸进度" hidden>
+      <h2>本篇贴纸 <strong id="tape-progress-total">0</strong></h2>
+      <dl>
+        <div><dt>已复习过</dt><dd id="tape-reviewed-count">0</dd></div>
+        <div><dt>未复习</dt><dd id="tape-new-count">0</dd></div>
+      </dl>
+      <p id="tape-progress-detail" class="muted" hidden></p>
+      <p id="tape-progress-empty" class="muted">双击原文里的词，贴上第一张。</p>
+    </section>
+  </div>
+</div>
 <main>
-  <div class="workspace" id="workspace">
+  <section class="study-page study-home" id="home" aria-labelledby="home-title" hidden>
+    <div class="study-wrap">
+      <header class="study-lead"><h1 id="home-title">学习总览</h1><time id="study-today"></time></header>
+      <section class="study-daily" aria-labelledby="study-daily-title">
+        <h2 id="study-daily-title">今日已学</h2>
+        <dl class="study-daily-metrics" id="study-daily-metrics"></dl>
+        <details class="study-daily-completed" id="study-daily-completed" hidden>
+          <summary>查看今日精读篇名</summary><ul></ul>
+        </details>
+      </section>
+      <div class="study-actions">
+        <section class="study-panel study-resume" id="study-resume" aria-label="继续阅读"></section>
+        <section class="study-panel" id="study-recommendation" aria-label="建议复习"></section>
+      </div>
+      <div class="study-insights">
+        <section class="study-panel study-calendar-panel" aria-label="贡献热力图"></section>
+        <section class="study-panel study-memory-panel" aria-label="记忆趋势"></section>
+      </div>
+      <section class="study-accumulation" aria-labelledby="study-accumulation-title">
+        <h2 id="study-accumulation-title">长期积累</h2>
+        <div class="study-totals" id="study-totals"></div>
+      </section>
+    </div>
+  </section>
+  <section class="study-page" id="vocabulary" aria-labelledby="vocabulary-title" hidden>
+    <div class="study-wrap">
+      <header class="study-lead dictionary-page-header">
+        <div><h1 id="vocabulary-title">词库</h1><p id="study-vocab-count"></p></div>
+        <div class="inspect-actions"><button class="ghost" id="vocab-discrimination" type="button">易混词辨析</button>
+        <button class="ghost" id="vocab-matching" type="button">易混词连线</button>
+        <button class="primary" id="vocab-dictionary" type="button" aria-haspopup="dialog" aria-controls="dictionary-search">查词</button></div>
+      </header>
+      <section class="study-panel" aria-label="标记与掌握">
+        <div class="study-vocab-controls">
+          <div class="study-filters" id="study-vocab-filters" aria-label="词项类型"></div>
+          <input class="paper-filter" id="study-vocab-search" type="search" aria-label="搜索词库" placeholder="搜索词、短语或片段">
+        </div>
+        <div id="study-vocab-list"></div>
+        <button class="ghost" type="button" id="study-vocab-more" hidden>显示更多</button>
+      </section>
+    </div>
+  </section>
+  <section class="study-page study-records" id="records" aria-labelledby="records-title" hidden>
+    <div class="study-wrap">
+      <header class="study-lead"><h1 id="records-title">学习记录</h1><p>词次与每日活动自新版启用后开始记录</p></header>
+      <div class="study-insights">
+        <section class="study-panel study-calendar-panel" aria-label="贡献热力图"></section>
+        <section class="study-panel study-memory-panel" aria-label="记忆趋势与到期分布"></section>
+      </div>
+    </div>
+  </section>
+  <div class="workspace" id="workspace" hidden>
     <section class="reader" id="reader" aria-label="真题原文" tabindex="0">
-      <article class="paper">
+      <div class="book-viewport" id="book-viewport">
+        <div class="book-camera" id="book-camera">
+          <div class="book-stocks" id="book-stocks" aria-hidden="true"></div>
+          <div class="tape-layer book-tapes" id="book-tapes" aria-hidden="true"></div>
+          <article class="paper">
         <header class="paper-head">
-          <div class="paper-meta-row"><p class="meta" id="paper-meta"></p><span class="progress-tag" id="article-progress"></span></div>
+          <div class="paper-meta-row"><p class="meta" id="paper-meta"></p><span class="progress-tag" id="article-progress"></span><button id="article-review-badge" type="button" class="plain" hidden></button></div>
           <div class="paper-title-row"><h1 id="paper-title">Passage Two</h1><button class="plain" id="go-questions">去答题 ↓</button></div>
           <details class="help">
             <summary>怎么试用</summary>
+            <div class="help-copy">
             <p>点单词查常用义，双击贴上或揭下胶带。想拆一句时，点段落旁的「选句」，再点高亮的句子。侧边「复习」可以在原文旁练习本篇贴过胶带的词。</p>
-            <p>段边书签可以把续读位置停在这一段。「阅读」回到续读位置，回形针回到最新贴纸。Aa 调整正文字号和行宽。</p>
+            <p>段边书签可以把续读位置停在这一段。「阅读」回到续读位置，回形针回到最新贴纸。Aa 可以切换纸张、打开页边烛光和调整排版。</p>
+            </div>
           </details>
         </header>
         <div id="passage"></div>
         <div class="questions" id="questions"></div>
         <p class="source" id="source"></p>
-      </article>
+          </article>
+        </div>
+        <div class="book-corner book-corner-left" data-book-corner="left" aria-hidden="true"></div>
+        <div class="book-corner book-corner-right" data-book-corner="right" aria-hidden="true"></div>
+      </div>
+      <nav class="book-controls" id="book-controls" aria-label="书页" hidden>
+        <button type="button" id="open-book-toc">目录</button>
+        <button type="button" data-book-camera="previous" aria-label="上一页">‹</button>
+        <button type="button" data-book-camera="left" aria-pressed="true">左页</button>
+        <button type="button" data-book-camera="overview" aria-pressed="false">双页</button>
+        <button type="button" data-book-camera="right" aria-pressed="false">右页</button>
+        <button type="button" data-book-camera="next" aria-label="下一页">›</button>
+        <output id="book-folio" aria-label="本篇页码"></output>
+      </nav>
     </section>
     <div class="divider" id="divider" tabindex="0" role="separator" aria-label="调整详解栏宽度" aria-orientation="vertical"></div>
     <aside class="inspector" id="inspector" aria-label="详细解释">
+      <nav class="book-tools" aria-label="右侧工具">
+        <button type="button" class="ghost" id="book-dictionary" aria-pressed="true">字典</button>
+        <button type="button" class="ghost" id="book-recall" aria-pressed="false">复习</button>
+      </nav>
+      <nav class="inspector-switch" aria-label="右侧工具">
+        <button id="inspect-explain-tab" class="tab" type="button" aria-controls="inspector-reading" aria-pressed="true">详解</button>
+        <button id="review-tab" class="tab" type="button" aria-controls="article-review" aria-pressed="false">复习</button>
+        <button id="inspect-dictionary-search" class="tab" type="button" aria-haspopup="dialog" aria-controls="dictionary-search">查词</button>
+      </nav>
       <div id="inspector-reading">
         <header class="inspect-title"><span>详解</span><small id="inspect-kind"></small></header>
         <div class="peek-dock" id="peek-dock" role="status" hidden></div>
@@ -480,1836 +168,380 @@
       </div>
       <div id="article-review" role="region" aria-labelledby="article-review-title" hidden>
         <header class="article-review-head">
-          <div><strong id="article-review-title">篇内复习</strong> <small id="article-review-progress"></small></div>
+          <div><strong id="article-review-title">篇内复习</strong> <small id="article-review-progress"></small>
+            <small id="priority-review-source" class="priority-review-source" hidden></small>
+            <small id="review-today-count" class="review-today-summary"></small></div>
           <div class="article-review-links">
-            <button type="button" class="plain" data-article-review-action="all">全部生词</button>
+            <button type="button" class="plain" id="review-undo" data-article-review-action="undo" hidden>撤销上一张<kbd aria-hidden="true" data-shortcut="keyUndo"></kbd></button>
             <button type="button" class="plain" data-article-review-action="exit">退出复习</button>
           </div>
         </header>
-        <details class="article-review-controls" id="article-review-settings">
-          <summary>顺序与计时</summary>
-          <div class="article-review-fields">
-            <label for="article-review-order">出题顺序<select id="article-review-order"><option value="source">按原文</option><option value="shuffle">乱序</option></select></label>
-            <label for="review-answer-seconds">作答秒数<input id="review-answer-seconds" type="number" inputmode="numeric" min="1" max="120" step="1"></label>
-            <label for="review-feedback-seconds">反馈秒数<input id="review-feedback-seconds" type="number" inputmode="numeric" min="1" max="120" step="1"></label>
-          </div>
-        </details>
         <div class="article-review-timing">
           <span id="article-review-seconds" role="timer" hidden></span>
           <progress id="article-review-meter" aria-hidden="true" hidden></progress>
         </div>
         <div class="article-review-body" id="article-review-body"></div>
+        <div class="article-review-footer" id="article-review-footer" hidden></div>
+        <section class="article-review-body word-discrimination" id="word-discrimination" aria-label="易混词辨析" hidden></section>
+        <section class="match-panel" id="matching" aria-label="易混词连线" hidden>
+          <div class="match-inner">
+            <header class="match-head"><h2 tabindex="-1">易混词连线</h2><span class="muted" id="match-progress"></span></header>
+            <div class="match-card">
+              <p class="muted" id="match-help">先点左边的英文词，再点右边对应的意思。</p>
+              <div class="match-board" id="match-board" aria-describedby="match-help">
+                <div class="match-lines" id="match-lines" aria-hidden="true"></div>
+                <div class="match-columns">
+                  <div class="match-list" id="match-words"></div>
+                  <div class="match-list" id="match-meanings"></div>
+                </div>
+              </div>
+              <p class="match-feedback" id="match-feedback" role="status"></p>
+              <div class="article-review-links"><button class="ghost" id="match-next" type="button">换一组</button><button class="plain" data-article-review-action="setup" type="button">返回词库</button></div>
+            </div>
+          </div>
+        </section>
       </div>
     </aside>
   </div>
-  <section class="library" id="library" aria-label="试卷库" data-archive="./archive/" hidden>
+  <section class="library" id="library" aria-label="资料库" data-archive="./archive/" hidden>
     <div class="library-inner">
+      <nav class="book-library-tabs" id="book-library-tabs" aria-label="书架与资料" hidden>
+        <button type="button" class="ghost" data-library-view="shelf">书架</button>
+        <button type="button" class="ghost" data-library-view="archive">全部资料</button>
+      </nav>
+      <section class="bookshelf" id="bookshelf" hidden>
+        <header><h1>书架</h1><button type="button" class="primary" id="book-create">新建书籍</button></header>
+        <div class="bookshelf-list" id="bookshelf-list"></div>
+      </section>
+      <section class="book-collection" id="book-collection" hidden>
+        <header class="book-collection-head">
+          <div><h1 id="collection-title"></h1><p id="collection-subtitle"></p></div>
+          <div class="book-collection-actions">
+            <button type="button" class="ghost" id="collection-edit">编辑书籍</button>
+            <button type="button" class="primary" id="collection-resume">续读</button>
+          </div>
+        </header>
+        <button class="cover-preview book-cover" id="collection-cover" type="button"><strong></strong><span>翻开目录 →</span></button>
+        <nav class="book-directory-pages" id="collection-pages" aria-label="目录页" hidden>
+          <button class="ghost" type="button" data-directory-step="-1">上一页</button>
+          <output id="collection-folio" aria-label="目录页码"></output>
+          <button class="ghost" type="button" data-directory-step="1">下一页</button>
+        </nav>
+        <div id="collection-contents" hidden></div>
+      </section>
       <header class="library-head">
-        <div><h1>试卷库</h1><span class="muted" id="library-summary"></span><p class="library-progress" id="library-progress"></p></div>
-        <div class="library-actions">
-          <button type="button" class="ghost" id="copy-import-prompt">复制导入提示词</button>
-          <button type="button" class="primary" id="import-button">导入 JSON</button>
-          <input type="file" id="paper-upload" accept=".json,application/json" hidden>
-        </div>
+        <div><h1>资料库</h1><span class="muted" id="library-summary"></span><p class="library-progress" id="library-progress"></p></div>
       </header>
+      <section class="library-import" id="library-import" aria-labelledby="library-import-title">
+        <div class="import-dropzone" id="import-dropzone">
+          <span class="import-drop-icon" aria-hidden="true"></span>
+          <div class="import-drop-copy">
+            <h2 id="library-import-title">把资料文件拖到这里</h2>
+            <p>支持句读 JSON，一次可以放多个文件。</p>
+          </div>
+          <button type="button" class="primary" id="import-button">选择文件</button>
+          <input type="file" id="paper-upload" accept=".json,application/json" multiple hidden>
+        </div>
+        <div class="import-options">
+          <label class="import-book-choice" id="import-book-choice" hidden>导入到 <select id="import-book-into"></select></label>
+          <button type="button" class="plain" id="import-paste-toggle" aria-expanded="false" aria-controls="import-paste-panel">粘贴 JSON</button>
+          <button type="button" class="plain" id="import-help-toggle" aria-haspopup="dialog">手里只有 PDF 或照片？</button>
+        </div>
+        <form class="import-paste" id="import-paste-panel" hidden>
+          <label for="import-paste-text">把 AI 给你的 JSON 粘贴到这里</label>
+          <textarea id="import-paste-text" required spellcheck="false"></textarea>
+          <button type="submit" class="primary" id="import-paste-submit">导入粘贴内容</button>
+        </form>
+        <div class="import-feedback" id="import-feedback" hidden>
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <strong id="import-status-title"></strong><p id="import-status"></p>
+          </div>
+          <details class="import-result-details" id="import-result-details" hidden><summary>查看各文件结果</summary><ul></ul></details>
+          <div class="import-result-actions">
+            <button type="button" class="ghost" id="import-open-result" hidden>打开篇章</button>
+          </div>
+        </div>
+        <div class="import-drag-hint" id="import-drag-hint" aria-hidden="true" hidden>松开即可导入</div>
+      </section>
       <details class="transfer-tools">
-        <summary>备份和导入帮助</summary>
+        <summary>学习记录备份</summary>
         <div class="library-actions">
           <button type="button" class="ghost" id="export-backup">导出学习记录</button>
           <button type="button" class="ghost" id="import-backup">导入备份</button>
           <input type="file" id="backup-upload" accept=".json,application/json" hidden>
-          <a href="./导入说明.md" target="_blank" rel="noopener">导入说明</a>
         </div>
       </details>
-      <input class="paper-filter" type="search" id="paper-filter" aria-label="筛选真题" placeholder="按年份、套别或篇名筛选">
-      <p class="import-status" id="import-status" role="status"></p>
-      <div id="paper-list"></div>
-    </div>
-  </section>
-  <section class="review" id="review" aria-label="生词复习" hidden><div class="review-inner" id="review-body"></div></section>
-  <section class="match-page" id="matching" aria-label="易混词连线" hidden>
-    <div class="match-inner">
-      <header class="match-head"><h1>易混词连线</h1><span class="muted" id="match-progress"></span></header>
-      <div class="match-card">
-        <p class="muted" id="match-help">先点左边的英文词，再点右边对应的意思。</p>
-        <div class="match-board" id="match-board" aria-describedby="match-help">
-          <div class="match-lines" id="match-lines" aria-hidden="true"></div>
-          <div class="match-columns">
-            <div class="match-list" id="match-words"></div>
-            <div class="match-list" id="match-meanings"></div>
-          </div>
+      <section class="archive-browser" id="archive-browser" aria-label="浏览资料">
+        <div class="archive-filters">
+          <input class="paper-filter" id="paper-filter" type="search" aria-label="搜索资料" placeholder="搜索篇名、试卷或语言">
+          <label>类别 <select id="paper-category"></select></label>
+          <label id="paper-year-label">年份 <select id="paper-year"></select></label>
         </div>
-        <p class="match-feedback" id="match-feedback" role="status"></p>
-        <button class="ghost" id="match-next" type="button">换一组</button>
-      </div>
+        <div class="archive-status-filters" id="paper-progress-filters" role="group" aria-label="精读状态">
+          <button type="button" data-archive-status="" aria-pressed="true">全部进度</button>
+          <button type="button" data-archive-status="complete" aria-pressed="false"><i aria-hidden="true"></i>已精读</button>
+          <button type="button" data-archive-status="reading" aria-pressed="false"><i aria-hidden="true"></i>精读中</button>
+          <button type="button" data-archive-status="unread" aria-pressed="false"><i aria-hidden="true"></i>未精读</button>
+          <button type="button" class="plain" id="archive-clear" hidden>清除筛选</button>
+        </div>
+        <nav class="archive-pages" id="archive-pages" aria-label="资料分页">
+          <output id="archive-range" aria-live="polite"></output>
+          <div class="archive-page-actions">
+            <button type="button" class="ghost" id="archive-prev"><span aria-hidden="true">‹</span> 上一页</button>
+            <select id="archive-page" aria-label="跳到指定页"></select>
+            <button type="button" class="ghost" id="archive-next">下一页 <span aria-hidden="true">›</span></button>
+          </div>
+        </nav>
+        <div class="archive-deck" id="archive-deck" tabindex="0" role="region" aria-label="资料卡片，可用左右方向键翻页">
+          <div class="archive-grid" id="paper-list"></div>
+        </div>
+      </section>
     </div>
   </section>
 </main>
-<dialog class="idle-dialog" id="idle-dialog" aria-labelledby="idle-title" aria-describedby="idle-description">
-  <h2 id="idle-title">还在学习吗？</h2>
-  <p id="idle-description">连续 5 分钟没有操作，计时已暂停。</p>
-  <div class="dialog-actions">
-    <button class="ghost" id="idle-rest" type="button">先休息</button>
-    <button class="primary" id="idle-continue" type="button" autofocus>继续学习</button>
-  </div>
+<dialog class="idle-dialog book-edit-dialog" id="book-edit-dialog" aria-labelledby="book-edit-title">
+  <form id="book-edit-form">
+    <h2 id="book-edit-title">编辑书籍</h2>
+    <div class="book-edit-fields">
+      <label>书名<input id="edit-book-name" required maxlength="60"></label>
+      <label>副标题<input id="edit-book-subtitle" maxlength="90"></label>
+      <label>封皮<select id="edit-book-color">
+        <option value="green">墨绿</option><option value="wine">酒红</option><option value="navy">靛蓝</option><option value="brown">棕色</option>
+      </select></label>
+      <label>封面图片<input id="edit-book-image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+    </div>
+    <button type="button" class="plain" id="edit-book-remove-image" hidden>移除封面图片</button>
+    <fieldset class="book-edit-sections" id="book-edit-sections">
+      <legend>目录</legend>
+      <div class="book-section-add">
+        <input type="search" id="book-source-search" aria-label="搜索可加入的篇目" placeholder="搜索年份、套别或篇名">
+        <select id="book-source-choices" aria-label="从全部资料选篇"></select>
+        <button type="button" class="ghost" id="book-source-add">加入</button>
+      </div>
+      <ol id="book-section-order"></ol>
+    </fieldset>
+    <p role="status" id="book-edit-message" class="muted"></p>
+    <div class="dialog-actions">
+      <button type="button" class="ghost" id="book-edit-cancel">取消</button>
+      <button type="submit" class="primary" id="book-edit-save">保存书籍</button>
+    </div>
+  </form>
 </dialog>
+<dialog class="idle-dialog" id="book-import-preview" aria-labelledby="preview-import-title">
+  <form method="dialog">
+    <h2 id="preview-import-title">给新书起个名字</h2>
+    <label>书名<input id="preview-import-name" maxlength="60" required></label>
+    <p id="preview-import-summary"></p>
+    <ol id="preview-import-list"></ol>
+    <div class="dialog-actions">
+      <button class="ghost" value="cancel" formnovalidate>取消</button>
+      <button class="primary" value="import">创建并导入</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="idle-dialog reader-settings-dialog" id="reader-settings" aria-labelledby="reader-settings-title">
+  <form id="reader-settings-form">
+    <h2 id="reader-settings-title">设置</h2>
+    <fieldset>
+      <legend>词典</legend>
+      <label>查词时自动发音<input type="checkbox" name="autoPronounce"></label>
+    </fieldset>
+    <fieldset>
+      <legend>学习计时</legend>
+      <label>无操作时询问是否还在学习<input type="checkbox" name="idleEnabled" aria-controls="reader-idle-minutes"></label>
+      <label>等待多久后提醒<span class="settings-unit"><input id="reader-idle-minutes" name="idleMinutes" type="number" inputmode="numeric" required min="1" max="120"> 分钟</span></label>
+    </fieldset>
+    <fieldset>
+      <legend>单词复习</legend>
+      <label>新卡出现时播放发音<input type="checkbox" name="reviewPronounce"></label>
+      <label>全局词汇范围<select name="reviewRange">
+        <option value="all">全部标记</option><option value="cet4">四级范围</option>
+        <option value="cet6">六级范围（含四级）</option><option value="cet6extra">六级新增词</option>
+      </select></label>
+      <p class="muted">四级范围包含词表和内置真题中的普通用词，适用于篇内复习和今日复习。</p>
+      <label>复习强度<select name="reviewIntensity">
+        <option value="light">轻量</option><option value="normal">日常</option>
+        <option value="intensive">考前冲刺</option><option value="unlimited">不限张数</option><option value="custom">自定义</option>
+      </select></label>
+      <p class="muted" id="reader-limit-help"></p>
+      <div id="reader-custom-limits" hidden>
+        <label>每批巩固和新词<span class="settings-unit"><input name="reviewNewLimit" type="number" min="1" max="500" inputmode="numeric" required> 张</span></label>
+        <label>每批到期<span class="settings-unit"><input name="reviewDueLimit" type="number" min="1" max="500" inputmode="numeric" required> 张</span></label>
+        <label>每批快测<span class="settings-unit"><input name="reviewQuickLimit" type="number" min="1" max="500" inputmode="numeric" required> 张</span></label>
+      </div>
+      <label>主动巩固出题顺序<select name="order"><option value="source">按原文</option><option value="shuffle">乱序</option></select></label>
+      <details>
+        <summary>复习计时</summary>
+        <label>回想时间<span class="settings-unit"><input name="recallSeconds" type="number" inputmode="numeric" required min="1" max="120"> 秒</span></label>
+        <label>查看释义的时间<span class="settings-unit"><input name="meaningSeconds" type="number" inputmode="numeric" required min="1" max="120"> 秒</span></label>
+        <p class="muted">两段时间均可设为 1–120 秒，调整从下一阶段生效。</p>
+        <label><input name="insertDiscrimination" type="checkbox">常规复习中适量穿插易混词辨析</label>
+        <label>快测作答<span class="settings-unit"><input name="quickAnswerSeconds" type="number" inputmode="numeric" required min="1" max="120"> 秒</span></label>
+        <label>快测反馈<span class="settings-unit"><input name="quickFeedbackSeconds" type="number" inputmode="numeric" required min="1" max="120"> 秒</span></label>
+      </details>
+      <details>
+        <summary>复习快捷键</summary>
+        <p class="muted">点输入框后按字母、数字或方向键。按删除键可清空。</p>
+        <div class="shortcut-fields">
+          <label>记得<input name="keyRemember" data-review-key readonly inputmode="none"></label>
+          <label>不记得<input name="keyForgot" data-review-key readonly inputmode="none"></label>
+          <label>记对了<input name="keyCorrect" data-review-key readonly inputmode="none"></label>
+          <label>记错了<input name="keyWrong" data-review-key readonly inputmode="none"></label>
+          <label>下一张<input name="keyNext" data-review-key readonly inputmode="none"></label>
+          <label>撤销<input name="keyUndo" data-review-key readonly inputmode="none"></label>
+        </div>
+        <details>
+          <summary>选择题快捷键</summary>
+          <div class="shortcut-fields">
+            <label>选项 1<input name="keyQuick1" data-review-key readonly inputmode="none"></label>
+            <label>选项 2<input name="keyQuick2" data-review-key readonly inputmode="none"></label>
+            <label>选项 3<input name="keyQuick3" data-review-key readonly inputmode="none"></label>
+            <label>选项 4<input name="keyQuick4" data-review-key readonly inputmode="none"></label>
+            <label>不记得<input name="keyQuickForgot" data-review-key readonly inputmode="none"></label>
+          </div>
+        </details>
+      </details>
+    </fieldset>
+    <p class="muted" id="reader-settings-status" role="status"></p>
+    <div class="dialog-actions">
+      <button class="plain" id="reader-settings-defaults" type="button">恢复默认</button>
+      <button class="ghost" id="reader-settings-cancel" type="button">取消</button>
+      <button class="primary" type="submit">保存</button>
+    </div>
+  </form>
+</dialog>
+<dialog class="idle-dialog" id="idle-dialog" aria-labelledby="idle-title" aria-describedby="idle-description">
+  <div class="relax-stage" aria-hidden="true">
+    <div class="relax-panorama" id="relax-panorama"></div>
+    <canvas id="relax-view" class="relax-view" hidden></canvas>
+    <div class="idle-glass"><div id="relax-glass-reflection" class="relax-glass-reflection"></div></div>
+    <canvas id="relax-transition" class="relax-transition" hidden></canvas>
+    <div id="relax-rain-fallback" class="relax-rain-fallback" hidden>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <header class="relax-heading">
+    <button class="ghost" id="relax-motion-toggle" type="button" hidden>暂停动态</button>
+    <h2 id="idle-title">放松一下</h2>
+    <p id="idle-description"></p>
+  </header>
+  <footer class="relax-controls">
+    <div class="relax-scenes" role="group" aria-label="切换窗景">
+      <button type="button" class="plain relax-arrow" id="relax-previous" aria-label="上一处窗景" title="上一处窗景">‹</button>
+      <span id="relax-scene-name" aria-live="polite"></span>
+      <button type="button" class="plain relax-arrow" id="relax-next" aria-label="下一处窗景" title="下一处窗景">›</button>
+    </div>
+    <div class="dialog-actions">
+      <button class="ghost" id="idle-rest" type="button">先休息</button>
+      <button class="primary" id="idle-continue" type="button" autofocus>继续学习</button>
+    </div>
+  </footer>
+</dialog>
+<template id="relax-scenes">
+  <img id="relax-foliage" src="./prototype-relax-foliage.webp?v=b33aeee04771" alt="">
+  <img src="./prototype-relax-courtyard-v2.webp?v=75b410954a35" data-scene="courtyard" data-relief="VFNST0tJRj8xKCcmJiUlJC09QkNEQzszIA0MDg0MDAsLCwsNEBQVFRUVFRUVFRUUExINCAcHBwcICAgJCQkJCgxTU1JPSkdEOS4oJyYmJiYnMj9CQ0REQDswHhMRExUQCwsLCw4SFBUVFRUVFRUVFRQTEw8JBwcHBwgICAkJCw0PEFJSUVBMRj0vKignJiYnKi0zOj9BQkNDQ0A2KCQiIBYLCwsMEBMUFRUVFRUVFRUVFRQTEgwHBwcICAgICQ0RExUVUlJTU1NOQzcuKCcnJyw0Nzg7PkBBQkNDQ0A7Ni8lGg4LCw0RExQVFRUUFBUVFRUUFBMSDQgHCAgICAkLERUVFRVTU1VWVlVSSz0wLSwvOkFERENCQUFBREZHSEU/MR4UDwsMDhETFBQUFBQUFBUVFBQUExINCAgICAgICQwRFBQUFFNUVlZWVVRRSj00NTtCREVFRURCQUFESUlJSEY3IBMODRATExMUFBQUFBQUFBQUFBQTEg4JBwcICAgJCw8SExMTU1RVVVVVU1BKQjk6P0JERUZGRURDQ0VHR0dISEM3KBwgJSQaExMUFBQTExQUFBQUExMSDwoIBwcHCAsODxERERJOUVRUVFNRTEA4ODo8PkFDRUZGRUVFQ0RFREVHR0U9NDQzLyAUExMTExMTFBQUFBMTEhIQDAgHBwcIDRAPDw8QEkdLUVNSUUpDOi8wMjE1Oz9DREVFRUNAQkJBQkRFRUM+NikoIBUSExMTExMUFBQUExMSEhANCggHCAsODg0NDhAUQkVNUVFQRzczLSsrKy0yNjs+QEI/PT4/Pj9BQkNDQj83IBkYFBMTExMTExMUFBQTEhIREA4LCQgLDQwLCwwaKChAQUlOTk9MPzIrKiopKisuMzg7PTg2Ojk5PUBAQUFAPzokFRQUFhYWFRMTExQUFBISEREQDgwLCQkJCQkKDipLT0FES09QUUs/MSopKSkpKiwyNjY3MzQzMTU6PD09PT08OzEjGhgYGBgXFhUTExMTEhEREQ8NDAsJCAgJCQwjQltkUVVbXmJgWEk6MCsrKyorLDE1NDUzMi8xMC4zOTg0MzY4Ny4fGRkZGRgXFxQTExMSEBAQDw0MDAoICAkJFDJSYmNvcHBwcW5pYVZIPDUxLy8vMjQ1NTUyMTIrJCUuMi4nJikqKCIcGRoaGRcWFBMTExEQEBAPDQwMCgkJCQkSMlVcWYSCfHd1c25nYVxTSDs1MzIzNjY3NTMzMCwoIiMrLysiGxobHRsZGRoaGRYTEhISEA8PDw4NDAsLDBARERcsPD5DjYqDfXp3c21mYFxWSTs1NDU3Nzk1NDIuLSwnIyQoKSYeGBcXGBgZGRkZFxIREhEPDw8ODQwNDhAYHh8gJScnMDyWk42IhYF7dGxkX1tUSDw2NTc6OTY1MC4tLCsoJiUiHxwXFxcXGBgXFRYXEhAQEA4ODg0MDBAXGyEkJSgqLTVASJyalpGOioN8dW1mYVxZUklAOj08NzMvLi0sLCsqKSIaFxYWFxcYGBYSERUTEA4ODQ0NDAwOExkfIiUnKi0wPlBXnJuZlJCMh4J9eXNtaWdmYllOSUQ4MC8uLSwsKyopJBsXFxcXFxcXFhMQEBAODQ0MDAwMCw0QFRwdHyYqLjVJV1qdnJiVkY2Jg397dnJuamlmYltVTj4yMC8uLSwsKikmHxkYGBgYFxUUExEPDg4NDQ0MCwsLDBMdIR0YISouOUlSVZ6cmZWRjYmEgHt3cm5raWdjXVdTRTYzMTAvLS0rKSglHxsaGhkXFBIREA8ODg4NDQwLCwsNFyEiHxogLDA2P0VJn52alpKOioWBfHdzbmtpZ2NeWVRIPDk3NTMxMC4uMCskHxwbGhkWExEQDw4ODg0NDAsLDBMcHh8eICkxNDY5PUGgnpqWk4+LhoF8eHRwbGlmY19aVUpBPjw7Ojk5ODo5LiYhHRwbGhkXFRMSEQ8ODQ0MCwsMFRoYFxkkMTQ2ODtAQqGfm5eUkIyHgn15dXFtamdjX1tWTUVBPz9AQEBBQTw1MCkhHRwbGhgXFhUUEhAPDQwLCwsRHCEkKjI4OTo8QERGoqCcmJWRjYiDf3p2cm5raGNfXVlTTUhDQUJDREVDQD06NS0kHhsaGRgXFhUTERAODAwLDBYsODw/QUNERkdJSkujoJ2ZlZKOiYSAe3Zyb2xoY2BeXFpWTUZDQkNERURCQDw5NS0jHh4dGhgXFRQSERERDw4TJDU7PkJERklMTk9SVaWinpqWk4+KhYF8d3NwbGllYmFhYF5XUExHREVFRENBPzw4MysmJiEbGRcWFRQTFR0eGyQyOT1BRklKTE1PUllcp6SgnJiTkIuGgn15dXFtamdlY2NjYV1ZVE1IRUVFREJAPjs3Mi4sJiAdGxoaGRofKS4tMTg8QEVKTU9PT1BVXF6opqGemZWQjIeCfnp3c29raWhmZWRjYV9ZUktJSEZFQ0E/PTk0MS8sKSUiISAgIywyNTg8P0BDSU1QUVFQUlhcXqmnop6alpGMiIOAfHl2c3BubGlnZmVkY2BYUU5NSkdFQj89Ojc0MS8tKykoKCcrMzc4PUJEREhMT1FSUlJUWV1eqqejn5uXko2IhIF9enh3dXNwamdoZmRiYV1XU1FOTElFQj88Ojc1MzIxMTAwLzI3OjxAQ0RGS05QUVJSU1ZaXV+rqKOgnJiUjYmGgn57enl3dXJsZmVkYmFgXlpWUlBOTUpHRUJAPj08Ozs6Ojo6Ozw+QUNFRkhLTVBRVVlbXV9hYquopKCdmZWOioaDf3x6eXd1cm5qZmRiYWBeXFlVVFJQTkxLSUhHRURERENDQ0NEREVGR0hJS01OUFNcYmRmZ2lqq6ikoZ2ZlY+Kh4OAfnt5d3VzcW5raGZlY2FgXlxaWVdWVVRTUlFQT05NTU1NTU1NTk5PT1BRUlNVWWBlZ2lrbW6rqaWhnZqVj4uHhIKAfXt5eHZ1dHJvbWtpaGdmZGNhYF9fXl5eXVxbWllYWFdXV1dXV1dYWFhZW11fYmVoamttbquppaGdmZWQjIqHhYOBgH59e3p5d3V0cnFwb25tbGtqamloaGhoZ2ZlZGNiYWFgYGBgYGFhYWJjZGVnaGpsbW9wq6mmop6alpKQjoyKiIeGhYSCgYB+fXx7eXh4d3Z1dXR0c3NycXBwb25tbWxsa2tqampqamtra2xtbm9vcHFzdHWrqaakoJyZl5WTkpCPjo2Mi4qJiIeGhYSDgoGBgH9/fn5+fX18e3l4eHh3d3d2dnZ1dXV1dXV1dnZ2d3h4eXp8fK2rqaekoqCenZyamZiXl5aVlJOTkpGQj46OjYyMi4uKiYmIiIeHhoWEhIODgoKCgoGBgYGBgYGCgoKCgoODhIWGsbCurKupqKalpKOioaCgn56dnZybm5qZmJiXl5aWlZSUk5KSkZCQkI+OjY2NjIyMjIyMjIyMjIyNjY6Ojo6Oj4+3t7W0s7Kxr66urayrqqmoqKempqWkpKOioqGhoKCfn56enZ2cm5qZmZmYmJeXl5aWlpaWlpaWlpeYmpqampqZmb++vr28u7q5uLe2trW0tLOysrGwr6+ura2sq6uqqqmpqKiop6elpKSjo6KioqKhoaGgoKCgoKCgoKGjo6SkpKSkyMfHxsXExMPCwcDAv76+vb29vLu6ubm4t7e2trW1tLOzs7KxsbCvrq2tra2trKysq6urq6qqqqqqq6urrKysrKzR0NDPz87OzczLysrJyMjHx8fGxcXEw8PCwsHBwL+/vr6+vb28u7q5uLi4uLe3t7e2tra2tra2tra1tbW1tbW1tdra2dnZ2NfW1tXU09PS0tHR0NDPz87NzczMy8vKysnIyMjHx8bFxcTDw8LCwsLCwcHBwcHBwcHBwcDAwL+/v7++5eTk5OPj4uHh4N/e3d3c3Nzb29rZ2djY19fW1tXU1NPT0tLS0dDQz87Ozs7Nzc3Nzc3Nzc3NzMzMy8vKysrJycnu7u3t7Ozr6urp6Ofn5ubl5eTk4+Pi4uHh4ODf3t7d3Nzb29va2tnY2NfX19fW1tbW1tbW1tbV1dXU1NPT09LS0ff29vX19PTz8/Lx8fDv7+7u7e3t7Ozr6urp6ejo5+bm5eTk4+Pj4uHh4ODg4N/f39/f39/f3t7e3t3d3Nzb29ra+/v6+vr5+fj49/b19fT08/Py8vLx8fDv7+7u7u3s7Ovq6eno6Ofn5ubl5eXl5OTk5OTk5OTj4+Pi4uHh4eDg398=" data-title="雨后庭院" alt="">
+  <img src="./prototype-relax-mountain.webp?v=3134cc474167" data-scene="mountain" data-relief="wrOrrY90RgYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAup5oS0IuBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIx/YyMJCwsFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXDYXCwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkEwEAAAAAAxIOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB0YHw8AAAAgMA8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfXFVKyw3Q1k9CgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4spV9i5ObYB4HAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALa1tLOtkXQ/CQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAs5qRnnVOPxgGAAECAgICAgEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQGwbTtOKhgmCAECBAUFBAQEBAMCAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEDBHpKDQYEBQcDBAYHBwcGBgYGBQQCAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECBAgLJx0FAAEEBgcHCAgHBwcHBgYGBQQDAgIBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAwUJDQ8GCAQJFRAICAgICAcHBwcHBgYGBQQEAwIBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQMHCw0PEAAAAiQzFAkJCAgICAgIBwcHBgYFBQQEAwMCAgEBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABBgwODxAQAAAVRj8XCgkJCAgICAgIBwcHBgYFBQQEBAMDAgIBAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQUKDg8PEBECGFZ1ShkLCgkJCAgICAgHBwcHBgYGBQUFBAQDAwICAgEBAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFCg0ODxAREWB7mHUwDQwLCgkJCQgICAgHBwcHBwYGBgYGBQQDAwMCAgICAQEAAAAAAAAAAAAAAAAAAAAAAAAAAwkNDg8PEBESwL+oZiIPDgwLCgkJCQgICAgHBwcHBwYGBgYGBQUEAwMDAgICAgEBAAAAAAAAAAAAAAAAAAAAAQQJDA0ODxAREhK/vaeEZk4vDwsKCgkJCQgICAgHBwcHBgYGBgYGBQUEBAMDAwMCAgIBAQEBAAAAAAAAAAEBAQMFCQwNDg8QEBESE6SUhoZ6UygOCwoKCQkJCQgICAgHBwcHBgYGBgYFBQUFBAQEAwMDAgICAgEBAQEBAQEBAQICBQoMDA0ODxAREhMToYZkQi8fDgwLCgoKCQkJCQgICAcHBwcHBgYGBgYFBQUFBAQEBAMDAwICAgICAgICAgICAwQICwwNDg4PEBESExO4r51yQyIQDAsLCgoJCQkJCAgIBwcHBwcHBgYGBgUFBQUEBAQEBAMDAwMDAgICAgIDAwUGCAoLDA0ODxAREhMTFJqJgnRIHxENDAsKCgoJCQkICAgIBwcHBwcGBgYGBQUFBQUEBAQEBAMDAwMDAwMDBAUGCAkKCwwNDQ4PEBESExQUnn9EOSkQDw4NDAwLCgoJCQkICAgHBwcHBgYGBgYFBQUFBQQEBAQEBAMDAwMEBAUHCAgJCgoLDA0ODxAREhMTFBW4p4NiKhEQDw4ODQwMCwoJCQgICAgHBwcHBgYGBgUFBQUFBAQEBAQEBAQEBAUGBwgICQkKCwwMDQ4PEBESExQUFb29rWslEhEPDw4QDw0MDAsKCQgICAcHBwcGBgYGBQUFBQUEBAQEBAQEBAQFBgcICAgJCQoLDA0ODxAREhMTFBUVwal6ORUTICISJDAbDQ0NDAsKCQgICAcHBwYGBgYGBQUFBQUEBAQEBAQFBQYHCAgICQkKCgsNDg8QERESExQUFRXLn2RSX2JnWFJnWScODg0MDAsKCQgIBwcHBgYGBgYFBQUFBQUFBAQEBQUFBgcICAgJCgoLDA0ODxAREhITFBQVFd3KsbDCw7SMkXA1GA8ODQ0MDAsKCQgIBwcHBgYGBgYFBQUFBQUFBQUFBQYHBwgICQkKCgsNDg4PEBESExMUFBUV4t3X1NHOyH5pThcPDw4NDQ0MCwsJCAgIBwcHBwcGBgYGBQUFBQUFBQUFBgcHCAgJCQoKCwwNDg8QERITExQUFRbf3dfSzcrKnGMvEhAPDg4NDQ0MCwsKCQkJCQkICAgICAgHBwcHBwcHBwgICAkJCgoKCwsMDQ4ODxAREhMUFBUVFtzb1MerkZyNYyoTEhEQDw4ODg0NDAwLCwsLCwsLCgoKCgoKCgoKCgoKCgsLCwwMDA0NDg4PEBAREhMTFBUVFRYW2dbNmW9OQDIhGhgVEhEQEBAPDw8ODg4ODg4NDQ0NDQ0NDQ0NDQ0NDQ0ODg4PDw8QEBARERISExMUFRUWFhcXFxjd18SCcF8tHBkuRiwUExISEhIREREREBAQEBAQEBAQEBAQEBAQEBARERERERISEhMTFBQUFRUVFhYXGBgYGRkZGuHe0bizklUlJElULxYVFRQUFBQUExMTExMTExMTExMTExMTExMTFBQUFBQVFRUWFhYXFxcYGBgZGRoaGxsbGxwc29zc2MSDQiVJZjweGRgYFxYWFhYWFhYWFhYWFhYWFhYWFhYWFhcXFxcXFxgYGBkZGRoaGhsbGxwcHB0dHh4eHh/g3trPm00vToV4RSgiJysjGRkZGRgYGBgYGBgYGBgZGRkZGRkZGRoaGhoaGxsbHBwcHR0dHR4eHh8fICAgICEhIfLu5tGjfoWqvJlfLzNYXzYcHBsbGxsbGxsbGxsbGxwcHBwcHBwdHR0dHR4eHh8fHyAgICAhISEiIiIjIyMkJCQk8fDq28vHxsS7jk5Hb3RVMh8fHh4eHh0dHR0eHh4eHh4eHx8fHx8gICAgISEhIiIiIyMjIyMkJCUlJSYmJiYmJyfn5uPb0crFvqhzaZObfkEiJSYjICAgICAgICAgISEhISEhIiIiIiIjIyMkJCQlJSUmJiYmJicnJygoKCkpKSkpKubm5uTg1si8sqW4xZRlPigwMyskIyMjIyIiIyMjIyQkJCQkJSUlJSYmJicnKCgoKCkpKSkqKioqKysrKyssLCws9PLv7u/r4NbU2NrJjEMrLjU4MSkmJScnJSUlJSYmJicnJycoKCgpKSkqKiorKyssLCwsLS0tLS4uLi4uLi4vLy/59vPx8vPw6uDZ1smBOzE1OTczLS4wMS4oKCgoKCkpKSoqKiorKywsLC0tLi4uLy8vLzAwMDAxMTExMTExMTExMvr39fX09fPr3M3Fun1ERFtfTVBVV00+OS4qKisrKywsLC0tLS4uLy8wMDAxMTEyMjIzMzMzNDQ0NDQ0NDQ0NDQ0+vn49/X19O3dyLqnioKTp6qfoIVdT0lHOS4tLi4uLy8wMDEyMTIyMjMzNDQ1NTU2NjY2Nzc3Nzc4ODg4ODg4ODj6+fn39vf17eHUy8C6wMTGx8a1ckFDS01DNTAxMzMyMjM1OTg1NTU1NjY3Nzg4ODk5OTk6Ojo6Ozs7Ozs7Ozs7O/f3+Pj4+Pfw597W09PPxsG8qIZbQ0dNT0pAODY6OTY2NztAPzk3ODg5OTo6Ojs7Ozw8PD09PT4+Pj4+Pj4+Pj4+9fX19/n49/Hq4tfT09HHuquIYE5GSU5QTEY+Oz48Ojk7PkJDPDk5Ojo7Ozw8PD09PT4+Pj8/Pz9AQEBAQEBAQEA=" data-title="山间晨雾" alt="">
+  <img src="./prototype-relax-lighthouse.webp?v=12aaa82acf9a" data-scene="lighthouse" data-relief="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgUCAAAAAAAAAAAAAAAAAQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACBQMAAAAAAAAAAQIDBggKDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIGBAEAAAABAwUICw0PERMUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwcJBwYGBwkMDhAREhMUFBUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQECBAYICwwMDQ4ODxAQERITFBQVFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgQGBggKDAwNDQ4ODw8QERESExQVFhcYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQECAwQGCAkKCwsMDQ0ODw8QEBESExQVFRYXGBkAAAAAAAAAAAAAAAAAAAAAAAAAAQEBAQEBAQEBAQEBAQECAgMEBQYHCAgJCQoLCwwNDg4PEBAREhMTFBUWFxgZGQEBAQEBAgICAgICAwMDAwMEBAQEBAQEBAUFBQUFBQYGBgcICAkKCgoLCwwMDQ0ODw8QEBEREhMUFBUWFhcYGBkaBAQFBQYGBwcHCAgICQkJCgoKCgsLCwsLDAwMDAwMDQ0ODg8PEBARERESEhMTFBQUFRUWFhcXGBgZGRkaGhsbHBwJCgwMDQ4ODxAQEBERERISExMTFBQUFBQVFRUVFRUVFhYXFxgYGBkZGhoaGxscHB0dHR4eHx8gICAgISEhIiIjIyEqMCgdFhYXFxgYGRkZGhobGxscHBwcHR0dHR0dHR4eHh8fHyAgISEhIiIiIyMkJCUlJiYnJycoKCgoKSkpKSoqR01RS0AyJB8fICAhISIiIiMjIyQkJCUlJSUlJiYmJicnJycoKCkpKSoqKisrLCwtLS4uLy8vMDAwMDExMTEyMjJVVlZWVE0+MCooKS4xLysrKyssLCwtLS0tLi4uLy8vMDAwMTExMjIyMzMzNDQ0NTU2Njc3ODg5OTk5Ojo6Ojo7O1hYWFdWVFBIPDQ4Q0pIQjkzMzQ0NDQ1NTU2Njc3ODg5OTo6Ozs7Ozs8PDw8PT0+Pj4/QEBBQUJCQkJCQkNDQ0NDaGpubWZcVlRPSU5XWFdXTkI9PDw8PT9APz4/P0BBQUFCQkNDRERERERERUVFRkZHR0dISUlJSkpKS0tLS0tLTEyFiY+QioB0Zl1bYmppZGBcVVBNSEZKUFFPTUtJSUlKSkpKS0tLS0xMTExNTU1OTk9PUFFRUVJSUlNTU1NTVFRUVJmbnp+goJ2Sg3ZydXZ1cGljYF5ZVllcXFtaWFZTU1NTU1RUVFVVVVVVVlZXV1hYWVlaWltbW1xcXFxcXF1dXV1dpKSmpqanpqajmIh7eHh4dG1nZGJhYmJiYWBfXl1cXFxcXV1dXV5eXl5fX19gYGFhYmNjY2RkZGRlZWVlZWVlZWarq6ysrKurqqqnn4x9enl4dW9rampqamppaGhnZmZmZmZmZ2dnZ2hoaGhpaWpqa2tsbGxtbW1tbW5ubm5ubm5ubq+vsLCwsK+uraynmYZ+fXuAhYeJhX93c3JycXFwcHFycnJycnJzdHR1dXV1dXV2dnZ3d3d3d3d3d3d3d3d3d3d3uLazs7OzsrGwrqqfjoWFjpykqKuoopyVjoiDfnp6ent7fHx9fX1+fn9/f39/f39/gICAgYGBgYGBgYGBgYGBgIDIxL67ubm3tbKwraedk5WlsLKys7O0uLu4s6uhlYmDgoOEhIWGhoeHh4eHh4eHh4eHiIiIiYmJioqKioqJiYmJidXTzsnGw8C9urWysKukp7Cztba3t7rBx8zOy8S6raOYkI2Njo+PkJCPj4+Oj4+Pj4+QkJCRkZGRkZGRkZGRkJCQ3dzZ19XSz8vIw8DDxMC+v8DAvrzCy9HW2NjW0s3JxbyvpJ2bm5ubm5qamZiYmJiYmJiZmZmZmpqampmZmZmYmJjn5eHf3d3c2tjW2N/j4dza2dnW1Nrh5ejm49/a1dHOysK4rqelpaWkpKOjoqKioaGhoaGhoaGioqKioaGgoKCfn/Ty7+vp5+bn5+js7/Dw7+7s6+vs7u/x8fHv6+Xe2NTQy7+3sq+ura2sq6urq6urq6urq6urq6qqqqmpqaiop6en+vn29PLv7O3u7/Hz9fb29fPy8vLz9PT09PPw7OXd2NPPw7q3tLOysbCwsLCwsLCxsbGxsrGxsK+urq2trKyrq6s=" data-title="夜海灯塔" alt="">
+</template>
 <dialog class="idle-dialog prompt-dialog" id="prompt-dialog" aria-labelledby="prompt-title">
-  <h2 id="prompt-title">导入提示词</h2>
-  <p>复制下方文字，和照片、PDF 或讲义一起发给网页端 GPT。</p>
-  <textarea id="prompt-text" readonly aria-label="导入提示词"></textarea>
+  <h2 id="prompt-title">把 PDF 或照片转成句读资料</h2>
+  <ol class="import-help-steps">
+    <li>复制提示词，连同原资料发给能读附件的 AI。</li>
+    <li>把 AI 生成的 JSON 文件拖回句读，也可以直接粘贴它给出的 JSON。</li>
+  </ol>
+  <label>资料类型 <select id="import-format">
+    <option value="generic">通用阅读 · 各语言</option>
+    <option value="ielts">雅思阅读</option>
+    <option value="cet4">四级真题</option>
+  </select></label>
+  <details class="import-prompt-preview"><summary>查看完整提示词</summary>
+    <textarea id="prompt-text" readonly aria-label="导入提示词"></textarea>
+  </details>
+  <p id="import-copy-status" class="muted" role="status"></p>
   <form method="dialog" class="dialog-actions">
+    <button type="button" class="ghost" id="download-import-example">下载示例文件</button>
+    <button type="button" class="primary" id="copy-import-prompt">复制提示词</button>
     <button type="submit" class="ghost">关闭</button>
   </form>
 </dialog>
+<dialog id="dictionary-search" class="idle-dialog dictionary-search-dialog" aria-labelledby="dictionary-search-title">
+  <div class="dictionary-search-header">
+    <h2 id="dictionary-search-title">查词</h2>
+    <form method="dialog"><button type="submit" class="plain">关闭</button></form>
+  </div>
+  <form id="dictionary-search-form">
+    <input id="dictionary-search-input" class="paper-filter" type="search" maxlength="160" required
+      aria-label="要查的单词或短语" placeholder="输入单词、词形或短语" autocomplete="off" spellcheck="false" autofocus>
+    <button type="submit" class="primary">查询</button>
+  </form>
+  <p id="dictionary-search-status" class="muted" role="status"></p>
+  <div id="dictionary-search-result"></div>
+</dialog>
+<dialog id="desktop-update-dialog" class="idle-dialog desktop-update-dialog" aria-labelledby="desktop-update-title">
+  <h2 id="desktop-update-title">程序更新</h2>
+  <p id="desktop-update-version" class="muted"></p>
+  <p id="desktop-update-message" role="status"></p>
+  <progress id="desktop-update-progress" aria-label="下载进度" max="100" hidden></progress>
+  <p id="desktop-update-time" class="muted"></p>
+  <form method="dialog" class="dialog-actions">
+    <a class="plain" href="https://github.com/lilinmadoka/judu-reader/releases/latest" target="_blank" rel="noopener">最新版下载 ↗</a>
+    <button id="desktop-update-action" class="primary" type="button" hidden></button>
+    <button class="ghost" type="submit">关闭</button>
+  </form>
+</dialog>
+<div id="peek" class="tooltip" role="status" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<!-- pwa-update:start -->
 <aside id="web-update" class="update-panel" aria-label="应用更新" hidden>
   <span role="status">新版已下载</span>
   <button type="button" class="ghost" id="apply-web-update">现在更新</button>
   <button type="button" class="plain" id="dismiss-web-update">稍后</button>
 </aside>
-<div id="peek" class="tooltip" role="status" hidden></div>
-<div id="toast" class="toast" role="status" hidden></div>
+<!-- pwa-update:end -->
+<script src="prototype-desktop-update.js?v=9e767b59a822"></script>
 <script type="application/json" id="material">
 {}
 </script>
 <script type="application/json" id="dictionary-data">
 {"words": {}, "wordForms": {}, "phrases": {}, "phraseForms": {}}
 </script>
-<script src="prototype-library-data.js"></script>
-<script src="prototype-library.js"></script>
-<script src="prototype-transfer.js"></script>
-<script src="prototype-dictionary-data.js"></script>
-<script src="prototype-cet4-data.js"></script>
-<script src="prototype-word-family.js"></script>
-<script src="prototype-dictionary.js"></script>
-<script src="prototype-motion.js"></script>
-<script src="prototype-tape.js"></script>
-<script src="prototype-study-clock.js"></script>
-<script src="prototype-article-review.js"></script>
-<script>
-"use strict";
+<script src="prototype-library-data.js?v=0359567bc2b5"></script>
+<script src="prototype-library.js?v=493f48a53b27"></script>
+<script src="prototype-library-view.js?v=0481db956b60"></script>
+<script src="prototype-reader-settings.js?v=047762f40e3a"></script>
+<script src="prototype-transfer.js?v=5d2fc1ab2bc4"></script>
+<script src="prototype-import-panel.js?v=71f1f50c29c3"></script>
+<script src="prototype-dictionary-data.js?v=c392bddd29e5"></script>
+<script src="prototype-cet4-data.js?v=8eb281115634"></script>
+<script src="prototype-exam-vocabulary.js?v=1b2d2352b490"></script>
+<script src="prototype-word-family.js?v=94f6d6a16c6c"></script>
+<script src="prototype-dictionary.js?v=5c0666066a33"></script>
+<script src="prototype-motion.js?v=b12106cf8ba8"></script>
+<script src="prototype-tape.js?v=ed81fce8cda0"></script>
+<script src="prototype-folios.js?v=a853a7e33cd9"></script>
+<script src="prototype-pronunciation.js?v=2aeeff6ffbe2"></script>
+<script src="prototype-relax-scene.js?v=d737aa8d67bc"></script>
+<script src="prototype-relax-view.js?v=49831022f0ac"></script>
+<script src="prototype-relax-rain.js?v=c9a42ebb148e"></script>
+<script src="prototype-study-clock.js?v=cdbd64d95b24"></script>
+<script src="prototype-study-log.js?v=5e23befc80b7"></script>
+<script src="prototype-study-home.js?v=cdfb0d712ce3"></script>
+<script src="prototype-fsrs.js?v=86d829291cfc"></script>
+<script src="prototype-review-catalog.js?v=297b1ae9e8b2"></script>
+<script src="prototype-review-memory.js?v=332ba04d44a0"></script>
+<script src="prototype-word-relations.js?v=8e59b600db69"></script>
+<script src="prototype-word-learning.js?v=0d3e47526acd"></script>
+<script src="prototype-word-discrimination.js?v=f9567fd5936e"></script>
+<script src="prototype-learning-state.js?v=526128b0cc23"></script>
+<script src="prototype-article-review.js?v=8ad618a65a57"></script>
+<script src="prototype-book-camera.js?v=bfb31ae02f63"></script>
+<script src="prototype-books.js?v=9a6da800653e"></script>
 
-// The marks are source positions. The review cards group those positions by meaning.
-const saved = readLocal(readingStorage,{}) || {};
-const marks = new Map(saved.marks || []);
-const ratings = new Map(saved.ratings || []);
-const dueDates = new Map(saved.dueDates || []);
-const finished = new Set(saved.finished || []);
-const choices = new Map(saved.choices || []);
-const startedPassages = new Set([
-  ...(saved.startedPassages || []),...finished,
-  ...[...choices].filter(([,responses]) => Object.values(responses).some(Boolean)).map(([id]) => id),
-  ...[...marks.values()].map((mark) => mark.materialId),
-]);
-const closeReadPassages = new Set(saved.closeReadPassages || []);
-const readingPositions = new Map(decodeReadingPositions(saved.readingPositions));
-const progressLabels = {unread:"未开始",reading:"精读中",complete:"已精读"};
-const passages = new Set();
-const schedule = {
-  again: { label: "没想起来", days: 1 },
-  hinted: { label: "看提示才想起", days: 1 },
-  remembered: { label: "直接想起", days: 3 },
-};
-function wordSpanKey(target) { return [target.materialId,target.sentence,target.start,target.end].join(":"); }
-function markKey(target) { return wordSpanKey(target) + (target.contextual ? ":context:" + target.cardKey : ""); }
-function groupCards(positions) {
-  const cards = new Map();
-  for (const target of positions) {
-    const key = target.cardKey;
-    if (!cards.has(key)) cards.set(key, { key, target, occurrences: [] });
-    cards.get(key).occurrences.push(target);
-    if (!cards.get(key).target.entry && target.entry) cards.get(key).target = target;
-  }
-  return [...cards.values()];
-}
-</script>
-<script>
-"use strict";
-const sampleMaterial = JSON.parse(document.getElementById("material").textContent);
-const dictionary = JSON.parse(document.getElementById("dictionary-data").textContent);
-let catalogue = paperCatalogue(), material;
-const get = (id) => document.getElementById(id);
-const norm = (s) => s.toLowerCase().replace(/[’]/g, "'").trim().replace(/\s+/g, " ");
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const wordPattern = /\p{L}+(?:[’'-]\p{L}+)*|\d+(?:\p{L}+)?/gu;
-const blankPattern = /___(\d+)___/g;
-const byWord = new Map(), byParagraph = new Map(), bySentence = new Map(), bySentencePosition = new Map();
-const readingOrder = new Map();
-let customDictionary = new Map();
-let drawTapeLayer, drawQuestionTape;
-let picking = null, activeLookup = null, completed = false;
-let lookupWords = [], inspectedSentence = null, inspectedChunk = null;
-let readingPointer = null, selectionGesture = false, skipPairedDoubleClick = false;
-let reviewCard = null, hint = false, answer = false, toastTimer;
-let reviewFilter = "all";
-const postponed = new Set(), previouslyRetried = new Set();
-const reviewedThisRound = new Set();
-let manualReview = false;
-
-function displaySentence(sentence) { return sentence.displayEn || sentence.en; }
-function tokensFor(text) {
-  const stripped = text.replace(blankPattern,(blank) => " ".repeat(blank.length));
-  return [...stripped.matchAll(wordPattern)].map((m) => ({text:m[0],char:m.index}));
-}
-function renderText(text) {
-  return esc(text).replace(blankPattern,'<span class="blank">($1)</span>');
-}
-function renderMaterial(id) {
-  const next = getMaterial(id);
-  if (!next) return false;
-  suspendReadingTracking();
-  material = next;
-  customDictionary = importedDictionary(next);
-  picking = null;
-  closePeek(true,true);
-  setLookup(null);
-  setInspectedSentence(null);
-  readingPointer = null; selectionGesture = false; skipPairedDoubleClick = false;
-  byWord.clear(); byParagraph.clear(); bySentence.clear(); bySentencePosition.clear();
-  readingOrder.clear();
-  passages.clear();
-  const knownExpressions = [...Object.keys(dictionary.phraseForms), ...customDictionary.keys()]
-    .filter((form) => form.includes(" ")).map((form) => [form,undefined]);
-  for (const sentence of material.sentences) {
-    const display = displaySentence(sentence);
-    const words = tokensFor(display);
-    const item = {...sentence,display,words,context:sentence.phrases || [],phrases:[]};
-    readingOrder.set(sentence.id,readingOrder.size);
-    bySentence.set(sentence.id,item);
-    if (!byParagraph.has(item.paragraph)) byParagraph.set(item.paragraph,[]);
-    byParagraph.get(item.paragraph).push(item);
-    const wordKeys = words.map((word) => norm(word.text));
-    const context = item.context.map((phrase) => [phrase.text,{
-      head:phrase.text,meaning:phrase.meaning,use:phrase.explanation,sense:phrase.sense,
-    }]);
-    for (const [form,entry] of [...Object.entries(material.phrases || {}),...context,...knownExpressions]) {
-      const parts = norm(form).split(" ");
-      for (let i = 0; i <= words.length - parts.length; i++) {
-        if (parts.every((part,j) => part === wordKeys[i+j]) &&
-            !display.slice(words[i].char,words[i+parts.length-1].char).includes("___") &&
-            !item.phrases.some((p) => p.start === i && p.end === i + parts.length - 1)) {
-          item.phrases.push({start:i,end:i+parts.length-1,entry});
-        }
-      }
-    }
-    item.phrases.sort((a,b) => (b.end-b.start)-(a.end-a.start));
-  }
-  const {label,title,first,last} = material.info;
-  get("paper-meta").textContent = first ? material.exam + " · " + label + " · " + first + "–" + last : label;
-  get("paper-title").textContent = material.englishTitle || (material.key === "reading" ? material.exam : title);
-  get("go-questions").hidden = !material.questions.length;
-  get("passage").innerHTML = '<div class="tape-layer" aria-hidden="true"></div>' +
-    [...byParagraph].map(([number,sentences]) => renderParagraph(number,sentences)).join("");
-  drawTapeLayer = createTapeLayer(get("passage").firstElementChild);
-  renderQuestions();
-  for (const el of get("reader").querySelectorAll("[data-token]")) bySentencePosition.set(el.dataset.token,el);
-  renderArticleProgress();
-  const source = get("source");
-  source.textContent = material.sourceNote || "篇目来源　" + material.exam + " · " + label;
-  if (material.verificationNotes.length) {
-    const details = document.createElement("details");
-    const summary = document.createElement("summary");
-    summary.textContent = "待核对项（" + material.verificationNotes.length + "）";
-    details.append(summary);
-    for (const note of material.verificationNotes) {
-      const line = document.createElement("div");
-      line.textContent = note;
-      details.append(line);
-    }
-    source.append(details);
-  }
-  get("inspect-kind").textContent = "";
-  updateInspector('<p class="muted">' + (material.sourceOnly ?
-    "本篇已收录原题，逐句讲解待补。仍可查词和标记生词。" :
-    "点正文中的单词查看常用义。想拆一句时，点段落右侧的「选句」。") + '</p>',false);
-  get("inspector").scrollTop = 0;
-  completed = finished.has(id);
-  updateCompleted();
-  markState();
-  refreshTapes();
-  get("reader").scrollTop = 0;
-  refreshReadingBookmark();
-  return true;
-}
-
-function renderWordSentence(sentence) {
-  let pos = 0;
-  const pieces = [];
-  sentence.words.forEach((word, index) => {
-    const key = sentence.id + ":" + index;
-    pieces.push(renderText(sentence.display.slice(pos, word.char)));
-    pieces.push('<span class="word" data-token="' + key + '">' + esc(word.text) + '</span>');
-    byWord.set(key,{sentence:sentence.id, index});
-    pos = word.char + word.text.length;
-  });
-  return pieces.join("") + renderText(sentence.display.slice(pos));
-}
-function renderParagraph(number,sentences) {
-  const label = sentences[0].paragraphLabel;
-  const sectionName = label ? label + " 段" : "第 " + number + " 段";
-  const hasTranslation = sentences.every((s) => s.literal || s.zh);
-  const hasLiteral = hasTranslation && sentences.every((s) => s.literal);
-  const translation = hasLiteral ? "直译" : "译文";
-  return '<section class="paragraph" data-paragraph="' + number + '" aria-label="' + esc(sectionName) + '">' +
-    '<div class="para-actions">' + (material.sourceOnly ? '' :
-      '<button type="button" data-pick="' + number + '" aria-label="' + esc(sectionName) + '选句" aria-pressed="false">选句</button>') +
-    '<button class="resume-pin" type="button" data-bookmark="' + number + '" aria-label="' + esc(sectionName) +
-    ' · 停在这里" title="停在这里"></button>' +
-    (hasTranslation ? '<button type="button" data-translate="' + number + '" aria-label="展开' + esc(sectionName) + translation +
-      '" aria-expanded="false" hidden>' + translation + '</button>' : '') + '</div>' +
-    '<p class="english" lang="en">' + (label ? '<b>' + esc(label) + ') </b>' : '') +
-    sentences.map((s) => '<span class="sentence" data-sentence="' + s.id + '">' + renderWordSentence(s) + '</span>').join(" ") + '</p>' +
-    (hasTranslation ? '<div class="paragraph-translation" data-translated="' + number + '" hidden><span class="caption">' +
-      (hasLiteral ? "段落直译" : "段落参考译文") + '</span><p>' + sentences.map((s) => esc(s.literal || s.zh)).join("") + '</p></div>' : '') +
-    '</section>';
-}
-function renderQuestions() {
-  const {first,last} = material.info;
-  const bank = material.wordBank?.length ? '<div class="word-bank" lang="en">' + material.wordBank.map(({letter,word}) =>
-    '<span>' + esc(letter) + ') ' + questionText("bank-" + letter,word) + '</span>').join("") + '</div>' : "";
-  const answered = choices.get(material.id) || {};
-  const heading = material.questions.length ? '<h2>Questions ' + first + '–' + last + '</h2>' : "";
-  get("questions").innerHTML = '<div class="tape-layer" aria-hidden="true"></div>' + heading + bank + material.questions.map((q) => {
-    const pick = answered[q.id];
-    let options;
-    if (material.key === "c1" || material.key === "c2") {
-      options = q.options.map(([key,en]) => '<div class="question-choice"><label><input type="radio" data-question="' + q.id +
-        '" name="q' + q.id + '" value="' + esc(key) + '" aria-label="' + esc(key + ") " + en) + '"' +
-        (key === pick ? " checked" : "") + '> <span aria-hidden="true">' + esc(key) + ')</span></label>' +
-        questionText("q-" + q.id + "-" + key,en) + '</div>').join("");
-    } else {
-      options = '<select class="choice-select" data-question="' + q.id + '" aria-label="第 ' + q.id + ' 题作答"><option value="">请选择</option>' +
-        q.options.map(([key,en]) => '<option value="' + esc(key) + '"' + (key === pick ? " selected" : "") + '>' +
-          esc(key) + (material.key === "a" ? ') ' + esc(en) : "") + '</option>').join("") + '</select>';
-    }
-    const translations = material.key === "c1" || material.key === "c2" ?
-      q.options.filter(([, , zh]) => zh).map(([key, , zh]) => '<li>' + esc(key + ") " + zh) + '</li>').join("") : "";
-    const translation = q.zh || translations ? '<details class="question-translation" lang="zh-CN">' +
-      '<summary aria-label="第 ' + q.id + ' 题译文">题目译文</summary>' + (q.zh ? '<p>' + esc(q.zh) + '</p>' : "") +
-      (translations ? '<ul>' + translations + '</ul>' : "") + '</details>' : "";
-    return '<fieldset class="question" lang="en"><legend>' + q.id + '. ' + questionText("q-" + q.id,q.prompt) + '</legend>' +
-      options + translation +
-      '<div data-answer hidden><p class="reference" lang="zh-CN">' + (q.answer ? '参考答案 ' + esc(q.answer) : '未附参考答案') + '</p>' +
-      (q.explanation ? '<p class="question-note" lang="zh-CN">' + esc(q.explanation) + '</p>' : '') + '</div></fieldset>';
-  }).join("") + '<div class="finish"><button class="primary" id="finish-below">本篇做完</button>' +
-    '<button class="ghost" type="button" id="close-read-toggle"></button>' +
-    '<button class="plain" id="back-article">回到文章 ↑</button><p class="muted" id="finish-note"></p></div>';
-  get("finish-below").onclick = finishPassage;
-  drawQuestionTape = createTapeLayer(get("questions").firstElementChild);
-  get("close-read-toggle").onclick = toggleCloseRead;
-  get("back-article").onclick = () => {
-    flushReadingPosition();
-    suspendReadingTracking();
-    get("reader").scrollTo({top:0,behavior:"instant"});
-  };
-}
-
-function questionText(id,text) {
-  const sentence = {id,display:text,en:text,words:tokensFor(text),phrases:[],context:[]};
-  bySentence.set(id,sentence);
-  return '<span class="sentence" data-sentence="' + esc(id) + '">' + renderWordSentence(sentence) + '</span>';
-}
-
-function flash(message) {
-  clearTimeout(toastTimer);
-  const toast = get("toast");
-  const opacity = toast.hidden ? 0 : getComputedStyle(toast).opacity;
-  toast.textContent = message;
-  toast.hidden = false;
-  playEffect(toast,[{opacity},{opacity:1}],{duration:125});
-  toastTimer = setTimeout(() => playEffect(toast,[{opacity:1},{opacity:0}],{
-    duration:140,after:() => {toast.hidden = true;},
-  }),2200);
-}
-let peekTimer, peekAnchor, peekNormal, peekCompact;
-function closePeek(immediate = false, clearDock = false) {
-  clearTimeout(peekTimer);
-  peekAnchor = null;
-  if (clearDock) get("peek-dock").hidden = true;
-  const peek = get("peek");
-  if (immediate || reduceMotion.matches) {
-    stopEffect(peek);
-    peek.hidden = true;
-    delete peek.dataset.hiding;
-  } else if (!peek.hidden && !peek.dataset.hiding) {
-    const {opacity,transform} = getComputedStyle(peek);
-    peek.dataset.hiding = "true";
-    playEffect(peek,[{opacity,transform},{opacity:0,transform:"translateY(-2px) scale(.99)"}],{
-      duration:110,after:() => {peek.hidden = true; delete peek.dataset.hiding;},
-    });
-  }
-}
-function placePeek(animate = false) {
-  if (!peekAnchor) return;
-  const peek = get("peek");
-  const dock = get("peek-dock");
-  const rect = [...peekAnchor.getClientRects()].filter((box) => box.width > 0).at(-1);
-  const pane = get("reader").getBoundingClientRect();
-  if (!rect || rect.bottom <= pane.top || rect.top >= pane.bottom) {
-    closePeek(true);
-    return;
-  }
-  delete peek.dataset.hiding;
-  stopEffect(peek);
-  delete peek.dataset.compact;
-  peek.innerHTML = peekNormal;
-  peek.hidden = false;
-  peek.style.maxWidth = Math.min(340,Math.max(1,pane.width - 16))+"px";
-  const top = rect.bottom + 8;
-  const room = Math.min(window.innerHeight,pane.bottom) - 8 - top;
-  if (room < peek.offsetHeight) {
-    peek.dataset.compact = "";
-    peek.innerHTML = peekCompact;
-  }
-  if (room < peek.offsetHeight || peek.scrollWidth > peek.clientWidth + 1) {
-    peek.hidden = true;
-    dock.innerHTML = peekNormal;
-    dock.hidden = false;
-    if (animate) smoothIn(dock,{distance:0,opacity:.7,duration:150});
-    return;
-  }
-  dock.hidden = true;
-  const width = peek.offsetWidth;
-  const left = Math.max(pane.left + 8, Math.min(rect.left, pane.right - width - 8));
-  const nub = Math.max(8,Math.min(width-8,rect.left+rect.width/2-left));
-  peek.style.setProperty("--peek-nub",nub+"px");
-  Object.assign(peek.style,{left:left+"px",top:top+"px"});
-  if (animate) playEffect(peek,[{opacity:.83,transform:"translateY(-3px) scale(.97)"},
-    {opacity:1,transform:"none"}],{duration:165});
-}
-function showPeek(target, anchor, item) {
-  const senses = peekDefinitions(item).map(([pos,zh]) =>
-    '<span class="peek-sense">' + (pos ? '<span class="peek-pos">' + esc(pos) + '</span> ' : '') +
-    esc(zh) + '</span>');
-  const head = '<b lang="en">' + esc(item?.head || target.text) + "</b>";
-  const summary = (meaning) => head + '<span class="peek-senses">' + (meaning || "本地词表暂无收录") + '</span>';
-  peekNormal = summary(senses.join(" · "));
-  peekCompact = summary(senses[0]);
-  peekAnchor = anchor;
-  placePeek(true);
-  clearTimeout(peekTimer);
-  if (peekAnchor) peekTimer = setTimeout(closePeek,item?.senses?.length > 2 ? 4400 : 3100);
-}
-function makeTarget(sentence, start, end, entry) {
-  const first = sentence.words[start], last = sentence.words[end];
-  const text = sentence.display.slice(first.char, last.char + last.text.length);
-  return {materialId:material.id,sentence:sentence.id,sourceText:sentence.display,start,end,entry,text,
-    cardKey: entry?.sense || (entry?.meaning ? norm(entry.head)+"｜"+entry.meaning : norm(text)) };
-}
-function wordTarget(sentence, index, contextual = false) {
-  if (!contextual) return makeTarget(sentence,index,index);
-  const key = norm(sentence.words[index].text);
-  const single = sentence.phrases.find((phrase) => phrase.start === index && phrase.end === index);
-  const entry = material.occurrenceOverrides?.[sentence.id]?.[index] ||
-    material.overrides?.[sentence.id]?.[key] || (Object.hasOwn(material.words || {},key) && material.words[key]) ||
-    single?.entry;
-  return makeTarget(sentence,index,index,entry);
-}
-function dictionaryEntry(target) {
-  const form = norm(target.text);
-  const local = (target.materialId === material.id ? customDictionary : importedDictionary(getMaterial(target.materialId))).get(form);
-  if (target.start !== target.end) return dictionary.phrases[dictionary.phraseForms[form]] || local || offlineEntry(target.text,form);
-  if (target.text === "US") return {head:"US",senses:[["缩写","美国","short for the United States",""]]};
-  if (/^\d+$/.test(form)) return {head:target.text,senses:[["数词","数字 " + target.text,"a numeral",""]]};
-  return dictionary.words[dictionary.wordForms[form]] || local || offlineEntry(target.text,form);
-}
-function findCompanion(target) {
-  const sentence = bySentence.get(target.sentence);
-  if (target.start !== target.end) return null;
-  for (const {start,end,entry} of sentence.phrases) {
-    if (start === end || start > target.start || end < target.end) continue;
-    const phrase = makeTarget(sentence,start,end,entry);
-    if (dictionaryEntry(phrase)) return phrase;
-  }
-  for (let length = 5; length >= 2; length--) {
-    for (let start = Math.max(0,target.end-length+1); start <= target.start; start++) {
-      const end = start + length - 1;
-      if (end >= sentence.words.length) continue;
-      const phrase = makeTarget(sentence,start,end);
-      if (hasOnlyWordGaps(phrase.text) && dictionaryEntry(phrase)) return phrase;
-    }
-  }
-  return null;
-}
-function hasOnlyWordGaps(text) {
-  return !text.replace(wordPattern,"").trim();
-}
-function memoryFor(cardKey) {
-  return ratings.get(cardKey) || (previouslyRetried.has(cardKey) ? "again" : "queued");
-}
-function memoryTag(state) {
-  return '<span class="memory-tag" data-memory="' + state + '">' +
-    esc(schedule[state]?.label || "待复习") + "</span>";
-}
-function passageProgress(id) {
-  return closeReadPassages.has(id) ? "complete" : startedPassages.has(id) ? "reading" : "unread";
-}
-function renderArticleProgress() {
-  const progress = passageProgress(material.id);
-  const label = get("article-progress");
-  label.dataset.progress = progress;
-  label.textContent = progressLabels[progress];
-  const button = get("close-read-toggle");
-  button.textContent = progress === "complete" ? "撤回已精读" : "标为已精读";
-  button.setAttribute("aria-pressed",String(progress === "complete"));
-}
-function startCurrentPassage(persist = true) {
-  if (startedPassages.has(material.id)) return;
-  startedPassages.add(material.id);
-  renderArticleProgress();
-  if (persist) saveReading();
-}
-function toggleCloseRead() {
-  const id = material.id;
-  const alreadyRead = closeReadPassages.has(id);
-  startCurrentPassage(false);
-  if (alreadyRead) closeReadPassages.delete(id);
-  else closeReadPassages.add(id);
-  renderArticleProgress();
-  saveReading();
-  flash(alreadyRead ? "本篇已恢复为精读中" : "已精读 " + closeReadPassages.size + " 篇");
-}
-function latestMark() {
-  return [...marks.values()].at(-1);
-}
-function refreshAnchorButton() {
-  const mark = latestMark();
-  const button = get("reading-anchor");
-  button.disabled = !mark;
-  const source = mark && getMaterial(mark.materialId);
-  button.title = source ? source.exam + " · " + source.info.label + " · " + mark.text :
-    "贴上第一张胶带后即可返回";
-  button.setAttribute("aria-label",mark ? "回到最新贴纸 " + mark.text : "回到最新贴纸");
-}
-function markedInMaterial() {
-  return [...marks.values()].filter((target) => !target.contextOnly && target.materialId === material.id &&
-    target.sourceText === bySentence.get(target.sentence)?.display);
-}
-function refreshTapes(changedKey,peeling) {
-  if (!drawTapeLayer) return;
-  const positions = new Map(markedInMaterial().map((target) => [wordSpanKey(target),target]));
-  const targets = [...positions.values()].map((target) => ({
-    key:wordSpanKey(target),
-    inQuestions:!target.sentence.startsWith("s"),
-    first:bySentencePosition.get(target.sentence + ":" + target.start),
-    last:bySentencePosition.get(target.sentence + ":" + target.end),
-  }));
-  drawTapeLayer(targets.filter(({inQuestions}) => !inQuestions),changedKey,peeling);
-  drawQuestionTape?.(targets.filter(({inQuestions}) => inQuestions),changedKey,peeling);
-}
-function markState() {
-  const positions = markedInMaterial();
-  for (const [key, el] of bySentencePosition) {
-    const token = byWord.get(key);
-    const covers = (target) => target && target.sentence === token.sentence &&
-      target.sourceText === bySentence.get(token.sentence).display &&
-      target.start <= token.index && token.index <= target.end;
-    el.classList.toggle("marked",positions.some(covers));
-  }
-  const inArticle = currentPage === "read";
-  const count = inArticle ? groupCards(positions).length :
-    groupCards(marks.values()).filter((card) => isDue(card.key)).length;
-  const reviewButton = get("review-tab");
-  get("review-count").textContent = count;
-  reviewButton.setAttribute("aria-controls",inArticle ? "article-review" : "review");
-  if (inArticle) reviewButton.setAttribute("aria-expanded",String(articleReview.active()));
-  else reviewButton.removeAttribute("aria-expanded");
-  reviewButton.setAttribute("aria-label",inArticle ? "复习本篇，" + count + " 个标记" : "全部生词，" + count + " 项到期");
-}
-function setLookup(target) {
-  for (const word of lookupWords) word.classList.remove("current");
-  activeLookup = target;
-  lookupWords = [];
-  if (!target || target.sourceText !== bySentence.get(target.sentence)?.display) return;
-  for (let index = target.start; index <= target.end; index++) {
-    const word = bySentencePosition.get(target.sentence+":"+index);
-    if (!word) continue;
-    word.classList.add("current");
-    lookupWords.push(word);
-  }
-}
-function toggleMark(target) {
-  const key = markKey(target);
-  const peeling = marks.has(key);
-  if (peeling) {
-    marks.delete(key);
-    if (!groupCards(marks.values()).some((card) => card.key === target.cardKey)) {
-      ratings.delete(target.cardKey);
-      dueDates.delete(target.cardKey);
-      postponed.delete(target.cardKey);
-      previouslyRetried.delete(target.cardKey);
-    }
-    flash("已揭下「" + target.text + "」的胶带");
-  } else {
-    marks.set(key,target);
-    flash("已标记「"+target.text+"」，可在复习中找到");
-  }
-  startCurrentPassage(false);
-  markState();
-  refreshTapes(wordSpanKey(target),peeling);
-  refreshAnchorButton();
-  saveReading();
-  if (activeLookup) renderLookup();
-}
-
-function adjacentTapes(target) {
-  const sameLine = markedInMaterial().filter((mark) => !mark.contextual && mark.sentence === target.sentence);
-  const selected = sameLine.find((mark) => markKey(mark) === markKey(target)) ||
-    sameLine.find((mark) => mark.start <= target.start && mark.end >= target.end);
-  if (!selected || selected.mergeParts) return {selected};
-  const neighbour = sameLine.find((mark) => mark.start === selected.end + 1) ||
-    sameLine.find((mark) => mark.end + 1 === selected.start);
-  if (!neighbour || neighbour.mergeParts) return {selected};
-  const pair = [selected,neighbour].sort((a,b) => a.start-b.start);
-  const sentence = bySentence.get(target.sentence);
-  const merged = makeTarget(sentence,pair[0].start,pair[1].end);
-  const available = hasOnlyWordGaps(merged.text) && !marks.has(markKey(merged));
-  return {selected,merge:available ? {...merged,mergeParts:pair} : null};
-}
-
-function replaceTape(previous,replacements) {
-  for (const target of previous) marks.delete(markKey(target));
-  for (const target of replacements) marks.set(markKey(target),target);
-  showLookup(replacements[0]);
-  refreshTapes(wordSpanKey(replacements[0]));
-  refreshAnchorButton();
-  saveReading();
-  flash(replacements.length === 1 ? "已合并两张贴纸" : "已拆回两张贴纸");
-}
-function explanation(topic, title, html) {
-  return '<section class="explain" data-topic="' + topic + '"><h3>' + esc(title) + '</h3>' + html + '</section>';
-}
-const confusableWords = {
-  economist:"economics", retirement:"requirement", pension:"passion",
-  occupation:"occasion", trend:"tend", tend:"trend", vary:"very",
-  quit:"quite", career:"carrier", isolation:"insulation", physical:"physician",
-};
-function spellingPair(entry) {
-  const first = entry.head, second = confusableWords[first];
-  if (!second) return "";
-  let start = 0, tail = 0;
-  const shorter = Math.min(first.length,second.length);
-  while (start < shorter && first[start] === second[start]) start++;
-  while (tail < shorter - start && first.at(-1-tail) === second.at(-1-tail)) tail++;
-  const spelling = (word) => '<b lang="en">' + esc(word.slice(0,start)) +
-    '<span class="spell-difference">' + esc(word.slice(start,word.length-tail)) +
-    "</span>" + esc(word.slice(word.length-tail)) + "</b>";
-  return '<div class="spell-pair">' + spelling(first) +
-    '<span aria-hidden="true">↔</span>' + spelling(second) + '</div>';
-}
-function entryExtras(entry) {
-  return (entry?.confusion ? explanation("confusion","易混词",
-    spellingPair(entry) + '<p>' + esc(entry.confusion) + '</p>') : '') +
-    (entry?.morph ? explanation("morph","构词拆解",'<p>' + esc(entry.morph) + '</p>') : '');
-}
-function dictionaryExtras(item) {
-  if (!item) return "";
-  const other = dictionary.words[confusableWords[item.head]];
-  const summary = (word) => '<p><b lang="en">' + esc(word.head) + '</b> · ' +
-    esc(word.senses.slice(0,2).map((sense) => sense[1]).join("；")) + '</p>';
-  return other ? explanation("confusion","易混词",spellingPair(item) + summary(item) + summary(other)) : '';
-}
-function dictionarySenses(item) {
-  if (!item) return '<p>本地词典暂未收录这个写法。<a href="https://dictionary.cambridge.org/zhs/" target="_blank" rel="noopener noreferrer">打开剑桥词典 ↗</a></p>';
-  return '<ol class="lex-senses">' + item.senses.map(([pos,zh,en,example]) =>
-    '<li>' + (pos ? '<span class="lex-pos">' + esc(pos) + '</span>' : '') + '<b>' + esc(zh) + '</b>' +
-    (en ? '<p lang="en">' + esc(en) + '</p>' : '') +
-    (example ? '<p class="lex-example" lang="en">' + esc(example) + '</p>' : '') + '</li>'
-  ).join("") + '</ol>';
-}
-function wordFormsPanel(item) {
-  if (!item?.variants?.length) return "";
-  return explanation("morph","还可能是这些词形",item.variants.map((entry) =>
-    '<p><b lang="en">' + esc(entry.head) + '</b>' + (entry.type ? ' · ' + esc(entry.type) : '') + '</p>' +
-    dictionarySenses({senses:formSenses(entry).slice(0,2)})
-  ).join(""));
-}
-function wordFormationPanel(target,item) {
-  if (target.start !== target.end) return "";
-  const {steps,related} = wordFormation(norm(target.text),item);
-  const curated = !steps.length && item?.morph ? '<p>' + esc(item.morph) + '</p>' : '';
-  const baseMeaning = (base) => {
-    const entry = dictionary.words[dictionary.wordForms[base]] || offlineEntry(base,base);
-    return entry?.senses[0]?.[1] ? shortGloss(entry.senses[0][1]) : "";
-  };
-  const parts = steps.map((step) => {
-    const base = '<b lang="en">' + esc(step.base) + '</b>';
-    const affix = '<b class="affix" lang="en">' + esc(step.affix) + '</b>';
-    const formula = step.prefix ? affix + ' <span>+</span> ' + base : base + ' <span>+</span> ' + affix;
-    const gloss = baseMeaning(step.base);
-    return '<div class="formation-step"><p class="formation-formula"><b lang="en">' + esc(step.word) +
-      '</b><span aria-hidden="true">←</span>' + formula + '</p><p>' + esc(step.meaning) +
-      (step.spelling ? '。' + esc(step.spelling) : '') + '</p>' +
-      (gloss ? '<p>词基 <span lang="en">' + esc(step.base) + '</span> · ' + esc(gloss) + '</p>' : '') + '</div>';
-  }).join("");
-  const family = related.length ? '<div class="formation-family">' +
-    (parts || curated ? '<p><strong>同词族</strong></p>' : '') +
-    related.map((word) => {
-      const gloss = baseMeaning(word);
-      return '<p><b lang="en">' + esc(word) + '</b>' + (gloss ? ' · ' + esc(gloss) : '') + '</p>';
-    }).join("") + '</div>' : '';
-  return parts || family || curated ? explanation("morph",parts || curated ? "构词来源" : "同词族",parts + curated + family) : '';
-}
-function englishDetails(item) {
-  if (!item?.definitions?.length) return "";
-  return '<details class="lex-english"><summary>查看英英释义</summary><ul lang="en">' +
-    item.definitions.map(([pos,definition]) => '<li><span class="lex-pos" lang="zh-CN">' +
-      esc(pos) + '</span>' + esc(definition) + '</li>').join("") + '</ul></details>';
-}
-function updateInspector(html, animate) {
-  const content = get("inspect-content");
-  stopEffect(content);
-  content.innerHTML = html;
-  if (animate) smoothIn(content,{distance:0,opacity:.86,duration:155});
-}
-function renderLookup(animate = false, item = dictionaryEntry(activeLookup)) {
-  const target = activeLookup;
-  const companion = findCompanion(target);
-  const {selected,merge} = adjacentTapes(target);
-  const sentence = bySentence.get(target.sentence);
-  const parts = target.start === target.end ? "" :
-    '<div class="lookup-parts" aria-label="逐词查义">' +
-    sentence.words.slice(target.start,target.end + 1).map((word,index) => '<button type="button" class="ghost" data-lookup-part="' +
-      (target.start + index) + '">' + esc(word.text) + '</button>').join("") + '</div>';
-  const marked = marks.has(markKey(target));
-  get("inspect-kind").textContent = target.start === target.end ? "词典 · 单词" : "词典 · 短语";
-  updateInspector('<h2 lang="en">' + esc(item?.head || target.text) + '</h2>' +
-    (item?.ipa || item?.type || (item && norm(target.text) !== norm(item.head))
-      ? '<p class="muted">' + [item?.ipa,
-        item && norm(target.text) !== norm(item.head) ?
-          (target.start === target.end ? "原文 " + target.text + " → 原形 " + item.head : "原文写法 " + target.text) : "",
-        item?.type].filter(Boolean).map(esc).join(" · ") + '</p>'
-      : '') +
-    parts + explanation("meaning","常用义项",dictionarySenses(item) + englishDetails(item)) +
-    '<div class="inspect-actions"><button class="ghost" id="mark-entry">' + (marked ? "揭下胶带" : "贴上标记") + '</button>' +
-    (marked ? memoryTag(memoryFor(target.cardKey)) : '') +
-    (companion ? '<button class="plain" id="lookup-companion">查搭配 ' + esc(companion.text) + '</button>' : '') +
-    (merge ? '<button class="plain" id="merge-tape">合并贴纸</button>' : '') +
-    (selected?.mergeParts ? '<button class="plain" id="split-tape">拆回两张</button>' : '') + '</div>' +
-    wordFormsPanel(item) + wordFormationPanel(target,item) + dictionaryExtras(item) +
-    (item?.offline || item?.variants?.length ? '<small class="lex-source">ECDICT 离线词典</small>' : ''), animate);
-  get("mark-entry").onclick = () => {
-    toggleMark(target);
-    get("mark-entry")?.focus({preventScroll:true});
-  };
-  if (get("lookup-companion")) get("lookup-companion").onclick = () =>
-    showLookup(makeTarget(sentence,companion.start,companion.end));
-  for (const button of get("inspect-content").querySelectorAll("[data-lookup-part]")) {
-    button.onclick = () => showLookup(wordTarget(sentence,Number(button.dataset.lookupPart)));
-  }
-  if (merge) get("merge-tape").onclick = () => replaceTape(merge.mergeParts,[merge]);
-  if (selected?.mergeParts) get("split-tape").onclick = () => replaceTape([selected],selected.mergeParts);
-}
-function showLookup(target, anchor) {
-  startCurrentPassage();
-  setInspectedSentence(null);
-  setLookup(target);
-  get("inspector").scrollTop = 0;
-  const item = dictionaryEntry(target);
-  if (anchor) showPeek(target,anchor,item);
-  else closePeek(false,true);
-  renderLookup(true,item);
-}
-function setInspectedSentence(element) {
-  if (inspectedSentence) {
-    inspectedSentence.removeAttribute("data-inspected");
-    inspectedSentence.closest(".paragraph")?.querySelector("[data-pick]")?.removeAttribute("data-has-note");
-  }
-  setInspectedChunk(null);
-  inspectedSentence = element;
-  if (element) {
-    element.dataset.inspected = "";
-    const trigger = element.closest(".paragraph")?.querySelector("[data-pick]");
-    if (trigger) trigger.dataset.hasNote = "";
-  }
-}
-let chunkWords = [];
-function setInspectedChunk(button) {
-  inspectedChunk?.setAttribute("aria-pressed","false");
-  for (const word of chunkWords) word.removeAttribute("data-chunk-highlight");
-  chunkWords = [];
-  CSS.highlights?.delete("judu-chunk");
-  inspectedChunk = button;
-  if (!button) return;
-  button.setAttribute("aria-pressed","true");
-  const id = inspectedSentence.dataset.sentence;
-  for (let index = Number(button.dataset.chunkStart); index <= Number(button.dataset.chunkEnd); index++) {
-    const word = bySentencePosition.get(id+":"+index);
-    if (!word) continue;
-    chunkWords.push(word);
-  }
-  if (chunkWords.length && CSS.highlights && typeof Highlight === "function") {
-    const range = document.createRange();
-    range.setStartBefore(chunkWords[0]);
-    range.setEndAfter(chunkWords.at(-1));
-    CSS.highlights.set("judu-chunk",new Highlight(range));
-  } else {
-    for (const word of chunkWords) word.dataset.chunkHighlight = "";
-  }
-}
-function renderSentenceChunks(sentence) {
-  const keys = sentence.words.map(({text}) => norm(text));
-  return '<dl>' + sentence.chunks.map((chunk) => {
-    const parts = tokensFor(chunk.en).map(({text}) => norm(text));
-    const matches = [];
-    for (let index = 0; parts.length && index <= keys.length - parts.length; index++) {
-      const end = index + parts.length - 1;
-      if (parts.every((word,offset) => keys[index+offset] === word) &&
-          !sentence.display.slice(sentence.words[index].char,sentence.words[end].char).includes("___")) matches.push(index);
-    }
-    const start = matches[0];
-    const english = matches.length === 1 ?
-      '<button type="button" class="chunk-link" aria-pressed="false" data-chunk-start="' + start +
-      '" data-chunk-end="' + (start+parts.length-1) + '">' + esc(chunk.en) + '</button>' : esc(chunk.en);
-    return '<div class="chunk-row"><dt lang="en">' + english + '</dt><dd>' + esc(chunk.zh) + '</dd></div>';
-  }).join("") + '</dl>';
-}
-function selectParagraph(number) {
-  picking = picking === number ? null : number;
-  closePeek();
-  for (const section of get("passage").querySelectorAll(".paragraph")) {
-    const on = Number(section.dataset.paragraph) === picking;
-    if (section.classList.contains("picking") === on) continue;
-    section.classList.toggle("picking",on);
-    const button = section.querySelector("[data-pick]");
-    if (button) {
-      button.setAttribute("aria-pressed",String(on));
-      button.textContent = on ? "选句中" : "选句";
-    }
-    for (const s of section.querySelectorAll(".sentence")) {
-      if (on) {
-        s.tabIndex = 0;
-        s.setAttribute("role","button");
-      } else {
-        s.removeAttribute("tabindex");
-        s.removeAttribute("role");
-      }
-    }
-  }
-}
-function inspectSentence(sentence) {
-  const focusWasInside = document.activeElement?.matches(".sentence");
-  const focusButton = get("passage").querySelector('[data-pick="'+sentence.paragraph+'"]');
-  window.getSelection()?.removeAllRanges();
-  startCurrentPassage();
-  selectParagraph(null);
-  closePeek(true,true);
-  setLookup(null);
-  const origin = get("passage").querySelector('[data-sentence="'+CSS.escape(sentence.id)+'"]');
-  setInspectedSentence(origin);
-  get("inspector").scrollTop = 0;
-  get("inspect-kind").textContent = "句子解析";
-  const title = '<div class="analysis-block"><h2 class="sentence-title" lang="en">' + renderText(sentence.display) + '</h2>';
-  if (material.key === "a" && !completed && sentence.display !== sentence.display.replace(blankPattern,"")) {
-    updateInspector(title + '<p class="muted">这句话含有选词填空。点「本篇做完」后可查看完整句子及讲解。</p></div>',true);
-    if (focusWasInside) focusButton?.focus({preventScroll:true});
-    return;
-  }
-  const translation = sentence.literal || sentence.zh;
-  const targets = contextualTargets(sentence);
-  const text = sentence.en === sentence.display ? title :
-    '<div class="analysis-block"><h2 class="sentence-title" lang="en">' + renderText(sentence.en) + '</h2>';
-  updateInspector(text +
-    (sentence.chunks?.length ? explanation("chunks","意群对照",renderSentenceChunks(sentence)) : "") +
-    (sentence.grammar || sentence.gist ? explanation("structure","结构与指代",
-      '<p>' + esc(sentence.grammar || sentence.gist) + '</p>' +
-      (sentence.gist && sentence.grammar ? '<p>' + esc(sentence.gist) + '</p>' : "")) : "") +
-    (sentence.steps?.length ? explanation("usage","怎样读这句",'<ol>' + sentence.steps.map((step) =>
-      '<li>' + esc(step) + '</li>').join("") + '</ol>') : "") +
-    (sentence.trap ? explanation("confusion","容易误读的地方",'<p>' + esc(sentence.trap) + '</p>') : "") +
-    sentenceVocabulary(targets) +
-    (translation ? explanation("meaning",sentence.literal ? "单句直译" : "单句参考译文",
-      '<p class="definition">' + esc(translation) + '</p>') : "") +
-    (!(translation || sentence.context.length || sentence.grammar || sentence.gist || sentence.chunks?.length || sentence.steps?.length || sentence.trap) ?
-      '<p class="muted">这一句暂未附解析。</p>' : '') + '</div>',true);
-  for (const button of get("inspect-content").querySelectorAll("[data-context-save]")) {
-    const target = targets[Number(button.dataset.contextSave)];
-    const updateLabel = () => {
-      const marked = marks.has(markKey(target));
-      button.textContent = marked ? "已记 · 撤销" : "记这条";
-      button.setAttribute("aria-pressed",String(marked));
-    };
-    updateLabel();
-    button.onclick = () => { toggleMark(target); updateLabel(); };
-  }
-  if (focusWasInside) focusButton?.focus({preventScroll:true});
-}
-get("inspect-content").addEventListener("click",(event) => {
-  const button = event.target.closest(".chunk-link");
-  if (button && inspectedSentence) setInspectedChunk(button === inspectedChunk ? null : button);
-});
-
-function contextualTargets(sentence) {
-  const candidates = [];
-  for (const phrase of sentence.phrases) candidates.push(makeTarget(sentence,phrase.start,phrase.end,phrase.entry));
-  sentence.words.forEach((_,index) => candidates.push(wordTarget(sentence,index,true)));
-  const entries = new Map();
-  for (const target of candidates) {
-    if (target?.entry?.meaning && !entries.has(target.cardKey)) entries.set(target.cardKey,{...target,contextual:true});
-  }
-  for (const phrase of sentence.context) {
-    const key = phrase.sense || norm(phrase.text) + "｜" + phrase.meaning;
-    if (!entries.has(key) && sentence.words.length) entries.set(key,{
-      ...makeTarget(sentence,0,0,{head:phrase.text,meaning:phrase.meaning,use:phrase.explanation}),
-      text:phrase.text,cardKey:key,contextual:true,contextOnly:true,
-    });
-  }
-  return [...entries.values()];
-}
-function sentenceVocabulary(values) {
-  if (!values.length) return "";
-  const list = (items,offset) => '<ul class="sentence-words">' + items.map((target,index) =>
-    '<li><span class="sentence-word-head"><b lang="en">' + esc(target.text) + '</b> · ' +
-    esc(target.entry.meaning) + '</span>' +
-    (target.entry.use ? '<p>' + esc(target.entry.use) + '</p>' : '') +
-    '<button type="button" class="plain context-save" data-context-save="' + (offset + index) + '">记这条</button></li>'
-  ).join("") + '</ul>';
-  const extra = values.slice(2);
-  return explanation("usage","本句词语用法",list(values.slice(0,2),0) +
-    (extra.length ? '<details class="sentence-more"><summary>展开其余词语</summary>' + list(extra,2) + '</details>' : ''));
-}
-
-function lookupSelection() {
-  if (articleReview.active()) return;
-  const selection = window.getSelection();
-  if (!selection || selection.isCollapsed || !selection.rangeCount) return;
-  const range = selection.getRangeAt(0);
-  const head = range.startContainer.parentElement?.closest(".sentence");
-  const tail = range.endContainer.parentElement?.closest(".sentence");
-  if (!head || head !== tail || !get("reader").contains(head)) return;
-  const selected = norm(selection.toString());
-  const length = [...selected.matchAll(wordPattern)].length;
-  if (length < 2) return;
-  const sentence = bySentence.get(head.dataset.sentence);
-  for (let start = 0; start + length <= sentence.words.length; start++) {
-    const end = start + length - 1;
-    const first = bySentencePosition.get(sentence.id+":"+start);
-    const last = bySentencePosition.get(sentence.id+":"+end);
-    if (!range.intersectsNode(first) || !range.intersectsNode(last)) continue;
-    const target = makeTarget(sentence,start,end);
-    if (norm(target.text) !== selected) continue;
-    if (hasOnlyWordGaps(target.text)) { showLookup(target,range); return; }
-  }
-  closePeek();
-}
-
-get("reader").addEventListener("pointerdown",(event) => {
-  if (event.button !== 0) return;
-  readingPointer = {id:event.pointerId,x:event.clientX,y:event.clientY};
-  selectionGesture = false;
-});
-get("reader").addEventListener("pointerup",(event) => {
-  const from = readingPointer;
-  readingPointer = null;
-  selectionGesture = from?.id === event.pointerId &&
-    Math.hypot(event.clientX-from.x,event.clientY-from.y) > 4;
-  if (picking !== null || event.button !== 0 || (!selectionGesture && event.pointerType !== "touch")) return;
-  if (!event.target.closest(".sentence")) return;
-  setTimeout(lookupSelection,0);
-});
-get("reader").addEventListener("pointercancel",() => {
-  readingPointer = null;
-  selectionGesture = false;
-});
-get("reader").addEventListener("click",(event) => {
-  if (event.detail <= 1) skipPairedDoubleClick = false;
-  const bookmark = event.target.closest("[data-bookmark]");
-  if (bookmark) {
-    const section = bookmark.closest(".paragraph");
-    const reader = get("reader");
-    const words = section.querySelectorAll(".word");
-    const focused = inspectedSentence && section.contains(inspectedSentence) ? inspectedSentence.querySelector(".word") : null;
-    rememberReadingWord(focused || captureLine(reader,words)?.node || words[0],true);
-    return;
-  }
-  const pick = event.target.closest("[data-pick]");
-  if (pick) { selectParagraph(Number(pick.dataset.pick)); return; }
-  const translation = event.target.closest("[data-translate]");
-  if (translation && completed) {
-    flushReadingPosition();
-    suspendReadingTracking();
-    const id = Number(translation.dataset.translate);
-    if (passages.has(id)) passages.delete(id); else passages.add(id);
-    translation.setAttribute("aria-expanded",String(passages.has(id)));
-    const paragraph = translation.closest(".paragraph").getAttribute("aria-label");
-    translation.setAttribute("aria-label",(passages.has(id) ? "收起" : "展开")+paragraph+translation.textContent);
-    revealBlock(get("passage").querySelector('[data-translated="'+id+'"]'),passages.has(id));
-    closePeek(); return;
-  }
-  const sentenceEl = event.target.closest(".sentence");
-  if (!sentenceEl) return;
-  const sentence = bySentence.get(sentenceEl.dataset.sentence);
-  if (picking === sentence.paragraph) { inspectSentence(sentence); return; }
-  const word = event.target.closest("[data-token]");
-  if (!word) return;
-  const selection = window.getSelection();
-  const afterSentence = get("inspect-kind").textContent === "句子解析";
-  if ((event.detail > 1 && !afterSentence) || (selectionGesture && selection && !selection.isCollapsed)) return;
-  // A fast word click after choosing a sentence can be the second click of a native double-click.
-  skipPairedDoubleClick = afterSentence && event.detail > 1;
-  selection?.removeAllRanges();
-  const index = byWord.get(word.dataset.token).index;
-  showLookup(wordTarget(sentence,index),word);
-});
-get("reader").addEventListener("dblclick",(event) => {
-  const word = event.target.closest("[data-token]");
-  if (!word) return;
-  if (skipPairedDoubleClick) { skipPairedDoubleClick = false; return; }
-  if (selectionGesture || picking !== null) return;
-  const {sentence,index} = byWord.get(word.dataset.token);
-  closePeek(true,true);
-  event.preventDefault();
-  window.getSelection()?.removeAllRanges();
-  toggleMark(wordTarget(bySentence.get(sentence),index));
-});
-get("reader").addEventListener("keydown",(event) => {
-  const s = event.target.closest(".sentence");
-  if (!s || !["Enter"," "].includes(event.key)) return;
-  const sentence = bySentence.get(s.dataset.sentence);
-  if (sentence?.paragraph === picking) { event.preventDefault(); inspectSentence(sentence); }
-});
-document.addEventListener("keydown",(event) => {
-  if (event.key === "Escape") {
-    if (articleReview.close(true)) return;
-    if (picking !== null && document.activeElement?.matches(".sentence")) {
-      get("passage").querySelector('[data-pick="'+picking+'"]').focus();
-    }
-    selectParagraph(null); closePeek();
-  }
-});
-document.addEventListener("pointerdown",(event) => {
-  if (!event.target.closest("[data-token]")) closePeek();
-  if (picking !== null && !event.target.closest(".paragraph.picking, [data-pick]")) selectParagraph(null);
-});
-document.addEventListener("click",animateDetails);
-get("reader").addEventListener("scroll",() => {
-  if (divider.dataset.dragging === undefined) closePeek();
-  queueReadingPosition();
-},{passive:true});
-window.addEventListener("resize",() => placePeek(),{passive:true});
-
-function finishPassage() {
-  flushReadingPosition();
-  suspendReadingTracking();
-  if (completed) {
-    get("reader").scrollTo({top:0,behavior:"auto"});
-    return;
-  }
-  completed = true;
-  startCurrentPassage(false);
-  finished.add(material.id);
-  updateCompleted();
-  saveReading();
-  get("reader").scrollTo({top:0,behavior:"auto"});
-  flash(get("finish-note").textContent);
-}
-function updateCompleted() {
-  const buttons = [...get("passage").querySelectorAll("[data-translate]")];
-  const hasQuestions = Boolean(material.questions.length);
-  get("finish-below").textContent = completed ? "已读完 · 回到文章" : hasQuestions ? "本篇做完" : "本篇读完";
-  const available = [buttons.length && "段落译文",hasQuestions && "参考答案"].filter(Boolean).join("和");
-  get("finish-note").textContent = completed ?
-    (available ? "已开放" + available : "") :
-    (available ? "读完后可以查看" + available : "");
-  buttons.forEach((b) => { b.hidden = !completed; });
-  get("questions").querySelectorAll("[data-answer]").forEach((p) => { p.hidden = !completed; });
-}
-get("go-questions").onclick = () => {
-  flushReadingPosition();
-  suspendReadingTracking();
-  startCurrentPassage();
-  get("questions").scrollIntoView({block:"start",behavior:"auto"});
-};
-get("questions").onchange = (event) => {
-  const {question} = event.target.dataset;
-  if (!question) return;
-  startCurrentPassage(false);
-  const savedChoices = choices.get(material.id) || {};
-  savedChoices[question] = event.target.value;
-  choices.set(material.id,savedChoices);
-  saveReading();
-};
-get("questions").addEventListener("toggle",() => refreshTapes(),true);
-
-function reviewTapeStyle(target) { return ' style="--tape-color:' + tapeColor(markKey(target)) + '"'; }
-function reviewSentence(target) {
-  if (target.contextOnly) return renderText(target.sourceText);
-  const tokens = tokensFor(target.sourceText);
-  const first = tokens[target.start].char;
-  const word = tokens[target.end];
-  const last = word.char + word.text.length;
-  return renderText(target.sourceText.slice(0,first)) + '<span class="hint-mark"' + reviewTapeStyle(target) + '>' +
-    esc(target.sourceText.slice(first,last)) + '</span>' + renderText(target.sourceText.slice(last));
-}
-function changeReviewCard(card) {
-  reviewCard = card;
-  hint = false;
-  answer = false;
-}
-function isDue(key) { return (dueDates.get(key) || 0) <= Date.now(); }
-function nextDue(days) {
-  const date = new Date();
-  date.setHours(0,0,0,0);
-  date.setDate(date.getDate() + days);
-  return date.getTime();
-}
-function locateMarkedSource(target) {
-  if (!openMaterial(target.materialId,{visit:true})) return null;
-  const exact = bySentence.get(target.sentence);
-  const source = exact?.display === target.sourceText ? exact :
-    [...bySentence.values()].find((sentence) => sentence.display === target.sourceText);
-  if (!source) return null;
-  const word = bySentencePosition.get(source.id + ":" + target.start);
-  return word ? {source,word} : null;
-}
-function focusSourceWord(word) {
-  suspendReadingTracking();
-  word.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
-  word.tabIndex = -1;
-  word.focus({preventScroll:true});
-}
-function openReviewSource(target) {
-  const match = locateMarkedSource(target);
-  if (!match) { flash("这处原句已重新分段，可以在复习卡片查看原句。"); return; }
-  showLookup(makeTarget(match.source,target.start,target.end,target.entry));
-  focusSourceWord(match.word);
-}
-get("reading-anchor").onclick = () => {
-  const target = latestMark();
-  if (!target) return;
-  const match = locateMarkedSource(target);
-  if (!match) { flash("这处原句已重新分段，已回到对应篇目。"); return; }
-  selectParagraph(null);
-  focusSourceWord(match.word);
-  match.word.classList.add("anchor-target");
-  setTimeout(() => match.word.classList.remove("anchor-target"),1300);
-};
-function renderReview() {
-  const allCards = groupCards(marks.values());
-  const cards = allCards.filter(({target}) => {
-    if (reviewFilter === "cet4") {
-      const entry = dictionaryEntry(target);
-      return [norm(target.text),entry?.head,...(entry?.variants || []).map(({head}) => head)]
-        .some((head) => CET4_WORDS.has(head));
-    }
-    if (reviewFilter === "context") return Boolean(target.entry?.meaning);
-    if (reviewFilter === "phrases") return target.start !== target.end || norm(target.text).includes(" ");
-    return true;
-  });
-  const eligible = (c) => manualReview ? !reviewedThisRound.has(c.key) : isDue(c.key);
-  const available = cards.filter((c) => eligible(c) && !postponed.has(c.key));
-  if (available.length === 0 && postponed.size) {
-    postponed.clear();
-    for (const card of cards) if (eligible(card)) available.push(card);
-  }
-  if (!reviewCard || !available.some((card)=>card.key===reviewCard.key)) changeReviewCard(available[0]);
-  const filters = [["all","全部"],["cet4","四级词汇"],["phrases","短语"],["context","语境义"]];
-  const header = '<header class="review-head"><h1>复习</h1><span class="muted">' + cards.length +
-    ' 张卡片 · ' + cards.filter((c) => isDue(c.key)).length + ' 项到期</span></header>' +
-    '<div class="review-filters" aria-label="复习筛选">' + filters.map(([id,label]) => '<button type="button" class="ghost" data-review-filter="' +
-      id + '" aria-pressed="' + String(id === reviewFilter) + '">' + label + '</button>').join("") + '</div>';
-  const card = reviewCard;
-  if (!card) {
-    manualReview = false;
-    const result = cards.length ?
-      '<h3>这一轮没有待复习的卡片</h3><ul class="review-results">' +
-      cards.map((c,index) => {
-        const state = memoryFor(c.key);
-        const due = dueDates.get(c.key);
-        const next = due ? new Date(due).toLocaleDateString("zh-CN",{month:"numeric",day:"numeric"}) + " 再复习" : "";
-        return '<li><b class="hint-mark" lang="en"' + reviewTapeStyle(c.target) + '>' + esc(c.target.text) + '</b>' +
-          '<span class="review-status-text">' + memoryTag(state) + '<span class="muted">' + esc(next) + '</span>' +
-          '<button class="plain review-jump" data-review-jump="' + index + '" aria-label="回原文看 ' + esc(c.target.text) + '">回原文 ↗</button></span></li>';
-      }).join("") + '</ul>'
-      : allCards.length ? '<h3>这个筛选下暂时没有卡片</h3>' :
-        '<h3>先从原文找一个想记的词</h3><p class="muted">双击单词贴上胶带，也可以划选短语，在右栏点「贴上标记」。</p>';
-    get("review-body").innerHTML = header + '<div class="review-card">'+result+
-      '<div class="review-tools"><button class="ghost" id="continue-reading">返回原文</button>' +
-      (cards.length ? '<button class="plain" id="review-all">再复习一轮</button>' : '') + '</div></div>';
-    get("continue-reading").onclick = () => openMaterial(readerArticleId);
-    if (get("review-all")) get("review-all").onclick = () => {
-      manualReview = true;
-      reviewedThisRound.clear();
-      postponed.clear();
-      previouslyRetried.clear();
-      transitionReview();
-    };
-    for (const button of get("review-body").querySelectorAll("[data-review-jump]")) {
-      button.onclick = () => openReviewSource(cards[Number(button.dataset.reviewJump)].target);
-    }
-    return;
-  }
-  const target = card.target, entry = target.entry;
-  const source = getMaterial(target.materialId);
-  const heading = '<h2 lang="en">'+esc(target.text)+'</h2>' +
-    (source ? '<p class="muted">' + esc(source.exam + " · " + source.info.label) + '</p>' : '');
-  const tools = '<div class="review-tools"><button class="ghost" id="show-hint" aria-expanded="'+hint+'">'+(hint?'收起原句':'看原句')+'</button>' +
-    (source ? '<button class="plain" id="review-source">回原文 ↗</button>' : '') + '</div>';
-  const original = '<p class="review-hint" id="review-original" lang="en"' + (hint ? '' : ' hidden') + '>' +
-    reviewSentence(target) + '</p>';
-  const item = entry?.meaning ? null : dictionaryEntry(target);
-  const curtain = '<button type="button" class="ghost review-mask" id="reveal-answer" aria-controls="review-answer-content" aria-expanded="' +
-    answer + '">' + (answer ? "遮住中文" : "想一想，再揭开中文") + '</button>';
-  const response = '<div class="review-reply" id="review-reply"><div class="review-answer" id="review-answer-content"' +
-    (answer ? '' : ' hidden inert') + '>' +
-    (entry?.meaning ? explanation("meaning","语境释义",'<p><b>' + esc(entry.meaning) + '</b></p>') :
-      explanation("meaning","常用义项",dictionarySenses(item)) + wordFormsPanel(item)) +
-    entryExtras(entry) +
-    '<div class="rating">'+Object.entries(schedule).map(([key,value])=>'<button class="ghost" data-rating="'+key+'" data-memory="'+key+'">'+value.label+'</button>').join("")+'</div></div>' +
-    '<span id="review-cover" class="review-paper-screen" aria-hidden="true" hidden></span></div>';
-  get("review-body").innerHTML = header+'<div class="review-card">'+heading+tools+original+curtain+response+'</div>';
-  const hintButton = get("show-hint");
-  hintButton.setAttribute("aria-controls","review-original");
-  hintButton.onclick = () => {
-    hint = !hint;
-    hintButton.textContent = hint ? "收起原句" : "看原句";
-    hintButton.setAttribute("aria-expanded",String(hint));
-    revealBlock(get("review-original"),hint);
-  };
-  if (get("review-source")) get("review-source").onclick = () => openReviewSource(target);
-  get("reveal-answer").onclick = () => showReviewAnswer(!answer);
-  for (const b of get("review-body").querySelectorAll("[data-rating]")) b.onclick = () => {
-    if (!answer || card !== reviewCard) return;
-    const score = b.dataset.rating;
-    if (score === "again" && !previouslyRetried.has(card.key)) {
-      postponed.add(card.key);
-      previouslyRetried.add(card.key);
-      ratings.set(card.key,score);
-      dueDates.delete(card.key);
-    } else {
-      ratings.set(card.key,score);
-      dueDates.set(card.key,nextDue(schedule[score].days));
-      if (manualReview) reviewedThisRound.add(card.key);
-    }
-    markState();
-    saveReading();
-    if (activeLookup) renderLookup();
-    changeReviewCard(null); transitionReview(true);
-    get("show-hint")?.focus({preventScroll:true});
-  };
-}
-function showReviewAnswer(open) {
-  const button = get("reveal-answer");
-  const frame = get("review-reply");
-  const content = get("review-answer-content");
-  const cover = get("review-cover");
-  answer = open;
-  button.textContent = open ? "遮住中文" : "想一想，再揭开中文";
-  button.setAttribute("aria-expanded",String(open));
-  content.inert = !open;
-  content.setAttribute("aria-hidden",String(!open));
-  if (reduceMotion.matches || !frame.animate) {
-    stopEffect(frame);
-    stopEffect(cover);
-    frame.classList.remove("motion-clipping");
-    cover.hidden = true;
-    content.hidden = !open;
-    return;
-  }
-  const from = frame.getBoundingClientRect().height;
-  const shown = {transform:"scaleX(.02)",opacity:0};
-  const masked = {transform:"scaleX(1)",opacity:1};
-  const current = cover.hidden ? (open ? masked : shown) : {
-    transform:getComputedStyle(cover).transform,opacity:getComputedStyle(cover).opacity,
-  };
-  stopEffect(frame);
-  content.hidden = false;
-  cover.hidden = false;
-  playEffect(cover,[current,open ? shown : masked],{duration:open ? 230 : 149,after:() => { cover.hidden = true; }});
-  const to = open ? frame.getBoundingClientRect().height : 0;
-  resizeContent(frame,from,to,() => { content.hidden = !open; },{duration:open ? 212 : 149});
-}
-function transitionReview(advance = false) {
-  renderReview();
-  const card = get("review-body").querySelector(".review-card");
-  if (!card) return;
-  if (advance && card.getBoundingClientRect().top < 12) card.scrollIntoView({block:"start",behavior:"instant"});
-  if (advance) playEffect(card,[
-    {transform:"translate(17px,10px) scale(.984)",opacity:.72},
-    {transform:"translate(0,0) scale(1)",opacity:1},
-  ],{duration:255});
-  else smoothIn(card,{distance:5,opacity:.78,duration:175});
-}
-get("review-body").addEventListener("click",(event) => {
-  const filter = event.target.closest("[data-review-filter]");
-  if (!filter || reviewFilter === filter.dataset.reviewFilter) return;
-  reviewFilter = filter.dataset.reviewFilter;
-  changeReviewCard(null);
-  transitionReview();
-  get("review-body").querySelector('[data-review-filter="' + reviewFilter + '"]').focus();
-});
-const quizPairs = [
-  [["economist","经济学家"],["economics","经济学"]],
-  [["pension","养老金"],["passion","热情"]],
-  [["career","职业生涯"],["carrier","运送者；载体"]],
-  [["vary","有所不同"],["very","非常"]],
-  [["isolation","孤立；隔绝"],["insulation","隔热；绝缘"]],
-  [["occupation","职业"],["occasion","场合；时机"]],
-  [["physical","身体的；物理的"],["physician","医生"]],
-];
-const pairVisits = new Map(), matchMistakes = new Map();
-const matched = new Set();
-let matchRound = [], pickedMatch = null, wrongChoice = null;
-function shuffle(items) {
-  const copy = [...items];
-  for (let i = copy.length-1; i > 0; i--) {
-    const j = Math.floor(Math.random()*(i+1));
-    [copy[i],copy[j]] = [copy[j],copy[i]];
-  }
-  return copy;
-}
-function drawMatchLines(animateWord) {
-  const board = get("match-board").getBoundingClientRect();
-  const output = get("match-lines");
-  output.replaceChildren();
-  if (board.width === 0) return;
-  for (const word of matched) {
-    const from = get("match-words").querySelector('[data-match="' + word + '"]').getBoundingClientRect();
-    const to = get("match-meanings").querySelector('[data-match="' + word + '"]').getBoundingClientRect();
-    const dx = to.left-from.right, dy = (to.top+to.height/2)-(from.top+from.height/2);
-    const line = document.createElement("i");
-    const rotation = "rotate(" + Math.atan2(dy,dx) + "rad)";
-    line.className = "match-line";
-    Object.assign(line.style,{left:(from.right-board.left)+"px",
-      top:(from.top+from.height/2-board.top-1)+"px",width:Math.hypot(dx,dy)+"px",transform:rotation});
-    output.append(line);
-    if (word === animateWord) playEffect(line,[
-      {opacity:.5,transform:rotation+" scaleX(.10)"},{opacity:1,transform:rotation+" scaleX(1)"}
-    ],{duration:210});
-  }
-}
-function setMatchFeedback(text, retry = false) {
-  get("match-feedback").textContent = text;
-  get("match-feedback").dataset.result = retry ? "retry" : "ok";
-}
-function syncMatch(animateWord) {
-  for (const button of get("match-board").querySelectorAll(".match-option")) {
-    const id = button.dataset.match;
-    const complete = matched.has(id);
-    button.disabled = complete;
-    if (button.lang === "en") button.setAttribute("aria-pressed",String(!complete && pickedMatch === id));
-    button.querySelector(".match-check").textContent = complete ? "✓" : "";
-    if (button.parentElement.id === "match-meanings" && id === wrongChoice) button.dataset.miss = "true";
-    else delete button.dataset.miss;
-  }
-  get("match-progress").textContent = matched.size + " / " + matchRound.length + " 已配对";
-  drawMatchLines(animateWord);
-}
-function chooseMeaning(word) {
-  if (!pickedMatch) {
-    setMatchFeedback("先选左边的单词。",true);
-    return;
-  }
-  if (pickedMatch !== word) {
-    matchMistakes.set(pickedMatch,(matchMistakes.get(pickedMatch) || 0)+1);
-    wrongChoice = word;
-    setMatchFeedback("这两个没配上。再给 " + pickedMatch + " 选一个意思。",true);
-    syncMatch();
-    return;
-  }
-  matched.add(word);
-  wrongChoice = null;
-  pickedMatch = null;
-  const done = matched.size === matchRound.length;
-  setMatchFeedback(done ? "这一组全部配对了。" : "配对成功，选下一个词。");
-  syncMatch(word);
-  const nextWord = get("match-words").querySelector("button:enabled");
-  (nextWord || get("match-next")).focus({preventScroll:true});
-}
-function startMatchRound() {
-  const needsWork = new Set(groupCards(marks.values()).filter((card) => {
-    const state = memoryFor(card.key);
-    return state === "again" || state === "hinted";
-  }).map((card) => card.target.entry?.head));
-  const score = (pair) => pair.reduce((total,[word]) =>
-    total + (needsWork.has(word) ? 5 : 0) + Math.min(matchMistakes.get(word) || 0,3),0) -
-    (pairVisits.get(pair) || 0)*4;
-  const pairs = shuffle(quizPairs).sort((a,b) => score(b)-score(a)).slice(0,3);
-  for (const pair of pairs) pairVisits.set(pair,(pairVisits.get(pair) || 0)+1);
-  matchRound = shuffle(pairs.flat());
-  let meanings = shuffle(matchRound);
-  if (meanings.every((entry,index) => entry === matchRound[index])) meanings = [...meanings.slice(1),meanings[0]];
-  matched.clear();
-  pickedMatch = null;
-  wrongChoice = null;
-  const option = (id, label, isWord) => '<button type="button" class="match-option" data-match="' +
-    esc(id) + '"' + (isWord ? ' lang="en" aria-pressed="false"' : '') + '><span class="match-label">' +
-    esc(label) + '</span><span class="match-check" aria-hidden="true"></span></button>';
-  get("match-words").innerHTML = '<h2>单词</h2>' + matchRound.map(([word]) => option(word,word,true)).join("");
-  get("match-meanings").innerHTML = '<h2>意思</h2>' + meanings.map(([word,meaning]) => option(word,meaning,false)).join("");
-  for (const button of get("match-words").querySelectorAll("button")) button.onclick = () => {
-    pickedMatch = pickedMatch === button.dataset.match ? null : button.dataset.match;
-    wrongChoice = null;
-    setMatchFeedback(pickedMatch ? "给 " + pickedMatch + " 选一个意思。" : "");
-    syncMatch();
-  };
-  for (const button of get("match-meanings").querySelectorAll("button")) {
-    button.onclick = () => chooseMeaning(button.dataset.match);
-  }
-  setMatchFeedback("");
-  syncMatch();
-}
-get("match-next").onclick = () => {
-  startMatchRound();
-  get("match-words").querySelector("button")?.focus({preventScroll:true});
-};
-if (typeof ResizeObserver === "function") {
-  new ResizeObserver(() => drawMatchLines()).observe(get("match-board"));
-}
-
-let currentPage = "read", readerArticleId = sampleId, visitingSource = false, savedReadingScroll = 0;
-let readingScrollTimer = 0, ignoreReadingScrollUntil = 0, readingScrollTop = 0, savedPin, resumeHighlightTimer = 0;
-const pageIds = {read:"workspace",review:"review",match:"matching",library:"library"};
-function suspendReadingTracking() {
-  clearTimeout(readingScrollTimer);
-  readingScrollTimer = 0;
-  ignoreReadingScrollUntil = performance.now()+240;
-}
-function visibleReadingLine() {
-  return captureLine(get("reader"),get("passage").querySelectorAll(".word"));
-}
-function refreshReadingBookmark() {
-  savedPin?.removeAttribute("data-saved");
-  const position = readingPositions.get(material.id);
-  savedPin = position ? get("passage").querySelector('[data-bookmark="'+position.paragraph+'"]') : null;
-  if (savedPin) savedPin.dataset.saved = "";
-}
-function resolveReadingPosition(position) {
-  const exact = bySentence.get(position.sentence);
-  const match = exact?.display === position.text && readingOrder.has(exact.id) ? exact :
-    material.sentences.map(({id}) => bySentence.get(id)).find((sentence) => sentence.display === position.text);
-  const sentence = match || byParagraph.get(position.paragraph)?.[0];
-  return sentence && {sentence,word:match ? Math.min(position.word,match.words.length-1) : 0};
-}
-function rememberReadingWord(node, explicit = false) {
-  const token = node && byWord.get(node.dataset.token);
-  if (!token || !readingOrder.has(token.sentence)) return;
-  if (!explicit && (visitingSource || material.id !== readerArticleId)) return;
-  mergeReadingPositions(readingPositions,decodeReadingPositions(readLocal(readingStorage,{})?.readingPositions));
-  const old = readingPositions.get(material.id);
-  const previous = old && resolveReadingPosition(old);
-  const sentence = bySentence.get(token.sentence);
-  if (!explicit && previous) {
-    const difference = readingOrder.get(token.sentence) - readingOrder.get(previous.sentence.id);
-    if (difference < 0 || (difference === 0 && token.index <= previous.word)) return;
-  }
-  if (explicit) {
-    suspendReadingTracking();
-    readerArticleId = material.id;
-    visitingSource = false;
-    savedReadingScroll = get("reader").scrollTop;
-  }
-  readingPositions.set(material.id,{
-    sentence:sentence.id,text:sentence.display,word:token.index,paragraph:sentence.paragraph,
-    label:sentence.paragraphLabel || "",updatedAt:Math.max(Date.now(),(old?.updatedAt || 0)+1),
-  });
-  startCurrentPassage(false);
-  saveReading();
-  refreshReadingBookmark();
-  if (explicit) flash("已记为续读位置");
-}
-function flushReadingPosition(saveFirst = false) {
-  const pending = Boolean(readingScrollTimer);
-  clearTimeout(readingScrollTimer);
-  readingScrollTimer = 0;
-  if (currentPage !== "read" || visitingSource || !material || articleReview.active()) return;
-  if (pending || (saveFirst && startedPassages.has(material.id) && !readingPositions.has(material.id))) {
-    rememberReadingWord(visibleReadingLine()?.node);
-  }
-}
-function queueReadingPosition() {
-  clearTimeout(readingScrollTimer);
-  readingScrollTimer = 0;
-  const top = get("reader").scrollTop;
-  const forward = top > readingScrollTop;
-  readingScrollTop = top;
-  if (!forward || currentPage !== "read" || visitingSource || articleReview.active() ||
-      dividerDrag || performance.now() < ignoreReadingScrollUntil) return;
-  readingScrollTimer = setTimeout(flushReadingPosition,180);
-}
-function resumeReadingPosition() {
-  const position = readingPositions.get(material.id);
-  const point = position && resolveReadingPosition(position);
-  const word = point && bySentencePosition.get(point.sentence.id+":"+point.word);
-  if (!word) return false;
-  suspendReadingTracking();
-  const reader = get("reader");
-  reader.scrollTop += word.getBoundingClientRect().top-reader.getBoundingClientRect().top-Math.min(120,reader.clientHeight*.24);
-  closePeek();
-  clearTimeout(resumeHighlightTimer);
-  reader.querySelector(".resume-target")?.classList.remove("resume-target");
-  word.classList.add("resume-target");
-  resumeHighlightTimer = setTimeout(() => word.classList.remove("resume-target"),1500);
-  return true;
-}
-function showPage(page) {
-  if (currentPage === page) return;
-  articleReview.close();
-  if (currentPage === "read" && !visitingSource) {
-    flushReadingPosition(true);
-    savedReadingScroll = get("reader").scrollTop;
-  }
-  setAppearanceOpen(false);
-  get("appearance-toggle").hidden = page !== "read";
-  currentPage = page;
-  for (const [kind,id] of Object.entries(pageIds)) {
-    get(id).hidden = kind !== page;
-    if (kind === page) get(kind+"-tab").setAttribute("aria-current","page");
-    else get(kind+"-tab").removeAttribute("aria-current");
-  }
-  closePeek(true,true); selectParagraph(null);
-  window.scrollTo(0,0);
-  if (page === "review") {
-    renderReview();
-    smoothIn(get("review-body"),{distance:5,duration:175});
-  } else if (page === "match") {
-    if (!matchRound.length) startMatchRound();
-    else drawMatchLines();
-    smoothIn(get("matching").querySelector(".match-inner"),{distance:5,duration:175});
-  } else if (page === "library") {
-    renderLibrary();
-    smoothIn(get("library").querySelector(".library-inner"),{distance:5,duration:175});
-  } else {
-    restoreAside();
-    refreshTapes();
-  }
-  markState();
-}
-function openMaterial(id,{visit = false} = {}) {
-  articleReview.close();
-  const wasReading = currentPage === "read";
-  const wasVisiting = visitingSource;
-  const changed = material.id !== id;
-  if (!wasVisiting && wasReading && (changed || visit)) {
-    flushReadingPosition(true);
-    savedReadingScroll = get("reader").scrollTop;
-  } else if (!visit) {
-    flushReadingPosition();
-  }
-  if (changed && !renderMaterial(id)) return false;
-  visitingSource = visit;
-  showPage("read");
-  if (visit) return true;
-  if (readerArticleId !== id) savedReadingScroll = 0;
-  readerArticleId = id;
-  if (!resumeReadingPosition() && (changed || wasVisiting || !wasReading)) {
-    suspendReadingTracking();
-    get("reader").scrollTop = savedReadingScroll;
-  }
-  saveReading();
-  return true;
-}
-
-const studyClock = createStudyClock();
-const idleDialog = get("idle-dialog");
-function renderClock({phase,visible,elapsed}) {
-  const seconds = Math.floor(elapsed/1000);
-  const pad = (value) => String(value).padStart(2,"0");
-  const hours = Math.floor(seconds/3600);
-  const time = (hours ? pad(hours)+":" : "") + pad(Math.floor(seconds/60)%60) + ":" + pad(seconds%60);
-  if (get("clock-time").textContent !== time) get("clock-time").textContent = time;
-  get("study-clock").dataset.clock = phase === "running" && visible ? "running" : phase === "idle" ? "idle" : "paused";
-  const label = {idle:"开始",paused:"继续",running:"暂停",confirm:"继续"}[phase];
-  if (get("clock-toggle").textContent !== label) get("clock-toggle").textContent = label;
-  get("clock-toggle").title = label+"计时 · "+time;
-  if (phase === "confirm" && visible && !idleDialog.open) {
-    closePeek();
-    idleDialog.showModal();
-    articleReview.syncTimer();
-    smoothIn(idleDialog,{distance:7,opacity:.55,duration:185});
-  } else if (phase !== "confirm" && idleDialog.open) {
-    idleDialog.close();
-    articleReview.syncTimer();
-  }
-}
-function syncStudyClock() {
-  renderClock(studyClock.update(Date.now(),!document.hidden));
-}
-function registerStudyActivity(event) {
-  if (idleDialog.contains(event.target)) return;
-  const studyArea = event.target.closest?.("#workspace,#review,#matching,#read-tab,#review-tab,#match-tab,#reading-anchor");
-  const state = studyClock.activity(Date.now(),!document.hidden,event.type !== "scroll" && Boolean(studyArea));
-  renderClock(state);
-  if (state.phase === "confirm" && event.cancelable && (event.type === "click" || event.type === "keydown")) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-  }
-}
-function setClockRunning(running) {
-  renderClock(studyClock.setRunning(running,Date.now(),!document.hidden));
-}
-get("idle-continue").onclick = () => setClockRunning(true);
-get("idle-rest").onclick = () => {
-  articleReview.close();
-  setClockRunning(false);
-};
-idleDialog.addEventListener("cancel",(event) => {
-  event.preventDefault();
-  setClockRunning(false);
-});
-get("clock-toggle").onclick = () => {
-  const state = studyClock.update(Date.now(),!document.hidden);
-  if (state.phase === "confirm") renderClock(state);
-  else setClockRunning(state.phase !== "running");
-};
-for (const event of ["click","keydown"]) document.addEventListener(event,registerStudyActivity,{capture:true});
-document.addEventListener("scroll",registerStudyActivity,{capture:true,passive:true});
-for (const event of ["wheel","touchmove"]) {
-  document.addEventListener(event,registerStudyActivity,{capture:true,passive:true});
-  get("reader").addEventListener(event,() => {
-    if (articleReview.active()) return;
-    ignoreReadingScrollUntil = 0;
-    startCurrentPassage();
-  },{passive:true});
-}
-document.addEventListener("visibilitychange",() => {
-  syncStudyClock();
-  if (document.hidden) flushReadingPosition(true);
-  if (!document.hidden && material) {
-    mergeReadingPositions(readingPositions,decodeReadingPositions(readLocal(readingStorage,{})?.readingPositions));
-    refreshReadingBookmark();
-    markState();
-    if (currentPage === "review") renderReview();
-  }
-});
-window.addEventListener("pagehide",() => flushReadingPosition(true));
-setInterval(syncStudyClock,300);
-for (const page of Object.keys(pageIds)) {
-  get(page+"-tab").onclick = () => showPage(page);
-}
-get("read-tab").onclick = () => { if (!articleReview.close(true)) openMaterial(readerArticleId); };
-get("review-tab").onclick = () => {
-  if (currentPage !== "read") showPage("review");
-  else if (!articleReview.close(true)) articleReview.open();
-};
-const library = get("library"), upload = get("paper-upload");
-get("paper-filter").oninput = renderLibrary;
-get("paper-list").onclick = (event) => {
-  const open = event.target.closest("[data-open]");
-  if (open) { openMaterial(open.dataset.open); return; }
-  const related = event.target.closest("[data-related]");
-  if (related) {
-    get("paper-filter").value = catalogue.get(related.dataset.related).title;
-    renderLibrary();
-  }
-};
-get("import-button").onclick = () => upload.click();
-get("copy-import-prompt").onclick = () => void copyImportPrompt();
-get("export-backup").onclick = downloadBackup;
-const backupUpload = get("backup-upload");
-get("import-backup").onclick = () => backupUpload.click();
-backupUpload.onchange = async () => {
-  const file = backupUpload.files[0];
-  backupUpload.value = "";
-  if (!file) return;
-  const button = get("import-backup");
-  button.disabled = true;
-  try {
-    restoreReadingBackup(await readTransferFile(file,8 * 1024 * 1024));
-    importStatus("已合并学习记录。本机已有的同一题作答和复习状态优先。");
-  } catch (error) {
-    importStatus(error.message,"error");
-  } finally {
-    button.disabled = false;
-  }
-};
-upload.onchange = () => {
-  if (!get("import-button").disabled) void importPaper(upload.files[0]);
-  upload.value = "";
-};
-library.addEventListener("dragover",(event) => {
-  if (!event.dataTransfer.types.includes("Files")) return;
-  event.preventDefault();
-  library.classList.add("drop-ready");
-});
-library.addEventListener("dragleave",(event) => {
-  if (!library.contains(event.relatedTarget)) library.classList.remove("drop-ready");
-});
-library.addEventListener("drop",(event) => {
-  event.preventDefault();
-  library.classList.remove("drop-ready");
-  if (get("import-button").disabled || !event.dataTransfer.files.length) return;
-  if (event.dataTransfer.files.length === 1) void importPaper(event.dataTransfer.files[0]);
-  else {
-    get("import-status").textContent = "一次拖入一份试卷文件。";
-    get("import-status").dataset.outcome = "error";
-  }
-});
-
-const divider = get("divider");
-const asideStorage = "judu-reader.aside-ratio";
-let asideRatio = readLocal(asideStorage,null);
-let dividerDrag, asideFrame = 0;
-if (typeof ResizeObserver === "function") {
-  const observer = new ResizeObserver(() => refreshTapes());
-  observer.observe(get("passage"));
-  observer.observe(get("questions"));
-}
-function asideLimits() {
-  const width = get("workspace").clientWidth;
-  return {width,min:width <= 780 ? 220 : 240,max:Math.min(540,Math.round(width*.54))};
-}
-function captureLine(pane, elements) {
-  const viewport = pane.getBoundingClientRect();
-  const line = viewport.top + viewport.height*.34;
-  let nearest = null, distance = Infinity;
-  for (const node of elements) {
-    const rect = node.getBoundingClientRect();
-    if (rect.height === 0 || rect.top < viewport.top || rect.top > viewport.bottom) continue;
-    const gap = Math.abs(rect.top-line);
-    if (gap >= distance) continue;
-    nearest = {pane,node,top:rect.top};
-    distance = gap;
-    if (gap < 4) break;
-  }
-  return nearest;
-}
-function restoreCapturedLine(anchor) {
-  if (anchor?.node?.isConnected) anchor.pane.scrollTop += anchor.node.getBoundingClientRect().top - anchor.top;
-}
-
-const appearanceStorage = "judu-reader.appearance";
-const appearanceToggle = get("appearance-toggle"), appearanceMenu = get("appearance-menu");
-const fontInput = get("reading-size"), widthInput = get("reading-width"), compactInput = get("clock-compact");
-function setAppearanceOpen(open, focus = false) {
-  appearanceMenu.hidden = !open;
-  appearanceToggle.closest(".study-float").toggleAttribute("data-appearance-open",open);
-  appearanceToggle.setAttribute("aria-expanded",String(open));
-  if (focus) (open ? fontInput : appearanceToggle).focus({preventScroll:true});
-}
-function applyAppearance(preserveLine = false) {
-  const reader = get("reader");
-  const line = preserveLine && reader.scrollTop > 0
-    ? visibleReadingLine() || captureLine(reader,bySentencePosition.values()) : null;
-  if (preserveLine) {
-    flushReadingPosition();
-    suspendReadingTracking();
-  }
-  if (fontInput.value === "default") reader.style.removeProperty("--reading-size");
-  else reader.style.setProperty("--reading-size",fontInput.value+"px");
-  reader.style.setProperty("--reading-width",widthInput.value+"px");
-  get("study-clock").toggleAttribute("data-compact",compactInput.checked);
-  restoreCapturedLine(line);
-  if (preserveLine) {
-    refreshTapes();
-    articleReview.align();
-    placePeek();
-  }
-}
-const savedAppearance = readLocal(appearanceStorage,{}) || {};
-if ([...fontInput.options].some(({value}) => value === savedAppearance.font)) fontInput.value = savedAppearance.font;
-widthInput.value = [...widthInput.options].some(({value}) => value === savedAppearance.width) ? savedAppearance.width : "790";
-compactInput.checked = savedAppearance.compact === true;
-applyAppearance();
-appearanceToggle.onclick = () => setAppearanceOpen(appearanceMenu.hidden,appearanceMenu.hidden);
-appearanceMenu.onchange = (event) => {
-  applyAppearance(event.target !== compactInput);
-  const appearance = {font:fontInput.value,width:widthInput.value,compact:compactInput.checked};
-  try { localStorage.setItem(appearanceStorage,JSON.stringify(appearance)); } catch {}
-};
-document.addEventListener("pointerdown",(e) => {
-  if (!appearanceMenu.hidden && !appearanceMenu.contains(e.target) && !appearanceToggle.contains(e.target)) setAppearanceOpen(false);
-});
-appearanceMenu.addEventListener("keydown",(e) => {
-  if (e.key === "Escape") setAppearanceOpen(false,true);
-});
-
-function captureSplitPosition() {
-  const reader = get("reader");
-  const inspector = get("inspector");
-  return [
-    captureLine(reader,lookupWords) || captureLine(reader,bySentencePosition.values()),
-    inspector.scrollTop > 0 ? captureLine(inspector,inspector.querySelectorAll("dt, h2, h3, li, p")) : null,
-  ];
-}
-function setAside(width, anchors = []) {
-  if (divider.offsetWidth === 0) return;
-  const {min,max} = asideLimits();
-  const px = Math.min(max,Math.max(min,Math.round(width)));
-  const workspace = get("workspace");
-  workspace.style.setProperty("--aside",px+"px");
-  divider.setAttribute("aria-valuemin",String(min));
-  divider.setAttribute("aria-valuemax",String(max));
-  divider.setAttribute("aria-valuenow",String(px));
-  divider.setAttribute("aria-valuetext","详解栏宽 "+px+" 像素");
-  anchors.forEach(restoreCapturedLine);
-  articleReview.align();
-  if (!dividerDrag) placePeek();
-}
-function rememberAside() {
-  asideRatio = get("inspector").offsetWidth / asideLimits().width;
-  try { localStorage.setItem(asideStorage,JSON.stringify(asideRatio)); } catch {}
-}
-function restoreAside() {
-  if (typeof asideRatio === "number" && Number.isFinite(asideRatio) && asideRatio > 0) {
-    setAside(asideLimits().width*asideRatio);
-  } else {
-    setAside(get("inspector").offsetWidth);
-    get("workspace").style.removeProperty("--aside");
-  }
-}
-divider.onpointerdown = (e) => {
-  if (e.button !== 0 || dividerDrag) return;
-  flushReadingPosition();
-  suspendReadingTracking();
-  e.preventDefault();
-  divider.focus({preventScroll:true});
-  dividerDrag = {id:e.pointerId,origin:e.clientX,x:e.clientX,width:get("inspector").offsetWidth,
-    anchors:captureSplitPosition()};
-  divider.dataset.dragging = "";
-  divider.setPointerCapture(e.pointerId);
-};
-function paintDivider() {
-  asideFrame = 0;
-  if (dividerDrag) {
-    const {width,origin,x,anchors} = dividerDrag;
-    setAside(width+origin-x,anchors);
-  }
-}
-divider.onpointermove = (e) => {
-  if (dividerDrag?.id !== e.pointerId) return;
-  dividerDrag.x = e.clientX;
-  if (!asideFrame) asideFrame = requestAnimationFrame(paintDivider);
-};
-divider.onlostpointercapture = (e) => {
-  if (dividerDrag?.id !== e.pointerId) return;
-  cancelAnimationFrame(asideFrame);
-  paintDivider();
-  dividerDrag = null;
-  delete divider.dataset.dragging;
-  suspendReadingTracking();
-  rememberAside();
-};
-divider.onkeydown = (e) => {
-  if (!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
-  e.preventDefault();
-  flushReadingPosition();
-  suspendReadingTracking();
-  const {min,max} = asideLimits();
-  const width = get("inspector").offsetWidth;
-  const next = {ArrowLeft:width+16,ArrowRight:width-16,Home:min,End:max}[e.key];
-  setAside(next,captureSplitPosition());
-  rememberAside();
-};
-window.addEventListener("resize",() => {
-  if (currentPage !== "read" || dividerDrag) return;
-  suspendReadingTracking();
-  restoreAside();
-},{passive:true});
-const articleReview = createArticleReview();
-const restoreLastPassage = typeof saved.last === "string" && !getMaterial(saved.last);
-if (typeof saved.last === "string" && getMaterial(saved.last)) readerArticleId = saved.last;
-renderMaterial(readerArticleId);
-restoreAside();
-resumeReadingPosition();
-refreshAnchorButton();
-void loadStoredPapers().then(() => {
-  catalogue = paperCatalogue();
-  if (restoreLastPassage && currentPage === "read" && readerArticleId === sampleId && !visitingSource && getMaterial(saved.last)) {
-    openMaterial(saved.last);
-  }
-  if (currentPage === "library") renderLibrary();
-  refreshAnchorButton();
-}).catch(() => importStatus("暂时无法读取设备里的资料库。","error"));
-</script>
+<script src="prototype-reader-navigation.js?v=285346b5d799"></script>
+<script src="prototype-reader.js?v=bd626bbaea5a"></script>
+<script src="prototype-reader-start.js?v=c810c0ddc41e"></script>
+<!-- pwa-worker:start -->
 <script src="install-web.js"></script>
+<!-- pwa-worker:end -->
+</body>
 </html>
