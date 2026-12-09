@@ -1,0 +1,12 @@
+{
+  "name": "judu-research-dictionary-wsd",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.27.3",
+    "wink-eng-lite-web-model": "1.8.1",
+    "wink-nlp": "2.4.0",
+    "@huggingface/tokenizers": "0.2.0",
+    "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0"
+  }
+}

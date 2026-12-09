@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>句读 · 语境义实验</title>
+<style>
+body{background:#f7f5ef;color:#252820;font:16px/1.55 system-ui,sans-serif;margin:0}
+main{max-width:1040px;margin:65px auto;padding:0 24px}
+h1,h2{line-height:1.25;margin:0 0 14px}h2{font-size:18px}
+header{display:flex;gap:24px;justify-content:space-between;align-items:end;flex-wrap:wrap}
+p{margin:0 0 12px}label{display:grid;gap:8px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #8a8c81;border-radius:7px;padding:7px 12px}
+.sentence{font:25px/1.6 Georgia,serif;background:white;border:1px solid #e0dbd1;border-radius:10px;padding:22px;margin:24px 0 18px}
+mark{background:#e4e8bf;padding:2px 4px;color:inherit}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+article{background:white;border:1px solid #e0dbd1;border-radius:10px;padding:19px;min-height:210px}
+.muted,small{color:#555950}li{margin:.3em 0}ol,ul{padding-left:1.3em}
+@media(max-width:700px){main{margin:25px auto}.columns{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><div><h1>语境义实验</h1><p class="muted">同一个词位的常用义、离线排序与回退状态</p></div>
+<label>测试句<select id="case"></select></label></header>
+<div class="sentence" id="sentence" lang="en"></div>
+<div class="columns">
+<article><h2>原有词典</h2><ul id="dictionary"></ul><small>常用义，使用现有读取逻辑</small></article>
+<article><h2>本地预处理</h2><p id="position">等待分析</p><p id="decision"></p><small>词性来自 Wink。</small></article>
+<article><h2>17M 量化排序</h2><p id="state" aria-live="polite"></p><ol id="ranking" lang="en"></ol><button id="model" type="button">运行本地模型</button></article>
+</div></main><script type="module" src="compare.mjs"></script></body></html>

@@ -1,0 +1,128 @@
+[
+  {
+    "group": "lexicons",
+    "path": "resources/oewn.xml.gz",
+    "url": "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025.xml.gz",
+    "bytes": 11363503,
+    "sha256": "9ca6d1dcb75f822fdd66617f7d9da48142ace38dd544d6ad5e2feca1674ad3fe"
+  },
+  {
+    "group": "lexicons",
+    "path": "resources/cow.tar.xz",
+    "url": "https://github.com/bond-lab/cow/releases/download/v1.1/cow-1.1.tar.xz",
+    "bytes": 2902528,
+    "sha256": "93e9357dda50a38ce626904c2229479afa177df74d9c504aebfeba06ff2f241e"
+  },
+  {
+    "group": "models",
+    "path": "models/ettin17/config.json",
+    "url": "https://huggingface.co/cross-encoder/ettin-reranker-17m-v1/resolve/9e4aa35321a6dd1a43ca313f500c4b4f7cfb5cc6/config.json",
+    "mirror": "https://hf-mirror.com/cross-encoder/ettin-reranker-17m-v1/resolve/main/config.json",
+    "bytes": 1657,
+    "sha256": "f83c222e8684701525bfa5e0aaa2371724974dc7fb728174cca02e280feda1ad"
+  },
+  {
+    "group": "models",
+    "path": "models/ettin17/tokenizer.json",
+    "url": "https://huggingface.co/cross-encoder/ettin-reranker-17m-v1/resolve/9e4aa35321a6dd1a43ca313f500c4b4f7cfb5cc6/tokenizer.json",
+    "mirror": "https://hf-mirror.com/cross-encoder/ettin-reranker-17m-v1/resolve/main/tokenizer.json",
+    "bytes": 3583327,
+    "sha256": "28c5e078e4c52aa37cf0e6de1a212878f3dbd58dd1c70466298efe0b6b86db35"
+  },
+  {
+    "group": "models",
+    "path": "models/ettin17/tokenizer_config.json",
+    "url": "https://huggingface.co/cross-encoder/ettin-reranker-17m-v1/resolve/9e4aa35321a6dd1a43ca313f500c4b4f7cfb5cc6/tokenizer_config.json",
+    "mirror": "https://hf-mirror.com/cross-encoder/ettin-reranker-17m-v1/resolve/main/tokenizer_config.json",
+    "bytes": 488,
+    "sha256": "2b85302525d8c528a9e1fbaea2733472bd00d4755eae881441c8c52b90e2d600"
+  },
+  {
+    "group": "models",
+    "path": "models/ettin17/modules.json",
+    "url": "https://huggingface.co/cross-encoder/ettin-reranker-17m-v1/resolve/9e4aa35321a6dd1a43ca313f500c4b4f7cfb5cc6/modules.json",
+    "mirror": "https://hf-mirror.com/cross-encoder/ettin-reranker-17m-v1/resolve/main/modules.json",
+    "bytes": 678,
+    "sha256": "d8394ab6c24cb0fb80229dafb886fac022ff489e757e3e6ed7d69603d5ae5942"
+  },
+  {
+    "group": "models",
+    "path": "models/ettin17/model.safetensors",
+    "url": "https://huggingface.co/cross-encoder/ettin-reranker-17m-v1/resolve/9e4aa35321a6dd1a43ca313f500c4b4f7cfb5cc6/model.safetensors",
+    "mirror": "https://hf-mirror.com/cross-encoder/ettin-reranker-17m-v1/resolve/main/model.safetensors",
+    "bytes": 67193928,
+    "sha256": "f970cbb7ae7f14082852ca6fb91a3171b346bdd9c78e871e1e8a0fdbde98ceb3"
+  },
+  {
+    "group": "models",
+    "path": "models/ettin17/2_Dense/model.safetensors",
+    "url": "https://huggingface.co/cross-encoder/ettin-reranker-17m-v1/resolve/9e4aa35321a6dd1a43ca313f500c4b4f7cfb5cc6/2_Dense/model.safetensors",
+    "mirror": "https://hf-mirror.com/cross-encoder/ettin-reranker-17m-v1/resolve/main/2_Dense/model.safetensors",
+    "bytes": 262232,
+    "sha256": "85e9596d9250a871deb159fb5db6979e910b4cf181d05c806733c49bc43d47c8"
+  },
+  {
+    "group": "models",
+    "path": "models/ettin17/3_LayerNorm/model.safetensors",
+    "url": "https://huggingface.co/cross-encoder/ettin-reranker-17m-v1/resolve/9e4aa35321a6dd1a43ca313f500c4b4f7cfb5cc6/3_LayerNorm/model.safetensors",
+    "mirror": "https://hf-mirror.com/cross-encoder/ettin-reranker-17m-v1/resolve/main/3_LayerNorm/model.safetensors",
+    "bytes": 2200,
+    "sha256": "de99fa351fb4badb74b56e85fa70b5bbd3fcf4d0e74de79eb749dba1e9e28b4a"
+  },
+  {
+    "group": "models",
+    "path": "models/ettin17/4_Dense/model.safetensors",
+    "url": "https://huggingface.co/cross-encoder/ettin-reranker-17m-v1/resolve/9e4aa35321a6dd1a43ca313f500c4b4f7cfb5cc6/4_Dense/model.safetensors",
+    "mirror": "https://hf-mirror.com/cross-encoder/ettin-reranker-17m-v1/resolve/main/4_Dense/model.safetensors",
+    "bytes": 1172,
+    "sha256": "654827171b89c76d19d663162243f38d63d1ba812ac1ec9c1b36512f1a8e9ce8"
+  },
+  {
+    "group": "models",
+    "path": "models/ettin17/onnx/model_qint8_arm64.onnx",
+    "url": "https://huggingface.co/cross-encoder/ettin-reranker-17m-v1/resolve/9e4aa35321a6dd1a43ca313f500c4b4f7cfb5cc6/onnx/model_qint8_arm64.onnx",
+    "mirror": "https://hf-mirror.com/cross-encoder/ettin-reranker-17m-v1/resolve/main/onnx/model_qint8_arm64.onnx",
+    "bytes": 17127704,
+    "sha256": "b485f6bf9da93544a6caee44c3170d12db4d5aa35350ea21d1dfd4a8281ed903"
+  },
+  {
+    "group": "models",
+    "path": "models/wsd150/answer_letters.json",
+    "url": "https://huggingface.co/sign/Ettin-150m-WSD/resolve/8751b577199d1bb95b74fa2457da7065d57100ae/answer_letters.json",
+    "mirror": "https://hf-mirror.com/sign/Ettin-150m-WSD/resolve/main/answer_letters.json",
+    "bytes": 2694,
+    "sha256": "02915f504301a324efb024fafe468944c652d684ea4092655abfb37f112c8650"
+  },
+  {
+    "group": "models",
+    "path": "models/wsd150/config.json",
+    "url": "https://huggingface.co/sign/Ettin-150m-WSD/resolve/8751b577199d1bb95b74fa2457da7065d57100ae/config.json",
+    "mirror": "https://hf-mirror.com/sign/Ettin-150m-WSD/resolve/main/config.json",
+    "bytes": 2008,
+    "sha256": "687890b2e5607b18a14cb1dd0db599eee17c6b0134bac3b4a05aad052d579ae3"
+  },
+  {
+    "group": "models",
+    "path": "models/wsd150/tokenizer.json",
+    "url": "https://huggingface.co/sign/Ettin-150m-WSD/resolve/8751b577199d1bb95b74fa2457da7065d57100ae/tokenizer.json",
+    "mirror": "https://hf-mirror.com/sign/Ettin-150m-WSD/resolve/main/tokenizer.json",
+    "bytes": 3583327,
+    "sha256": "c4d6854a74370769dcf674360468feb68f80d5c14ab4e9ebe388914f1e646a34"
+  },
+  {
+    "group": "models",
+    "path": "models/wsd150/tokenizer_config.json",
+    "url": "https://huggingface.co/sign/Ettin-150m-WSD/resolve/8751b577199d1bb95b74fa2457da7065d57100ae/tokenizer_config.json",
+    "mirror": "https://hf-mirror.com/sign/Ettin-150m-WSD/resolve/main/tokenizer_config.json",
+    "bytes": 488,
+    "sha256": "c4c3ee656394b5d77dac4d41a582ae91ffd1f0f829edd8991d18a63ef5100d4b"
+  },
+  {
+    "group": "models",
+    "path": "models/wsd150/model.safetensors",
+    "url": "https://huggingface.co/sign/Ettin-150m-WSD/resolve/8751b577199d1bb95b74fa2457da7065d57100ae/model.safetensors",
+    "mirror": "https://hf-mirror.com/sign/Ettin-150m-WSD/resolve/main/model.safetensors",
+    "bytes": 299420880,
+    "sha256": "f588076604118fed90afb7c9763a877c4cdf9eb05f3bd2faa7574e9b18099535"
+  }
+]

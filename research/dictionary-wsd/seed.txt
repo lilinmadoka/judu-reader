@@ -1,0 +1,360 @@
+# Original AI-authored annotations. A family never crosses a split.
+# :: split family category
+# @ compound label: POS / lemma / Chinese gloss / ECDICT surface keyword proxy / OEWN definition pattern
+# Each sentence marks its target exactly once with ⟦ ⟧. Tab separates the annotation evidence.
+:: calibration bank same-pos
+@ finance|n|bank|银行；金融机构|银行|financial institution.*deposit
+After the ATM froze, the ⟦bank⟧ refunded the withdrawal.	ATM refunded a withdrawal
+The bakery opened a business account at a small ⟦bank⟧.	business account
+A borrower asked the online ⟦bank⟧ about a cheaper loan.	borrowing and loan rates
+@ river|n|bank|河岸|岸|sloping land.*body of water
+We dragged the wet canoe up the muddy ⟦bank⟧.	canoe came up from the water
+The flood left a strip of reeds along the eastern ⟦bank⟧.	flood and reeds
+:: calibration bark homograph
+@ tree|n|bark|树皮|树皮|tough protective covering.*woody
+A strip of ⟦bark⟧ peeled off the old birch.	birch outer covering
+After the fire, the pine's ⟦bark⟧ was black on one side.	outer part of a pine
+The beetles bored tunnels beneath the ⟦bark⟧.	tunnels in the tree covering
+@ dog|v|bark|吠叫|吠|^make barking sounds$
+The terrier began to ⟦bark⟧ at the passing cyclist.	terrier's audible response
+Our puppy didn't ⟦bark⟧ when the doorbell rang.	puppy and doorbell
+:: calibration charge same-pos
+@ price|v|charge|收费；收取费用|收费|demand payment
+The clinic will ⟦charge⟧ a small fee for a replacement card.	fee for service
+Most of the stalls do not ⟦charge⟧ extra for delivery.	extra delivery payment
+The hotel may ⟦charge⟧ you for another night.	payment for accommodation
+@ battery|v|charge|给电池充电|充电|energize a battery
+In the morning I forgot to ⟦charge⟧ my dead phone.	depleted phone battery
+Small solar panels can ⟦charge⟧ the battery while the shed is locked.	panels feeding battery
+:: calibration seal homograph
+@ animal|n|seal|海豹|海豹|marine mammals
+A young ⟦seal⟧ climbed onto the buoy and shook off the water.	swimming mammal
+The keeper weighed each ⟦seal⟧ before feeding it fish.	fish fed to animal
+A ⟦seal⟧ surfaced beside the divers and disappeared.	animal surfacing
+@ close|v|seal|密封；封住|密封|make tight|close with or as if
+Please ⟦seal⟧ the jar before the fruit flies get in.	closing a jar firmly
+The mechanic used fresh rubber to ⟦seal⟧ the gap.	rubber making gap airtight
+:: calibration match same-pos
+@ game|n|match|比赛|比赛|formal contest
+A thunderstorm interrupted the tennis ⟦match⟧ at the third set.	tennis sets
+We watched the final ⟦match⟧ from the back row of the stadium.	stadium competition
+The football ⟦match⟧ ended without a goal.	football goals
+@ stick|n|match|火柴|火柴|light.*piece of wood|lighter consisting
+Elena struck a ⟦match⟧ to light the candle.	strike to ignite candle
+The last ⟦match⟧ broke before we could start the fire.	ignition stick broke
+:: calibration spring same-pos
+@ season|n|spring|春天|春|season of growth
+The park fills with blossom each ⟦spring⟧.	time of annual blossom
+Last ⟦spring⟧ we planted tulips after the frost.	annual season after frost
+In ⟦spring⟧ the evenings start to stay light longer.	annual transition in daylight
+@ coil|n|spring|弹簧|弹簧|elastic device
+The broken ⟦spring⟧ underneath the key no longer pushes it up.	elastic device under key
+A loose ⟦spring⟧ in the old chair bounced when I sat down.	elastic internal chair part
+:: calibration address homograph
+@ place|n|address|地址|地址|place where a person.*found|written directions for finding
+I wrote my new ⟦address⟧ on the parcel label.	street destination for mail
+She gave the taxi driver the ⟦address⟧ of the hostel.	location to drive to
+Use the return ⟦address⟧ if nobody collects the package.	mail destination
+@ deal|v|address|处理；应对|处理|^address or apply oneself
+The new policy aims to ⟦address⟧ repeated complaints about noise.	policy tackles issue
+We need to ⟦address⟧ the risk of flooding before we build.	act on problem
+:: calibration conduct homograph
+@ carry|v|conduct|开展；组织进行|实施|direct the course|carry out
+Volunteers will ⟦conduct⟧ interviews with every applicant.	carry out interviews
+The team agreed to ⟦conduct⟧ the experiment twice.	carry out a trial
+Nurses ⟦conduct⟧ regular safety checks.	perform checks
+@ behaviour|n|conduct|行为；举止|行为|manner of acting|behavior
+The referee reviewed the player's ⟦conduct⟧ after the whistle.	what a person did
+The school's code of ⟦conduct⟧ applies on trips too.	rules about behavior
+:: test issue same-pos
+@ topic|n|issue|问题；议题|问题|^an important question that is in dispute
+The tenant raised the ⟦issue⟧ of rising rent at the meeting.	rent as agenda topic
+The committee debated the ⟦issue⟧ for two hours before voting.	question under debate
+We postponed the ⟦issue⟧ of access until the next agenda meeting.	topic on agenda
+@ release|v|issue|发布；发出|发行|^prepare and issue for public distribution|^bring out an official document
+The agency will ⟦issue⟧ a warning if the river rises again.	agency releases warning
+The editors ⟦issued⟧ a public statement after the correction.	public announcement
+:: test run same-pos
+@ exercise|v|run|跑步|跑|move fast by using one.s feet
+Before sunrise the brothers ⟦run⟧ five kilometres on the track.	athletic distance
+Please do not ⟦run⟧ down the slippery stairs.	moving fast on foot
+The coach makes beginners ⟦run⟧ a short lap first.	athletic lap
+@ operate|v|run|经营；管理|经营|direct or control.*projects|be in charge
+The sisters ⟦run⟧ a bicycle repair shop together.	managing a business
+She hopes to ⟦run⟧ the local newspaper after her editor retires.	taking charge
+:: test found inflection
+@ discover|v|find|找到；发现|找到|come upon.*as if by chance|discover or determine the existence|find unexpectedly
+Under the rug, I ⟦found⟧ the coin I had lost.	locate a missing object
+At the lost-property desk we ⟦found⟧ our missing umbrella.	locating a lost item
+In the shed she ⟦found⟧ the key she had been looking for.	search for a key
+@ establish|v|found|创立；建立|创立|^set up or found$
+The graduates plan to ⟦found⟧ an independent school.	set up new school
+The lawyer helped her neighbours ⟦found⟧ a housing cooperative.	create an organization
+:: test leaves inflection
+@ plant|n|leaf|树叶；叶片|叶|main organ of photosynthesis
+The maple's ⟦leaves⟧ reddened after the first frost.	tree parts
+Two dry ⟦leaves⟧ floated on the pond.	fallen plant parts
+A storm tore the ⟦leaves⟧ from the pear tree.	pear tree parts
+@ depart|v|leave|离开；出发|离开|go away from a place
+The last train ⟦leaves⟧ the station at midnight.	departure timetable
+He ⟦leaves⟧ the office early on Fridays.	goes away from office
+:: test better inflection
+@ quality|a|good|更好的；质量更高的|好|having desirable or positive qualities
+We need a ⟦better⟧ lens before we photograph the birds again.	equipment improvement
+This is a much ⟦better⟧ recipe than the one that burned last week.	improved recipe quality
+The new speakers are ⟦better⟧ than the broken ones.	comparing quality
+@ improve|v|better|改善；改进|改善|to make better
+The changes should ⟦better⟧ the lives of night-shift workers.	actively improve living conditions
+Can the software ⟦better⟧ its own performance without a larger server?	make performance improve
+:: test lead homograph
+@ metal|n|lead|铅|铅|heavy.*metallic element
+The lab tested the old paint for ⟦lead⟧.	metal contamination in paint
+The battery contained several plates made of ⟦lead⟧.	battery metal
+Please recycle the weights made of ⟦lead⟧ separately.	metal weights
+@ guide|v|lead|带领；领路|带领|take somebody somewhere
+A volunteer will ⟦lead⟧ visitors through the basement tunnels.	guide people somewhere
+Could you ⟦lead⟧ our group back to the station?	direction to station
+:: test object homograph
+@ thing|n|object|物体；物件|物体|tangible and visible entity
+A small metal ⟦object⟧ rolled under the cupboard.	visible solid item
+The diver lifted a round ⟦object⟧ from the sand.	tangible round item
+A sharp ⟦object⟧ tore through the bag.	physical sharp item
+@ oppose|v|object|反对；表示异议|反对|express.*opposition|raise an objection
+Several neighbours will ⟦object⟧ to the taller fence.	disagreement
+I would ⟦object⟧ if they sold the common land.	express opposition
+:: test crane same-pos
+@ machine|n|crane|起重机|起重机|lifts and moves heavy objects
+A ⟦crane⟧ hoisted the steel beam onto the roof.	heavy construction lifting
+The harbour ⟦crane⟧ lowered a cargo container onto the truck.	cargo lift
+Operators tested the brakes of the tower ⟦crane⟧.	operator of heavy machinery
+@ bird|n|crane|鹤|鹤|wading bird
+A ⟦crane⟧ waded quietly through the shallow marsh.	bird wading in marsh
+The ⟦crane⟧ spread its wings before leaving the pond.	winged animal
+:: test bat same-pos
+@ animal|n|bat|蝙蝠|蝙蝠|winglike membranous appendages|nocturnal mouselike mammal
+At dusk a ⟦bat⟧ swept past the cave entrance.	nocturnal cave animal
+The young ⟦bat⟧ hung upside down in the shed.	upside-down animal
+An insect disappeared as the ⟦bat⟧ swooped.	insect-catcher in flight
+@ stick|n|bat|球棒|球棒|club used for hitting a ball
+He cracked the old ⟦bat⟧ hitting a cricket ball.	cricket striking equipment
+The baseball player tried a lighter ⟦bat⟧ before the game.	baseball equipment
+:: test draft same-pos
+@ text|n|draft|草稿；初稿|草稿|preliminary sketch.*design|preliminary version
+The editor returned a ⟦draft⟧ of the article covered in notes.	unfinalized manuscript
+I will revise the first ⟦draft⟧ of the speech on the train.	version of speech
+She shared a ⟦draft⟧ so her colleagues could edit it.	preliminary editable text
+@ air|n|draft|穿堂风；气流|气流|current of air
+A cold ⟦draft⟧ blew through the loose window frame.	incoming air
+The door gap let in a ⟦draft⟧ that moved the curtain.	moving air through a gap
+:: test mouse same-pos
+@ animal|n|mouse|老鼠；小鼠|老鼠|small rodents
+A ⟦mouse⟧ chewed a hole in the bag of oats.	rodent chewing food
+The owl carried a ⟦mouse⟧ back to its nest.	prey animal
+We heard a ⟦mouse⟧ scratching behind the cupboard.	hidden small animal
+@ device|n|mouse|鼠标|鼠标|hand-operated.*device|device.*cursor
+Use the ⟦mouse⟧ to drag that file into the folder.	computer cursor control
+My wireless ⟦mouse⟧ stopped clicking after the battery died.	computer input hardware
+:: test plot same-pos
+@ story|n|plot|情节|情节|story that is told
+The mystery novel has a ⟦plot⟧ with three unexpected turns.	narrative events
+Her film's ⟦plot⟧ takes place on a night train.	film story
+The last chapter resolved the ⟦plot⟧ neatly.	resolution of a story
+@ land|n|plot|一块地；地块|小块土地|small area of ground
+The gardeners rented a ⟦plot⟧ beside the canal.	a piece of ground
+They staked out a rectangular ⟦plot⟧ for the new greenhouse.	measured piece of ground
+:: test file homograph
+@ document|n|file|文件；档案|文件|^a set of related records.*electronic
+She encrypted the ⟦file⟧ and sent it as an attachment.	one electronic document
+The backup ⟦file⟧ contains data from the old server.	electronic record
+Save the spreadsheet as a separate ⟦file⟧.	a unit of stored computer data
+@ smooth|v|file|用锉刀磨平|锉|smooth with a file
+Please ⟦file⟧ the sharp metal edge until it is smooth.	abrasion with tool
+He used a steel tool to ⟦file⟧ the rough corner.	smooth by abrasion
+:: test light homograph
+@ weight|a|light|轻的；重量小的|轻|weight.*comparatively little|little weight|relatively little physical weight
+The new tent is ⟦light⟧ enough for a child to carry.	low physical weight
+We chose a ⟦light⟧ suitcase to avoid a baggage fee.	low weight for travel
+Those shoes feel ⟦light⟧ even after a full day of hiking.	comparatively little weight
+@ ignite|v|light|点燃|点燃|set fire to|cause to start burning
+Do not ⟦light⟧ the candle near the paper curtains.	ignite a flame
+They used dry twigs to ⟦light⟧ the stove.	start combustion
+:: test fair homograph
+@ just|a|fair|公平公正的|公平|free from favoritism|just and impartial
+The umpire made a ⟦fair⟧ decision for both teams.	impartial judgment
+She wanted a ⟦fair⟧ process for assigning shifts.	procedure without favoritism
+A ⟦fair⟧ judge listens to both sides.	impartial hearing
+@ market|n|fair|集市；展销会|集市|gathering of producers|competitive exhibition of farm
+Local farmers brought honey and wool to the ⟦fair⟧.	gathered vendors
+They set up a food stall at the village ⟦fair⟧.	public event with sellers
+:: test port same-pos
+@ harbour|n|port|港口|港口|place.*seaport|sheltered.*ships|sheltered place.*ships
+The ferry entered the ⟦port⟧ just before the storm.	ship harbour
+At the ⟦port⟧ cranes lifted containers off the ship.	cargo harbour
+The damaged ship returned to the ⟦port⟧ for repairs.	shelter and mooring for ships
+@ wine|n|port|波特酒|葡萄酒|sweet dark.red dessert wine
+They sipped a glass of ⟦port⟧ after dinner.	dessert wine
+The menu paired blue cheese with aged ⟦port⟧.	aged drink with cheese
+:: test jam same-pos
+@ fruit|n|jam|果酱|果酱|preserve.*crushed fruit
+Sofia spread raspberry ⟦jam⟧ on the toast.	fruit preserve spread
+The homemade ⟦jam⟧ was still hot in the jar.	heated preserve
+Use the plum ⟦jam⟧ to fill the biscuits.	fruit spread in food
+@ traffic|n|jam|交通堵塞|堵塞|dense crowd.*vehicles
+A traffic ⟦jam⟧ left us waiting on the bridge for an hour.	stalled traffic
+The road reopened and the ⟦jam⟧ slowly cleared.	traffic congestion clearing
+:: test club same-pos
+@ group|n|club|俱乐部；社团|俱乐部|formal association.*people
+My daughter joined a chess ⟦club⟧ after school.	group of members
+The walking ⟦club⟧ meets every Sunday morning.	organized association
+The photography ⟦club⟧ voted to accept new members.	group accepts members
+@ stick|n|club|棍棒|棍棒|stout stick.*one end|club used.*golf
+The guard raised a wooden ⟦club⟧ from his belt.	weapon made of a stick
+The robber carried a thick ⟦club⟧ in one hand.	weapon held in hand
+:: test swallow homograph
+@ bird|n|swallow|燕子|燕|small long.winged songbird
+A ⟦swallow⟧ built a nest under the eaves.	nesting bird
+The ⟦swallow⟧ darted over the pond after insects.	bird in flight
+A ⟦swallow⟧ returned to the roof each April.	migrating bird
+@ ingest|v|swallow|吞咽；吞下|吞|pass through the esophagus
+You may ⟦swallow⟧ this tablet with a spoonful of yoghurt.	take tablet down throat
+The toddler tried to ⟦swallow⟧ the marble.	solid moves down throat
+:: test pupil same-pos
+@ student|n|pupil|学生|学生|learner.*educational institution
+A new ⟦pupil⟧ joined our science lesson.	student attends class
+The teacher helped one ⟦pupil⟧ catch up on algebra.	student learning math
+Each ⟦pupil⟧ handed in a drawing after class.	school student
+@ eye|n|pupil|瞳孔|瞳孔|contractile aperture.*iris|aperture in the iris
+The nurse shone a lamp into each ⟦pupil⟧.	opening in eye
+The cat's ⟦pupil⟧ narrowed in bright sunlight.	opening contracts in light
+:: test patient homograph
+@ sick|n|patient|病人；患者|病人|person.*requires medical care
+The doctor asked the ⟦patient⟧ about her new prescription.	person receiving care
+A ⟦patient⟧ in room eleven needs a new bandage.	person receiving treatment
+The dentist checked the ⟦patient⟧ before the operation.	person in treatment
+@ calm|a|patient|耐心的|耐心|enduring trying circumstances
+Be ⟦patient⟧ while the child learns to tie his shoes.	willing to wait without frustration
+The instructor stayed ⟦patient⟧ despite the repeated mistakes.	endures mistakes calmly
+:: test key homograph
+@ lock|n|key|钥匙|钥匙|metal device.*lock
+He turned the ⟦key⟧ in the front-door lock.	unlocking a door
+The spare ⟦key⟧ was under a flowerpot.	spare to open lock
+The ⟦key⟧ snapped while I was locking the shed.	locking device
+@ central|a|key|关键的；最重要的|关键|serving as an essential|most important
+Better drainage is a ⟦key⟧ part of the new plan.	essential part
+A ⟦key⟧ reason for leaving was the lack of childcare.	principal reason
+:: test cell same-pos
+@ prison|n|cell|牢房|牢房|room where a prisoner
+The guard brought water to the prisoner's ⟦cell⟧.	room holding prisoner
+The prosecutor visited the holding ⟦cell⟧ before the hearing.	detention room
+The steel door of the ⟦cell⟧ locked automatically.	lockable prison room
+@ biology|n|cell|细胞|细胞|basic structural.*unit.*organisms
+One bacterial ⟦cell⟧ divides into two under the microscope.	biological unit dividing
+The dye moved across the membrane of the ⟦cell⟧.	biological membrane
+:: test compact homograph
+@ small|a|compact|小巧紧凑的|紧凑|^closely and firmly united or packed together
+A ⟦compact⟧ camera fits inside my coat pocket.	small size
+We chose a ⟦compact⟧ model for the narrow shelf.	small dimensions
+The ⟦compact⟧ design uses almost every cubic centimetre.	space-efficient design
+@ agreement|n|compact|协定；协议|契约|signed written agreement|formal agreement
+Three councils signed a ⟦compact⟧ to share water supplies.	formal signed agreement
+After weeks of talks the states reached a regional ⟦compact⟧.	agreement between states
+:: test plane same-pos
+@ aircraft|n|plane|飞机|飞机|aircraft.*fixed wing
+Our ⟦plane⟧ landed after midnight.	aircraft landing
+The pilot circled the runway before the ⟦plane⟧ could land.	pilot and runway
+The ⟦plane⟧ took off with sixty passengers aboard.	aircraft carrying passengers
+@ surface|n|plane|平面|平面|mathematics.*unbounded two.dimensional shape
+All three points lie on the same ⟦plane⟧ in this geometry exercise.	geometric flat surface
+A ⟦plane⟧ divides three-dimensional space into two half-spaces.	mathematical surface
+:: test bass same-pos
+@ fish|n|bass|鲈鱼|鲈|^nontechnical name.*edible marine|^any of various North American freshwater fish
+The angler caught a ⟦bass⟧ beside the reeds.	caught fish
+They released the little ⟦bass⟧ back into the lake.	freshwater fish
+We ordered grilled ⟦bass⟧ and potatoes at the harbour.	edible fish
+@ voice|n|bass|男低音；低音声部|低音|^the lowest adult male singing voice|^the lowest part in polyphonic music
+The choir needed a ⟦bass⟧ for the lowest notes.	low voice in choir
+Tom sang ⟦bass⟧ while his brother sang tenor.	part with lowest vocal range
+:: test minute homograph
+@ time|n|minute|分钟|分钟|unit of time equal to 60
+Please wait one ⟦minute⟧ while the kettle boils.	one unit of time
+I counted how many cars passed in a ⟦minute⟧.	timed count
+The meeting resumed a ⟦minute⟧ after the bell rang.	time interval
+@ tiny|a|minute|微小的|微小|infinitely or immeasurably small|very small
+Under the microscope we found a ⟦minute⟧ crack.	very small flaw
+A ⟦minute⟧ change in colour revealed the contamination.	barely detectable change
+:: test given inflection
+@ provided|v|give|给；提供|给|^cause to have
+Each child was ⟦given⟧ a blanket at the entrance.	passive transfer of an item
+The manager had ⟦given⟧ everyone a spare key.	giving an item
+The workers were ⟦given⟧ a map on the first day.	providing a map
+@ specified|a|given|特定的；指定的|特定|specified in advance
+Only a fixed number can leave at any ⟦given⟧ time.	one specified time
+The graph shows the limit at a ⟦given⟧ temperature.	a particular specified temperature
+:: test figure-out phrase
+@ solve|v|figure out|弄懂；解决|弄清楚|find the solution|solve
+We needed a minute to ⟦figure out⟧ why the tap was leaking.	work out reason
+Can you ⟦figure out⟧ how to open this lock?	find out how
+They finally managed to ⟦figure out⟧ the puzzle after lunch.	solve puzzle
+:: test turn-down discontinuous
+@ reject|v|turn down|拒绝|拒绝|refuse to accept|reject
+She ⟦turned⟧ the offer ⟦down⟧ after reading the contract.	拒绝一份工作邀请
+The committee ⟦turned⟧ his request for a bigger room ⟦down⟧.	rejected application
+@ reduce|v|turn down|调低|调低|^make lower or quieter
+Please ⟦turn⟧ the radio ⟦down⟧ while the baby is sleeping.	reduce volume
+:: test take-off phrase
+@ fly|v|take off|起飞|起飞|^depart from the ground
+Small planes ⟦take off⟧ in the morning to avoid fog.	aircraft becoming airborne
+The last helicopter may ⟦take off⟧ after the rain clears.	helicopter flight begins
+@ clothing|v|take off|脱下|脱下|take away or remove|remove clothes
+Please ⟦take off⟧ your wet coat at the door.	remove clothing
+:: test set-aside discontinuous
+@ reserve|v|set aside|留出；预留|留出|give or assign a resource|set aside for
+We ⟦set⟧ two hours ⟦aside⟧ for the repair.	reserving time
+We ⟦set aside⟧ a room for the visiting group.	reserving a space
+:: test record repeated
+@ document|n|record|记录；档案|记录|anything.*permanent.*record|document.*permanent evidence|compilation of the known facts
+To record the payment, Ken opened the old paper ⟦record⟧.	clicked noun following a same-spelled verb
+@ documenting|v|record|记录；记载|记录|make a record of
+The record explains how to ⟦record⟧ each unusual reading.	clicked verb following same-spelled noun
+:: test dispute long
+@ quarrel|n|dispute|争议；争执|争议|disagreement or argument
+By the time the lift stopped working, the long ⟦dispute⟧ over who would pay for its repairs, which tenants had raised before winter, was still unresolved.	disagreement over paying
+After a year of meetings, the original ⟦dispute⟧ about access, which blocked both sides from signing, returned to court.	disagreement before court
+:: test ground negation
+@ earth|n|ground|地面；地表|地面|solid part of the earth.s surface
+It was not a reason to stop; the pack simply fell on the ⟦ground⟧ beside our feet.	physical surface despite mention of reason
+@ reason|n|ground|理由；根据|理由|rational motive.*belief or action
+She gave no factual ⟦ground⟧ for refusing the appeal, even though mud covered her shoes.	no justification for action
+:: test current negation
+@ flow|n|current|水流；洋流|流|steady flow of a fluid
+The pond had no electricity, but a strong ⟦current⟧ still swept the log away.	flowing water carries object
+@ present|a|current|当前的|当前|occurring in or belonging to the present time
+Our ⟦current⟧ schedule is not the one printed last year.	present schedule despite negated past one
+:: test ambiguity ambiguous
+@ ambiguous|?|?|?|?|
+We discussed the ⟦issue⟧ of this newsletter.	discussion topic or newsletter edition
+She pointed to the ⟦crane⟧.	machine or bird possible
+I noticed a ⟦mouse⟧ behind the desk.	rodent or device possible
+Something was wrong with the ⟦bat⟧.	equipment or animal
+They inspected the ⟦port⟧.	harbour or connection socket
+The ⟦plot⟧ looked interesting.	story or ground possible
+:: test names proper
+@ name|PROPN|?|?|?|
+⟦Nerisov⟧ chaired the preliminary meeting.	original invented personal name
+They changed trains in ⟦Aderville⟧ on Sunday.	original invented place name
+We sent the draft to ⟦Selvona⟧ for comments.	original invented personal name
+The class visited ⟦Mirenford⟧ by bus.	original invented place name
+:: test unknown oov
+@ oov|?|?|?|?|
+The technician wrote ⟦qxzbrindle⟧ on the blank test label.	invented out-of-vocabulary placeholder
+We still cannot interpret ⟦velstrunim⟧ in the handwritten file.	invented out-of-vocabulary placeholder
+Please leave ⟦drelvopt⟧ as it is until we know what it means.	invented out-of-vocabulary placeholder
+The text shows ⟦phramzilt⟧ beside an empty number field.	invented out-of-vocabulary placeholder
+:: test french non-english
+@ fr|?|?|?|?|
+Elle a fermé le ⟦volet⟧ avant la pluie.	French sentence
+Nous avons traversé le ⟦pont⟧ à pied.	French sentence
+:: test chinese non-english
+@ zh|?|?|?|?|
+老师把⟦试卷⟧放在讲台上。	Chinese sentence
+今晚的大风吹翻了⟦木桶⟧。	Chinese sentence

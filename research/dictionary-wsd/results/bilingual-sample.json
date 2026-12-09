@@ -1,0 +1,355 @@
+[
+  {
+    "id": "bank-1",
+    "learner": "银行；金融机构",
+    "keywordProxy": "银行",
+    "ecdictFirst": [
+      "名词",
+      "银行, 堤, 岸"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-bank__1.14.00..",
+        "synset": "oewn-08437235-n",
+        "ili": "i81364",
+        "cowSynset": "cow-08420278-n",
+        "cowTerms": [
+          "银行",
+          "存放款金融机构"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bank-4",
+    "learner": "河岸",
+    "keywordProxy": "岸",
+    "ecdictFirst": [
+      "名词",
+      "银行, 堤, 岸"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-bank__1.17.01..",
+        "synset": "oewn-09236472-n",
+        "ili": "i85041",
+        "cowSynset": "cow-09213565-n",
+        "cowTerms": [
+          "河边",
+          "岸",
+          "岸边"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "issue-1",
+    "learner": "问题；议题",
+    "keywordProxy": "问题",
+    "ecdictFirst": [
+      "名词",
+      "问题；议题",
+      "",
+      "We discussed the issue at the meeting."
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-issue__1.09.01..",
+        "synset": "oewn-05822776-n",
+        "ili": "i67438",
+        "cowSynset": "cow-05814650-n",
+        "cowTerms": [
+          "争议中的事",
+          "待解决的事"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "issue-4",
+    "learner": "发布；发出",
+    "keywordProxy": "发行",
+    "ecdictFirst": [
+      "名词",
+      "问题；议题",
+      "",
+      "We discussed the issue at the meeting."
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-issue__2.32.00..",
+        "synset": "oewn-00969657-v",
+        "ili": "i26434",
+        "cowSynset": "cow-00967625-v",
+        "cowTerms": [
+          "发表",
+          "出版",
+          "发布",
+          "发行"
+        ]
+      },
+      {
+        "sense": "oewn-issue__2.32.01..",
+        "synset": "oewn-01065071-v",
+        "ili": "i26901",
+        "cowSynset": null,
+        "cowTerms": []
+      }
+    ]
+  },
+  {
+    "id": "run-1",
+    "learner": "跑步",
+    "keywordProxy": "跑",
+    "ecdictFirst": [
+      "名词",
+      "跑, 赛跑, 奔跑, 奔跑的路程, 趋向, 流出, 运转时间, 连续"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-run__2.38.00..",
+        "synset": "oewn-01930264-v",
+        "ili": "i31347",
+        "cowSynset": "cow-01926311-v",
+        "cowTerms": [
+          "跑",
+          "跑步",
+          "奔跑"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "run-4",
+    "learner": "经营；管理",
+    "keywordProxy": "经营",
+    "ecdictFirst": [
+      "名词",
+      "跑, 赛跑, 奔跑, 奔跑的路程, 趋向, 流出, 运转时间, 连续"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-run__2.41.02..",
+        "synset": "oewn-02448714-v",
+        "ili": "i33943",
+        "cowSynset": "cow-02443849-v",
+        "cowTerms": [
+          "操作",
+          "管理",
+          "营业",
+          "营"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crane-1",
+    "learner": "起重机",
+    "keywordProxy": "起重机",
+    "ecdictFirst": [
+      "名词",
+      "鹤, 起重机"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-crane__1.06.00..",
+        "synset": "oewn-03131358-n",
+        "ili": "i52471",
+        "cowSynset": "cow-03126707-n",
+        "cowTerms": [
+          "吊车",
+          "起重机"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crane-4",
+    "learner": "鹤",
+    "keywordProxy": "鹤",
+    "ecdictFirst": [
+      "名词",
+      "鹤, 起重机"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-crane__1.05.00..",
+        "synset": "oewn-02015503-n",
+        "ili": "i45946",
+        "cowSynset": "cow-02012849-n",
+        "cowTerms": [
+          "鹤"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "draft-1",
+    "learner": "草稿；初稿",
+    "keywordProxy": "草稿",
+    "ecdictFirst": [
+      "名词",
+      "气流, 草稿, 汇票, 草案"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-draft__1.06.01..",
+        "synset": "oewn-03235488-n",
+        "ili": "i53105",
+        "cowSynset": "cow-03230785-n",
+        "cowTerms": [
+          "草图",
+          "设计图",
+          "略图"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "draft-4",
+    "learner": "穿堂风；气流",
+    "keywordProxy": "气流",
+    "ecdictFirst": [
+      "名词",
+      "气流, 草稿, 汇票, 草案"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-draft__1.19.00..",
+        "synset": "oewn-11542881-n",
+        "ili": "i98156",
+        "cowSynset": "cow-11522448-n",
+        "cowTerms": [
+          "气流",
+          "穿堂风"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "port-1",
+    "learner": "港口",
+    "keywordProxy": "港口",
+    "ecdictFirst": [
+      "名词",
+      "港口, 埠, 舱门, 避风港, 左舷, 炮眼, 姿势, 意义"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-port__1.15.00..",
+        "synset": "oewn-08651532-n",
+        "ili": "i82351",
+        "cowSynset": null,
+        "cowTerms": []
+      }
+    ]
+  },
+  {
+    "id": "port-4",
+    "learner": "波特酒",
+    "keywordProxy": "葡萄酒",
+    "ecdictFirst": [
+      "名词",
+      "港口, 埠, 舱门, 避风港, 左舷, 炮眼, 姿势, 意义"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-port__1.13.00..",
+        "synset": "oewn-07917065-n",
+        "ili": "i78775",
+        "cowSynset": null,
+        "cowTerms": []
+      }
+    ]
+  },
+  {
+    "id": "bass-1",
+    "learner": "鲈鱼",
+    "keywordProxy": "鲈",
+    "ecdictFirst": [
+      "名词",
+      "低沉的声音, 男低音, 椴树"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-bass__1.13.01..",
+        "synset": "oewn-07793488-n",
+        "ili": "i77948",
+        "cowSynset": null,
+        "cowTerms": []
+      },
+      {
+        "sense": "oewn-bass__1.05.00..",
+        "synset": "oewn-02568204-n",
+        "ili": "i49169",
+        "cowSynset": "cow-02565573-n",
+        "cowTerms": [
+          "鲈鱼"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bass-4",
+    "learner": "男低音；低音声部",
+    "keywordProxy": "低音",
+    "ecdictFirst": [
+      "名词",
+      "低沉的声音, 男低音, 椴树"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-bass__1.10.01..",
+        "synset": "oewn-07045779-n",
+        "ili": "i73609",
+        "cowSynset": null,
+        "cowTerms": []
+      },
+      {
+        "sense": "oewn-bass__1.10.00..",
+        "synset": "oewn-06885404-n",
+        "ili": "i72605",
+        "cowSynset": null,
+        "cowTerms": []
+      }
+    ]
+  },
+  {
+    "id": "turn-down-3",
+    "learner": "调低",
+    "keywordProxy": "调低",
+    "ecdictFirst": null,
+    "candidates": [
+      {
+        "sense": "oewn-turn_down__2.30.00..",
+        "synset": "oewn-00268741-v",
+        "ili": "i23057",
+        "cowSynset": "cow-00267855-v",
+        "cowTerms": [
+          "压低",
+          "调低"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ground-2",
+    "learner": "理由；根据",
+    "keywordProxy": "理由",
+    "ecdictFirst": [
+      "名词",
+      "土地, 战场, 场地, 地面, 范围"
+    ],
+    "candidates": [
+      {
+        "sense": "oewn-ground__1.16.00..",
+        "synset": "oewn-09201896-n",
+        "ili": "i84878",
+        "cowSynset": "cow-09178999-n",
+        "cowTerms": [
+          "道理"
+        ]
+      }
+    ]
+  }
+]
