@@ -98,6 +98,7 @@ function resumeReadingPosition() {
 }
 function showPage(page) {
   if (currentPage === page) return;
+  cancelLookupSignal();
   articleReview.close();
   if (currentPage === "read" && !visitingSource) {
     flushReadingPosition(true);

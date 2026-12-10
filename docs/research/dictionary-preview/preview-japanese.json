@@ -1,0 +1,7 @@
+{
+  "format": "judu-reading",
+  "version": 2,
+  "paper": {"id":"article_dictionary_preview_ja","title":"词典预览 · 日语导入","language":"ja"},
+  "sections":[{"type":"reading","sentences":[{"id":"s1","paragraph":1,"text":"図書館で辞書を読みました。"}],
+    "dictionary":[{"head":"辞書","forms":[],"reading":"じしょ","senses":[["名詞","词典","dictionary","辞書を読みました。"]]}],"questions":[]}]
+}

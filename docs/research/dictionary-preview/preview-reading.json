@@ -1,0 +1,21 @@
+{
+  "format": "judu-reading",
+  "version": 2,
+  "paper": {"id":"article_dictionary_preview","title":"词典预览 · 原创阅读","language":"en"},
+  "sections":[{"type":"reading","sentences":[
+    {"id":"s1","paragraph":1,"text":"The tenant raised the issue of rising rent at the meeting."},
+    {"id":"s2","paragraph":1,"text":"The agency will issue a warning if the river rises again."},
+    {"id":"s3","paragraph":2,"text":"Without a manager, she had to run the shop herself."},
+    {"id":"s4","paragraph":2,"text":"To record the payment, Ken opened the old paper record."},
+    {"id":"s5","paragraph":3,"text":"The graduates plan to found an independent school, but they have not found a suitable building."},
+    {"id":"s6","paragraph":3,"text":"The last train leaves the station at midnight, when dry leaves cover the platform."},
+    {"id":"s7","paragraph":4,"text":"A crane waded quietly through the shallow marsh, far from the crane that lifted steel beams."},
+    {"id":"s8","paragraph":4,"text":"That part of the coast was extraordinarily still under a cloudless sky."},
+    {"id":"s9","paragraph":5,"text":"When we figure out why the pump stopped, we will write to the technician about a metal node called zelvarium."},
+    {"id":"s10","paragraph":5,"text":"After the meeting, the editor returned a draft of the article covered in notes."},
+    {"id":"s11","paragraph":6,"text":"The volunteers checked the narrow footpath, brought spare water, and left a handwritten record for the people coming in the morning."},
+    {"id":"s12","paragraph":6,"text":"A quiet visitor sat at the far end of the station and did not notice when a cold draft moved the newspapers on the bench."},
+    {"id":"s13","paragraph":7,"text":"Close to the bottom of the page, an unusually long word gave the second reader a chance to check the height of the lookup hint."},
+    {"id":"s14","paragraph":7,"text":"They set the old poster beside a well-stocked shelf and left a note for the next shift."}
+  ],"questions":[]}]
+}

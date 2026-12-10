@@ -6,6 +6,15 @@ function relationSpelling(word,other) {
   return '<b lang="en">'+letters.join("")+'</b>';
 }
 
+function relationSection(row) {
+  if (row.types.has("personal")) return "你曾记混";
+  if (row.independent || row.types.has("usage")) return "独立义项与用法";
+  if (row.types.has("form")) return "原形与屈折";
+  if (["base","derived","family","origin"].some(type=>row.types.has(type))) return "派生与词族";
+  if (row.types.has("contrast")) return "常见易混";
+  return "形似候选";
+}
+
 function relatedWordsPanel(target,{includeSelf=false,spelling=false}={}) {
   if (!isEnglishLanguage(targetLanguage(target)) || target?.analysisAnchor) return "";
   let rows;
@@ -22,6 +31,16 @@ function relatedWordsPanel(target,{includeSelf=false,spelling=false}={}) {
       '" data-ignored="'+row.ignored+'" aria-label="'+(row.ignored ? '重新推荐 ' : '减少推荐 ')+esc(row.word)+'">'+
       (row.ignored ? "恢复" : "少推荐")+'</button></div></li>';
   }).join("")+'</ul>';
+  const grouped = (rows) => {
+    const groups = new Map();
+    for (const row of rows) {
+      const title = relationSection(row);
+      if (!groups.has(title)) groups.set(title,[]);
+      groups.get(title).push(row);
+    }
+    return [...groups].map(([title,values])=>'<div class="related-category"><h4>'+esc(title)+'</h4>'+
+      list(values)+'</div>').join("");
+  };
   const own=includeSelf && lexicalEntry(id);
   const ownState=own && vocabularyStatus(own,personalLexemes());
   const pending=!spelling && /^[a-z]{4,19}$/.test(id) && lexicalEntry(id);
@@ -30,9 +49,9 @@ function relatedWordsPanel(target,{includeSelf=false,spelling=false}={}) {
     esc(target.materialId || "")+'" data-related-self="'+Boolean(includeSelf)+'"'+(pending ? ' data-related-pending' : '')+
     (active.length || ignored.length || own ? '' : ' hidden')+' aria-label="关联词推荐">'+
     (own ? '<div class="related-self">'+pin({...own,status:ownState})+'</div>' : '')+
-    (active.length ? '<h3>关联词</h3>'+list(active.slice(0,4)) : '')+
-    (active.length>4 ? '<details data-related-extra><summary>更多关联词</summary>'+list(active.slice(4,16))+'</details>' : '')+
-    (ignored.length ? '<details data-related-ignored><summary>已减少推荐</summary>'+list(ignored.slice(0,16))+'</details>' : '')+'</section>';
+    (active.length ? '<h3>关联词</h3>'+grouped(active.slice(0,4)) : '')+
+    (active.length>4 ? '<details data-related-extra><summary>更多关联词</summary>'+grouped(active.slice(4,16))+'</details>' : '')+
+    (ignored.length ? '<details data-related-ignored><summary>已减少推荐</summary>'+grouped(ignored.slice(0,16))+'</details>' : '')+'</section>';
 }
 
 function hydrateRelatedWords(root) {

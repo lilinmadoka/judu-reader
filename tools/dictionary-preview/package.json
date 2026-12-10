@@ -1,0 +1,10 @@
+{
+  "name": "judu-dictionary-preview-tools",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.27.3",
+    "wink-eng-lite-web-model": "1.8.1",
+    "wink-nlp": "2.4.0"
+  }
+}

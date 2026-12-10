@@ -1093,3 +1093,40 @@ body[data-study-page="read"] .workspace[data-article-review] #inspect-dictionary
 .confusion-picker input{display:block;width:100%;margin-top:4px}
 .confusion-picker [role="status"]:empty{display:none}
 .confusion-picker .lookup-parts{margin:0}
+
+/* Shared dictionary display. The only ambient popup remains anchored to the original reader. */
+.tooltip .peek-heading,.peek-dock .peek-heading {display:flex;align-items:baseline;gap:5px;min-width:0}
+.tooltip .peek-heading b,.peek-dock .peek-heading b{margin:0;overflow-wrap:anywhere}
+.peek-heading small{overflow-wrap:anywhere}
+.peek-kind{margin-inline-start:auto;white-space:nowrap;font-size:10px}
+.tooltip .peek-kind,.tooltip .peek-pos{color:#c6e4d7}
+.tooltip[data-compact]{white-space:normal}
+.tooltip .peek-senses,.peek-dock .peek-senses{display:flex;flex-direction:column;gap:1px}
+.peek-dock[hidden]{display:none}
+.peek-sense{overflow-wrap:anywhere}
+.lex-group + .lex-group{margin-block-start:8px;padding-block-start:7px;border-top:1px solid var(--line)}
+.lex-group h4,.related-category h4{margin:0 0 3px;color:var(--green-deep);font-size:12px}
+.lex-group .lex-senses{margin:0;padding:0;list-style:none}
+.lex-group li+li{margin-top:4px;padding-top:0;border:0}
+.lex-group .lex-senses b{font-weight:550;overflow-wrap:anywhere}
+.lex-group details,.lex-form,.lex-source-details{margin-block-start:5px}
+.lex-index{display:flex;flex-wrap:wrap;gap:3px;margin-block-end:7px}
+.lex-index .plain{padding:3px 7px}
+.lex-source-details summary,.lex-form summary,.lex-group summary{cursor:pointer;color:var(--green-deep)}
+.lex-source-details small{color:var(--muted)}
+.related-category + .related-category{margin-top:7px;padding-top:6px;border-top:1px solid var(--line)}
+.related-category .related-words-list{margin-top:0}
+.dictionary-search-dialog:not([open]){display:none}
+.dictionary-search-dialog[open]{display:flex;flex-direction:column;max-height:min(720px,calc(100dvh - 24px));overflow:hidden}
+.dictionary-search-header,#dictionary-search-form,#dictionary-search-status{flex:none}
+.dictionary-search-header small{color:var(--muted)}
+#dictionary-search-result{overflow:auto;min-height:0;overscroll-behavior:contain;overflow-wrap:anywhere}
+.dictionary-search-header button,#dictionary-search-form button{min-height:38px}
+#dictionary-search-input:focus-visible,.lex-index button:focus-visible,.lex-group h4:focus-visible,
+.dictionary-search-dialog summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (pointer:coarse) {
+  .dictionary-search-header button,#dictionary-search-form button,#dictionary-search-input{min-height:44px}
+}
+.lex-group .lex-common{margin:0;color:var(--ink);font-weight:550}
+#dictionary-search-result .explain{padding:8px 11px}
+.tooltip[data-compact] .peek-senses{flex-direction:row;flex-wrap:wrap;gap:1px 10px}

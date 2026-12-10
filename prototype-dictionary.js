@@ -248,12 +248,13 @@ function dictionarySearchSpelling(form) {
 function bindDictionarySearch() {
   const dialog = get("dictionary-search"), input = get("dictionary-search-input");
   const status = get("dictionary-search-status"), result = get("dictionary-search-result");
-  let sourceId = "", language = "en";
+  let sourceId = "", language = "en", returnFocus = null;
 
   function search() {
     const text = input.value.normalize("NFKC").replace(/[–‑]/g,"-").trim()
       .replace(/^["“‘]+|["”.,!?;:。！？；：]+$/g,"").trim();
     result.replaceChildren();
+    result.scrollTop = 0;
     if (!text) { status.textContent = "输入要查的单词或短语。"; return; }
     const words = tokensFor(text,language);
     const target = {text,language,materialId:sourceId,start:0,end:Math.max(0,words.length-1),dictionarySearch:true};
@@ -276,8 +277,11 @@ function bindDictionarySearch() {
     hydrateRelatedWords(result);
   }
 
-  function open(target) {
+  function open(target, trigger) {
+    if (dialog.open || articleReview.active() || settingsDialog.open) return;
+    cancelLookupSignal();
     closePeek();
+    returnFocus = trigger || document.activeElement;
     sourceId = target?.materialId || "";
     language = target?.language || "en";
     input.value = target?.text || "";
@@ -286,10 +290,31 @@ function bindDictionarySearch() {
     input.select();
   }
 
-  get("vocab-dictionary").onclick = () => open();
-  get("inspect-dictionary-search").onclick = () => open(activeLookup || {materialId:material.id,language:material.language});
+  dialog.addEventListener("keydown",event=>{
+    if (event.key!=="Escape") return;
+    event.preventDefault();
+    event.stopPropagation();
+    dialog.close();
+  });
+  dialog.addEventListener("close",() => {
+    if (returnFocus?.isConnected && !returnFocus.closest("[hidden]")) returnFocus.focus({preventScroll:true});
+    returnFocus = null;
+  });
+  get("vocab-dictionary").onclick = (event) => open(undefined,event.currentTarget);
+  get("inspect-dictionary-search").onclick = (event) =>
+    open(activeLookup || {materialId:material.id,language:material.language},event.currentTarget);
   get("inspector").addEventListener("click",event=>{
-    if (event.target.closest("[data-lookup-search]") && activeLookup && !articleReview.active()) open(activeLookup);
+    const button = event.target.closest("[data-lookup-search]");
+    if (button && activeLookup) open(activeLookup,button);
+  });
+  document.addEventListener("click",event=>{
+    const button = event.target.closest("[data-lex-nav]");
+    if (!button) return;
+    const destination = [...button.closest(".explain").querySelectorAll("[data-lex-pos]")].find(group=>group.dataset.lexPos===button.dataset.lexNav);
+    if (destination) {
+      destination.scrollIntoView({block:"nearest"});
+      destination.querySelector("h4").focus({preventScroll:true});
+    }
   });
   get("dictionary-search-form").addEventListener("submit",event=>{ event.preventDefault(); search(); });
   result.addEventListener("click",event=>{

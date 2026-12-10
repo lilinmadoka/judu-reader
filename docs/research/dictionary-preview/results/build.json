@@ -1,0 +1,33 @@
+{
+  "sameBuildBaseline": {
+    "archiveBytes": 18780287,
+    "htmlBytes": 8333881,
+    "htmlDeflateBytes": 2957718
+  },
+  "sameBuildPreview": {
+    "archiveBytes": 18785684,
+    "htmlBytes": 8351809,
+    "htmlDeflateBytes": 2963115
+  },
+  "sameBuildDelta": {
+    "archiveBytes": 5397,
+    "htmlBytes": 17928,
+    "htmlDeflateBytes": 5397
+  },
+  "corePreviewDownload": {
+    "archive": "JuDu-Dictionary-Preview.zip",
+    "bytes": 18785844,
+    "entryBytes": 8351856,
+    "sha256": "ad9c0529c39679b3793636e542eea40b43d83e4d511b4f227fdfb52c6ce92075"
+  },
+  "optionalWinkPreviewDownload": {
+    "archive": "JuDu-Dictionary-Preview-Wink.zip",
+    "bytes": 19850437,
+    "entryBytes": 12669451,
+    "sha256": "45c2d1d2ba5f22f7e276c4738a0fbdce0bab19e6d8be8e48839f49e2361fe460"
+  },
+  "optionalWebWorker": {
+    "rawBytes": 4007207,
+    "gzipBytes": 1046981
+  }
+}

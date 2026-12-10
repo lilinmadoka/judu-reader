@@ -31,6 +31,7 @@ bindStudyTransfer();
 let resumeClockAfterSettings = false;
 bindReaderSettings({
   onOpen() {
+    cancelLookupSignal();
     setAppearanceOpen(false);
     closePeek();
     resumeClockAfterSettings = studyClock.update(Date.now(),!document.hidden).phase === "running";

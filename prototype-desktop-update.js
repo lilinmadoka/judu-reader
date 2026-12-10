@@ -1,4 +1,12 @@
 (() => {
+  if (document.querySelector('meta[name="judu-preview"]')) {
+    const button = document.getElementById("desktop-update-toggle");
+    button.setAttribute("aria-label","句读词典预览");
+    button.setAttribute("title","句读词典预览");
+    button.removeAttribute("aria-haspopup");
+    button.removeAttribute("aria-controls");
+    return;
+  }
   const toggle = document.getElementById("desktop-update-toggle");
   const dialog = document.getElementById("desktop-update-dialog");
   const logoCurrent = document.getElementById("desktop-logo-current");

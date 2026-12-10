@@ -1,0 +1,88 @@
+{
+  "baseline": {
+    "coldDOM": 469.90000009536743,
+    "firstLookupMs": 11.900000095367432,
+    "syncMs": {
+      "n": 126,
+      "p50": 0.9000000953674316,
+      "p95": 1.3000001907348633
+    },
+    "nextFrameMs": {
+      "n": 126,
+      "p50": 16.59999990463257,
+      "p95": 18
+    },
+    "longTasksMs": [
+      63
+    ]
+  },
+  "preview": {
+    "coldDOM": 141.69999980926514,
+    "firstLookupMs": 4.5,
+    "verbPopupNearWord": true,
+    "oldBackup": {
+      "marks": true,
+      "memory": true,
+      "learning": true,
+      "ignores": true,
+      "resume": "s4"
+    },
+    "mobile": {
+      "width": 356,
+      "overflow": false,
+      "scrollable": true,
+      "canClose": true
+    },
+    "syncMs": {
+      "n": 126,
+      "p50": 2.299999713897705,
+      "p95": 4.700000286102295
+    },
+    "nextFrameMs": {
+      "n": 126,
+      "p50": 16.59999990463257,
+      "p95": 18.40000009536743
+    },
+    "winkMs": {
+      "n": 90,
+      "p50": 3.9000000953674316,
+      "p95": 7.699999809265137
+    },
+    "coldReload": {
+      "nav": {
+        "n": 10,
+        "p50": 130,
+        "p95": 201.10000038146973
+      },
+      "firstLookup": {
+        "n": 10,
+        "p50": 1.799999713897705,
+        "p95": 3.200000286102295
+      },
+      "nextFrame": {
+        "n": 10,
+        "p50": 16,
+        "p95": 19
+      },
+      "firstSignal": {
+        "n": 10,
+        "p50": 82.40000009536743,
+        "p95": 132.40000009536743
+      }
+    },
+    "longTasksMs": []
+  },
+  "checks": [
+    "Live popup and inspector preserve multiple same-POS run meanings and standalone focus",
+    "Actual mixed cases, occurrence identity, legacy marks and no stale active Worker response",
+    "Actual related learn/ignore mutation targets and protection across recall, exams and Japanese import",
+    "Laboratory cold/warm timing, continuous reading and paper mode, bottom dock and 390px independent lookup",
+    "PWA cold reopen offline and file:// actual production preview"
+  ],
+  "browser": "Chrome/158.0.8127.108",
+  "runtime": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  }
+}

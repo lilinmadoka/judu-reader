@@ -1008,6 +1008,7 @@ function createArticleReview() {
 
   function open({mode,direct = false,visit = false,priority = null,special=false,matchingOnly=false,returnPage} = {}) {
     if (resume() || session) return;
+    cancelLookupSignal();
     flushReadingPosition(true);
     suspendReadingTracking();
     closePeek(true,true);

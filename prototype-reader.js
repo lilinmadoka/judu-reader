@@ -232,8 +232,8 @@ function flash(message) {
     duration:140,after:() => {toast.hidden = true;},
   }),2200);
 }
-let peekTimer, peekAnchor, peekNormal, peekCompact;
-function closePeek(immediate = false, clearDock = false) {
+let peekTimer, peekAnchor, peekContents;
+function closePeek(immediate = false, clearDock = true) {
   clearTimeout(peekTimer);
   peekAnchor = null;
   if (clearDock) get("peek-dock").hidden = true;
@@ -250,6 +250,28 @@ function closePeek(immediate = false, clearDock = false) {
     });
   }
 }
+function peekCoversText(peek,pane) {
+  const block = peekAnchor.commonAncestorContainer?.parentElement || peekAnchor;
+  const paragraph = block.closest?.(".paragraph,.folio-exercises,.questions");
+  if (!paragraph) return false;
+  const bounds = peek.getBoundingClientRect();
+  const textRange = document.createRange();
+  const inLine = piece => piece.width>0 && piece.height>0 &&
+    piece.left<bounds.right && piece.right>bounds.left && piece.top<bounds.bottom && piece.bottom>bounds.top &&
+    piece.top<pane.bottom && piece.bottom>pane.top;
+  return [paragraph,paragraph.nextElementSibling].some(node => {
+    if (!node) return false;
+    const text = node.querySelector(".english") || node;
+    if (!inLine(text.getBoundingClientRect())) return false;
+    const lines = document.createTreeWalker(text,NodeFilter.SHOW_TEXT);
+    for (let part = lines.nextNode(); part; part = lines.nextNode()) {
+      if (!part.data.trim()) continue;
+      textRange.selectNodeContents(part);
+      if ([...textRange.getClientRects()].some(inLine)) return true;
+    }
+    return false;
+  });
+}
 function placePeek(animate = false) {
   if (!peekAnchor) return;
   const peek = get("peek");
@@ -262,44 +284,47 @@ function placePeek(animate = false) {
   }
   delete peek.dataset.hiding;
   stopEffect(peek);
-  delete peek.dataset.compact;
-  peek.innerHTML = peekNormal;
   peek.hidden = false;
   peek.style.maxWidth = Math.min(340,Math.max(1,pane.width - 16))+"px";
   const top = rect.bottom + 8;
   const room = Math.min(window.innerHeight,pane.bottom) - 8 - top;
-  if (room < peek.offsetHeight) {
-    peek.dataset.compact = "";
-    peek.innerHTML = peekCompact;
-  }
-  if (room < peek.offsetHeight || peek.scrollWidth > peek.clientWidth + 1) {
-    peek.hidden = true;
-    dock.innerHTML = peekNormal;
-    dock.hidden = false;
-    if (animate) smoothIn(dock,{distance:0,opacity:.7,duration:150});
+  for (const compact of [false,true]) {
+    peek.toggleAttribute("data-compact",compact);
+    peek.innerHTML = peekContents;
+    peek.style.left = pane.left + 8 + "px";
+    if (room < peek.offsetHeight || peek.scrollWidth > peek.clientWidth + 1) continue;
+    const width = peek.offsetWidth;
+    const left = Math.max(pane.left + 8, Math.min(rect.left, pane.right - width - 8));
+    const nub = Math.max(8,Math.min(width-8,rect.left+rect.width/2-left));
+    peek.style.setProperty("--peek-nub",nub+"px");
+    Object.assign(peek.style,{left:left+"px",top:top+"px"});
+    if (peekCoversText(peek,pane)) continue;
+    dock.hidden = true;
+    if (animate) playEffect(peek,[{opacity:.83,transform:"translateY(-3px) scale(.97)"},
+      {opacity:1,transform:"none"}],{duration:165});
     return;
   }
-  dock.hidden = true;
-  const width = peek.offsetWidth;
-  const left = Math.max(pane.left + 8, Math.min(rect.left, pane.right - width - 8));
-  const nub = Math.max(8,Math.min(width-8,rect.left+rect.width/2-left));
-  peek.style.setProperty("--peek-nub",nub+"px");
-  Object.assign(peek.style,{left:left+"px",top:top+"px"});
-  if (animate) playEffect(peek,[{opacity:.83,transform:"translateY(-3px) scale(.97)"},
-    {opacity:1,transform:"none"}],{duration:165});
+  peek.hidden = true;
+  dock.innerHTML = peekContents;
+  dock.hidden = false;
+  if (animate) smoothIn(dock,{distance:0,opacity:.7,duration:150});
 }
-function showPeek(target, anchor, item) {
-  const senses = peekDefinitions(item).map(([pos,zh]) =>
-    '<span class="peek-sense">' + (pos ? '<span class="peek-pos">' + esc(pos) + '</span> ' : '') +
-    esc(zh) + '</span>');
-  const head = '<b lang="' + esc(targetLanguage(target)) + '">' + esc(item?.head || target.text) + "</b>";
-  const summary = (meaning) => head + '<span class="peek-senses">' + (meaning || "本地词表暂无收录") + '</span>';
-  peekNormal = summary(senses.join(" · "));
-  peekCompact = summary(senses[0]);
+function showPeek(target, anchor, view) {
+  const senses = view.peek.map(({label,meaning}) =>
+    '<span class="peek-sense"><span class="peek-pos">' + esc(label) + '</span> ' + esc(meaning) + '</span>');
+  const head = '<b lang="' + esc(view.language) + '">' + esc(view.head) + "</b>" +
+    (norm(target.text)!==norm(view.head) ? '<small lang="'+esc(view.language)+'">'+esc(target.text)+'</small>' : '');
+  const summary = content => '<span class="peek-heading">' + head +
+    (senses.length ? '<span class="peek-kind">常用义</span>' : "") + '</span>' +
+    '<span class="peek-senses">' + (content || "本地词表暂无收录") + '</span>';
+  peekContents = summary(senses.join(""));
   peekAnchor = anchor;
   placePeek(true);
   clearTimeout(peekTimer);
-  if (peekAnchor) peekTimer = setTimeout(closePeek,item?.senses?.length > 2 ? 4400 : 3100);
+  if (peekAnchor) peekTimer = setTimeout(() => {
+    const dock = get("peek-dock");
+    closePeek(false,dock.hidden || !get("inspector").matches(":hover,:focus-within"));
+  },senses.length>1 ? 4400 : 3100);
 }
 function makeTarget(sentence, start, end, entry) {
   const first = sentence.words[start], last = sentence.words[end];
@@ -324,16 +349,30 @@ function dictionaryEntry(target) {
     const senses = target.standalone && target.lexeme?.includes("|") ? [target.lexeme] : relatedSenses[form] || [form];
     const verified = senses.map(lexicalEntry).filter(Boolean);
     const normal = offlineEntry(target.text,form);
-    if (verified.length) return {...normal,head:target.text,senses:[...verified.map(row=>[row.pos,row.zh,"",row.example]),
+    if (verified.length) return {...normal,head:target.text,localSenseCount:verified.length,senses:[...verified.map(row=>[row.pos,row.zh,"",row.example]),
       ...(!target.lexeme?.includes("|") ? (normal?.senses || []).filter(([,zh])=>!verified.some(row=>row.zh===zh)) : [])]};
   }
   const local = (target.materialId === material.id ? customDictionary : importedDictionary(getMaterial(target.materialId))).get(form);
   if (!isEnglishLanguage(targetLanguage(target))) return local || null;
+  // Imported common glossaries are separate from the explanations of protected occurrences.
   if (local && target.materialId.endsWith(":reading")) return local;
   if (target.start !== target.end) return dictionary.phrases[dictionary.phraseForms[form]] || local || offlineEntry(target.text,form);
   if (target.text === "US") return {head:"US",senses:[["缩写","美国","short for the United States",""]]};
   if (/^\d+$/.test(form)) return {head:target.text,senses:[["数词","数字 " + target.text,"a numeral",""]]};
   return dictionary.words[dictionary.wordForms[form]] || local || offlineEntry(target.text,form);
+}
+function lookupPresentation(target,item) {
+  const form = norm(target.text);
+  const language = targetLanguage(target);
+  const english = isEnglishLanguage(language);
+  const glossary = (target.materialId===material.id ? customDictionary : importedDictionary(getMaterial(target.materialId))).get(form);
+  const source = item?.offline ? "ECDICT" : glossary===item ? "资料词汇表" : "句读词条";
+  const curatedCount = item?.localSenseCount || 0;
+  const main = curatedCount ? {...item,senses:item.senses.slice(0,curatedCount)} : item;
+  const supplemental = curatedCount ? {senses:item.senses.slice(curatedCount)}
+    : item && english && !item.offline && !target.lexeme?.includes("|") && target.start===target.end
+      ? offlineEntry(target.text,form) : null;
+  return dictionaryLookupView(main,{surface:target.text,language,source,supplemental});
 }
 function findCompanion(target) {
   const sentence = bySentence.get(target.sentence);
@@ -509,6 +548,7 @@ function markState() {
   renderReviewReminders();
 }
 function setLookup(target) {
+  cancelLookupSignal();
   for (const word of lookupWords) word.classList.remove("current");
   activeLookup = target;
   lookupWords = [];
@@ -603,19 +643,41 @@ function dictionaryExtras(item) {
     esc(word.senses.slice(0,2).map((sense) => sense[1]).join("；")) + '</p>';
   return other ? explanation("confusion","易混词",spellingPair(item) + summary(item) + summary(other)) : '';
 }
-function dictionarySenses(item,language = "en") {
-  if (!item) return '<p>本地词典暂未收录这个写法。</p>';
-  return '<ol class="lex-senses">' + item.senses.map(([pos,zh,en,example]) =>
-    '<li>' + (pos ? '<span class="lex-pos">' + esc(pos) + '</span>' : '') + '<b>' + esc(zh) + '</b>' +
-    (en ? '<p lang="' + esc(language) + '">' + esc(en) + '</p>' : '') +
-    (example ? '<p class="lex-example" lang="' + esc(language) + '">' + esc(example) + '</p>' : '') + '</li>'
-  ).join("") + '</ol>';
+function dictionarySenseGroups(groups,language,{limit=Infinity,compactHead=""}={}) {
+  const meanings = (rows) => '<ul class="lex-senses">' + rows.map((sense) =>
+    '<li><b>' + esc(sense.meaning) + '</b>' +
+    (sense.definition ? '<p lang="' + esc(language) + '">' + esc(sense.definition) + '</p>' : '') +
+    (sense.example ? '<p class="lex-example" lang="' + esc(language) + '">' + esc(sense.example) + '</p>' : '') + '</li>'
+  ).join("") + '</ul>';
+  return groups.map(({label,senses}) => {
+    const first = senses.slice(0,limit);
+    const qualifiers = list => list.map(row=>row.pos && row.pos!==label
+      ? {...row, meaning:row.pos + " · " + row.meaning} : row);
+    const extra = senses.slice(limit);
+    const dense = compactHead && !senses.some(row=>row.example || row.definition) &&
+      senses.some(row=>glossarySegments(row.meaning).length>4);
+    const summary = dense ? summarizeSenseGroup({label,senses},compactHead) : "";
+    const display = summary && summary!=="完整释义见详解" ?
+      '<p class="lex-common">'+esc(summary)+'</p><details><summary>完整'+esc(label)+'义项</summary>'+
+        meanings(qualifiers(senses))+'</details>' :
+      meanings(qualifiers(first)) + (extra.length
+        ? '<details><summary>其余'+esc(label)+' · '+extra.length+'</summary>'+meanings(qualifiers(extra))+'</details>' : '');
+    return '<section class="lex-group" data-lex-pos="'+esc(label)+'"><h4 tabindex="-1">'+esc(label)+'</h4>' + display + '</section>';
+  }).join("");
 }
-function wordFormsPanel(item) {
-  if (!item?.variants?.length) return "";
-  return explanation("morph","还可能是这些词形",item.variants.map((entry) =>
-    '<p><b lang="en">' + esc(entry.head) + '</b>' + (entry.type ? ' · ' + esc(entry.type) : '') + '</p>' +
-    dictionarySenses({senses:formSenses(entry).slice(0,2)})
+
+function dictionarySourceDetails(view) {
+  return view.common.length ? '<details class="lex-source-details"><summary>释义来源</summary><ul>' +
+    view.common.flatMap(({label,senses})=>senses.map(sense=>'<li>'+esc(label)+' · '+esc(sense.meaning)+' <small>'+
+      esc(sense.sources.join("、"))+'</small></li>')).join("")+'</ul></details>' : '';
+}
+
+function wordFormsPanel(view) {
+  if (!view.forms.length) return "";
+  return explanation("morph","原形与屈折",view.forms.map((entry) =>
+    '<details class="lex-form"><summary><b lang="en">' + esc(entry.head) + '</b>' +
+    (entry.type ? ' · ' + esc(entry.type) : '') + '</summary>' + dictionarySenseGroups(entry.groups,view.language) +
+    englishDetails(entry) + '</details>'
   ).join(""));
 }
 function wordFormationPanel(target,item) {
@@ -666,15 +728,22 @@ function dictionaryHeading(target,item) {
   return '<div class="lookup-heading"><h2 lang="' + esc(language) + '" tabindex="-1">' + esc(item?.head || target.text) + '</h2>' +
     pronunciationButton(target.text,language) + '</div>' + (meta ? '<p class="muted">' + meta + '</p>' : '');
 }
-function dictionaryDetails(target,item,actions = "") {
-  const language = targetLanguage(target);
-  if (!isEnglishLanguage(language)) return explanation("meaning","常用义项",item ?
-    dictionarySenses(item,language) : '<p>这份资料暂未附这个词的词条。</p>') + actions +
-    (item?.morph ? explanation("morph","构词与词形",'<p>'+esc(item.morph)+'</p>') : "");
-  return explanation("meaning","常用义项",dictionarySenses(item) + englishDetails(item)) + actions +
-    relatedWordsPanel(target,{includeSelf:Boolean(target.dictionarySearch)}) +
-    wordFormationPanel(target,item) + wordFormsPanel(item) + dictionaryExtras(item) +
-    (item?.offline || item?.variants?.length ? '<small class="lex-source">ECDICT 离线词典</small>' : '');
+function dictionaryDetails(target,item,actions = "",view = lookupPresentation(target,item)) {
+  const english = isEnglishLanguage(view.language);
+  const sentence = bySentence.get(target.sentence);
+  const relationTarget = sentence && !analysisVisible(sentence) ? {...target,sourceText:"",entry:undefined} : target;
+  if (!item) return explanation("meaning","常用义项",english ?
+    '<p>本地词典暂未收录这个写法。</p>' : '<p>这份资料暂未附这个词的词条。</p>') + actions +
+    (english ? relatedWordsPanel(relationTarget,{includeSelf:Boolean(target.dictionarySearch)}) : "");
+  const index = view.common.length>3 ? '<nav class="lex-index" aria-label="词性索引">'+view.common.map(group=>
+    '<button class="plain" type="button" data-lex-nav="'+esc(group.label)+'">'+esc(group.label)+'</button>').join("")+'</nav>' : "";
+  const raw = view.raw.length ? '<details class="lex-source-details"><summary>ECDICT 原始细义</summary>' +
+    dictionarySenseGroups(view.raw,view.language) + '</details>' : "";
+  return explanation("meaning","常用义项",index+dictionarySenseGroups(view.common,view.language,{limit:3,compactHead:english ? view.head : ""})+
+    raw + englishDetails(item) + dictionarySourceDetails(view)) + actions +
+    (english ? relatedWordsPanel(relationTarget,{includeSelf:Boolean(target.dictionarySearch)}) +
+      wordFormationPanel(target,item) + wordFormsPanel(view) + dictionaryExtras(item) :
+      item.morph ? explanation("morph","构词与词形",'<p>'+esc(item.morph)+'</p>') : "");
 }
 function updateInspector(html, animate) {
   const content = get("inspect-content");
@@ -714,7 +783,7 @@ function bindTapePart(select,target) {
     saveReading();
   };
 }
-function renderLookup(animate = false, item = dictionaryEntry(activeLookup)) {
+function renderLookup(animate = false, item = dictionaryEntry(activeLookup), view = lookupPresentation(activeLookup,item)) {
   const target = activeLookup;
   const companion = findCompanion(target);
   const {selected,merge} = adjacentTapes(target);
@@ -733,7 +802,7 @@ function renderLookup(animate = false, item = dictionaryEntry(activeLookup)) {
     (companion ? '<button class="plain" id="lookup-companion">查搭配 ' + esc(companion.text) + '</button>' : '') +
     (merge ? '<button class="plain" id="merge-tape">合并贴纸</button>' : '') +
     (selected?.mergeParts ? '<button class="plain" id="split-tape">拆回两张</button>' : '') + '</div>' +
-    (tape ? tapePartControl(tape,"lookup-tape-part") : '')), animate);
+    (tape ? tapePartControl(tape,"lookup-tape-part") : ''),view), animate);
   get("mark-entry").onclick = () => {
     toggleMark(target);
     get("mark-entry")?.focus({preventScroll:true});
@@ -748,14 +817,17 @@ function renderLookup(animate = false, item = dictionaryEntry(activeLookup)) {
   if (selected?.mergeParts) get("split-tape").onclick = () => replaceTape([selected],selected.mergeParts);
 }
 function showLookup(target, anchor, {waitForDoubleClick = false} = {}) {
+  if (articleReview.active()) return;
   startCurrentPassage();
   setInspectedSentence(null);
   setLookup(target);
   get("inspector").scrollTop = 0;
   const item = dictionaryEntry(target);
-  if (anchor) showPeek(target,anchor,item);
+  const view = lookupPresentation(target,item);
+  if (anchor) showPeek(target,anchor,view);
   else closePeek(false,true);
-  renderLookup(true,item);
+  renderLookup(true,item,view);
+  queueLookupSignal(target);
   if (!readerSettings.autoPronounce) return;
   if (waitForDoubleClick) {
     queueLookupPronunciation(target.text,() => activeLookup === target && readerSettings.autoPronounce &&
@@ -1197,7 +1269,7 @@ document.addEventListener("keydown",(event) => {
   }
 });
 document.addEventListener("pointerdown",(event) => {
-  if (!event.target.closest("[data-token]")) closePeek();
+  if (!event.target.closest("[data-token],#inspector")) closePeek();
   if (picking !== null && !event.target.closest(".paragraph.picking, [data-pick]")) selectParagraph(null);
 });
 document.addEventListener("click",(event) => {
