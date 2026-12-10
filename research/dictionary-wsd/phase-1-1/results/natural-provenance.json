@@ -1,0 +1,29 @@
+{
+  "normalization": "Whitespace collapsed only. UTF-16 offsets refer to each stored excerpt.",
+  "results": [
+    {
+      "source": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+      "bytes": 174311,
+      "sha256": "01b38ea4c710a84bc18d0bd41271a5a1a92b94e97b2812f4dece97d4a694725e",
+      "verifiedCases": [
+        "natural-1",
+        "natural-2",
+        "natural-3",
+        "natural-4"
+      ],
+      "split": "calibration"
+    },
+    {
+      "source": "https://www.gutenberg.org/cache/epub/174/pg174.txt",
+      "bytes": 465814,
+      "sha256": "38f36b510417177aa87a6a24c968e3ec63a447b7df36a9c1a7c5a3f2d9e51547",
+      "verifiedCases": [
+        "natural-5",
+        "natural-6",
+        "natural-7",
+        "natural-8"
+      ],
+      "split": "heldout"
+    }
+  ]
+}

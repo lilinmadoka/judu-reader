@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>句读 · 词典研究对照</title>
+<!-- style -->
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span aria-hidden="true">句</span>句读 <small>词典研究</small></div>
+  <div class="top-controls">
+    <label for="case">测试场景</label>
+    <select id="case"></select>
+    <button id="open-dictionary" class="button main" type="button">独立词典 <kbd>/</kbd></button>
+  </div>
+</header>
+<main class="workspace">
+  <section class="paper" aria-labelledby="paper-title">
+    <div class="paper-head"><div><p class="eyebrow">原文</p><h1 id="paper-title">词位与查词</h1></div>
+    <button type="button" id="context-toggle" class="button quiet" aria-pressed="false">词位信号</button></div>
+    <div class="paper-scroll" id="paper-scroll">
+      <div class="reading" id="reading"></div>
+      <p id="mode-message" class="mode-message" hidden></p>
+    </div>
+    <div id="peek-dock" class="peek-dock" aria-live="polite"><span>点击英文单词查词，双击预览贴纸</span></div>
+  </section>
+  <aside id="inspector" class="inspector" aria-labelledby="inspector-label" tabindex="-1">
+    <div class="inspector-top"><h2 id="inspector-label">词汇详解</h2><span id="scope">原文查词</span></div>
+    <div id="detail"></div>
+  </aside>
+</main>
+<div id="peek" class="peek" hidden></div>
+<nav aria-label="原型查看方式" class="variants">
+  <button type="button" data-variant="learning" aria-pressed="true">学习义优先</button>
+  <button type="button" data-variant="index" aria-pressed="false">词性索引</button>
+</nav>
+<p id="announcement" class="sr-only" aria-live="polite"></p>
+<dialog id="dictionary" aria-labelledby="dictionary-title">
+  <div class="modal-head"><div><p class="eyebrow">无原文语境</p><h2 id="dictionary-title">独立词典</h2></div>
+  <button id="close-dictionary" type="button" class="button quiet" aria-label="关闭独立词典">关闭 <kbd>Esc</kbd></button></div>
+  <form id="dictionary-form"><label class="sr-only" for="query">英文词条</label>
+    <input id="query" name="q" autocomplete="off" spellcheck="false" placeholder="输入英文单词或短语">
+    <button class="button main" type="submit">查词</button>
+  </form>
+  <div id="dictionary-detail" class="modal-content"></div>
+</dialog>
+<!-- scripts -->
+</body>
+</html>

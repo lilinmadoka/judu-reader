@@ -1,0 +1,43 @@
+{
+  "rows": 97,
+  "pending": 97,
+  "reviewed": 0,
+  "bySplit": {
+    "phase1-review-only": 88,
+    "heldout": 4,
+    "edge-review-only": 1,
+    "calibration": 4
+  },
+  "byCategory": {
+    "same-pos": 24,
+    "inflection": 13,
+    "homograph": 14,
+    "negation": 4,
+    "ambiguous": 6,
+    "discontinuous": 5,
+    "proper": 4,
+    "phrase": 6,
+    "natural": 8,
+    "non-english": 4,
+    "oov": 4,
+    "repeated": 3,
+    "long": 2
+  },
+  "highMarginDisagreementsSampled": 15,
+  "caseStatus": {
+    "draft1": "old annotation points to sketch; written-work version is a plausible correction awaiting review"
+  },
+  "perFamilyReviewedScores": null,
+  "metricsNotAvailable": [
+    "English candidate recall against verified judgments",
+    "WSD ranking on new partitions",
+    "Chinese learner gloss quality"
+  ],
+  "pack": {
+    "bytes": 11927,
+    "buildMs": 0.3921670000000006,
+    "heads": 10,
+    "senses": 27,
+    "unmapped": 2
+  }
+}

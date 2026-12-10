@@ -1,0 +1,36 @@
+[
+  {
+    "base" : true,
+    "independent" : true,
+    "state" : "ready",
+    "transport" : "loopback",
+    "ua" : "Mozilla\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\/605.1.15 (KHTML, like Gecko)",
+    "wink" : true,
+    "workerSample" : {
+      "aligned" : true,
+      "applied" : true,
+      "id" : 3,
+      "lemma" : "issue",
+      "ms" : 94,
+      "pos" : "NOUN"
+    },
+    "workerSent" : 1
+  },
+  {
+    "base" : true,
+    "independent" : true,
+    "state" : "ready",
+    "transport" : "file",
+    "ua" : "Mozilla\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\/605.1.15 (KHTML, like Gecko)",
+    "wink" : true,
+    "workerSample" : {
+      "aligned" : true,
+      "applied" : true,
+      "id" : 3,
+      "lemma" : "issue",
+      "ms" : 75,
+      "pos" : "NOUN"
+    },
+    "workerSent" : 1
+  }
+]

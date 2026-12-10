@@ -1,0 +1,19 @@
+[
+  {
+    "base" : true,
+    "independent" : true,
+    "state" : "fallback",
+    "transport" : "loopback",
+    "ua" : "Mozilla\/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit\/605.1.15 (KHTML, like Gecko)",
+    "wink" : false,
+    "workerSample" : {
+      "aligned" : false,
+      "applied" : true,
+      "diagnostic" : "RangeError: Maximum call stack size exceeded.",
+      "id" : 3,
+      "ms" : 80,
+      "reason" : "unavailable"
+    },
+    "workerSent" : 1
+  }
+]

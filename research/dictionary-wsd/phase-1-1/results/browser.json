@@ -1,0 +1,62 @@
+{
+  "checks": [
+    "Actual v0.14.8 reader, popup, right panel and dictionary on the same original fixtures",
+    "Same sentence and spelling resolve to two occurrence keys, while the preview card key is shared",
+    "Standalone shared entry renderer, contextual isolation, autofocus, Escape, focus return and variant switch",
+    "Bottom dock, stable paper scroll, synthetic reviewed source gated, protected surfaces and language fallback",
+    "128 timed lookups on several cases, rapid latest-only Worker switch and warmed offline lookup",
+    "Cold no-Worker fallback retains the immediate dictionary",
+    "390px standalone reader, internal scrolling, visible close action and no horizontal overflow",
+    "Chrome file:// single HTML, built-in glossary and a cold Blob Worker with network offline"
+  ],
+  "baseline": {
+    "coldDomInteractiveMs": 230,
+    "firstBaseLookupMs": 9.400000095367432,
+    "logic": {
+      "n": 126,
+      "p50": 1.8000001907348633,
+      "p95": 2.5
+    },
+    "frame": {
+      "n": 126,
+      "p50": 16.699999809265137,
+      "p95": 17.59999990463257
+    },
+    "longTaskMs": []
+  },
+  "prototype": {
+    "coldDomInteractiveMs": 85.2000002861023,
+    "firstBaseLookupMs": 1.8000001907348633,
+    "firstWinkWallMs": 56.700000286102295,
+    "rapidIgnored": 29,
+    "logic": {
+      "n": 128,
+      "p50": 1.1000003814697266,
+      "p95": 1.6000003814697266
+    },
+    "frame": {
+      "n": 128,
+      "p50": 16.200000286102295,
+      "p95": 17.40000009536743
+    },
+    "winkWall": {
+      "n": 128,
+      "p50": 0.6999998092651367,
+      "p95": 1.1000003814697266
+    },
+    "longTaskMs": [],
+    "nonLoopbackRequests": 0,
+    "mobileGeometry": {
+      "width": 354,
+      "viewport": 390,
+      "scroller": true,
+      "noHorizontalOverflow": true
+    }
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "runtime": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v24.21.0"
+  }
+}

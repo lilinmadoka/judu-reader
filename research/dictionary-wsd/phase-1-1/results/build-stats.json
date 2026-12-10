@@ -1,0 +1,30 @@
+{
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "assets": {
+    "webPage": {
+      "raw": 10269,
+      "gzip": 3656
+    },
+    "baseDictionary": {
+      "raw": 5894788,
+      "gzip": 1824350
+    },
+    "prototypeUI": {
+      "raw": 34243,
+      "gzip": 12796
+    },
+    "optionalWinkWorker": {
+      "raw": 4009080,
+      "gzip": 1053038
+    },
+    "fileBundle": {
+      "raw": 10257824,
+      "gzip": 2903675
+    }
+  },
+  "buildMs": 444.58020799999997
+}

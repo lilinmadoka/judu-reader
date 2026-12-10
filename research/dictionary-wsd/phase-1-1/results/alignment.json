@@ -1,0 +1,3650 @@
+{
+  "environment": {
+    "node": "v24.21.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "preservedPhase1Probe": {
+    "exactSource": {
+      "k": 213,
+      "n": 213,
+      "rate": 1,
+      "ci95": [
+        0.982283842214778,
+        1
+      ]
+    },
+    "exactPosition": {
+      "k": 213,
+      "n": 213,
+      "rate": 1,
+      "ci95": [
+        0.982283842214778,
+        1
+      ]
+    },
+    "lemma": {
+      "k": 194,
+      "n": 199,
+      "rate": 0.9748743718592965,
+      "ci95": [
+        0.9425402215555638,
+        0.989221310595632
+      ]
+    },
+    "pos": {
+      "k": 174,
+      "n": 199,
+      "rate": 0.8743718592964824,
+      "ci95": [
+        0.8211229189228196,
+        0.9134404053656894
+      ]
+    },
+    "nonEnglishFallback": {
+      "k": 4,
+      "n": 4,
+      "rate": 1,
+      "ci95": [
+        0.5100999795960008,
+        1
+      ]
+    }
+  },
+  "edge": {
+    "exactSource": {
+      "k": 33,
+      "n": 33,
+      "rate": 1,
+      "ci95": [
+        0.8957265699643882,
+        1
+      ]
+    },
+    "exactPosition": {
+      "k": 33,
+      "n": 33,
+      "rate": 1,
+      "ci95": [
+        0.8957265699643882,
+        1
+      ]
+    },
+    "lemma": {
+      "k": 24,
+      "n": 29,
+      "rate": 0.8275862068965517,
+      "ci95": [
+        0.6545119942718489,
+        0.9240225472852006
+      ]
+    },
+    "pos": {
+      "k": 24,
+      "n": 29,
+      "rate": 0.8275862068965517,
+      "ci95": [
+        0.6545119942718489,
+        0.9240225472852006
+      ]
+    },
+    "nonEnglishFallback": {
+      "k": 3,
+      "n": 3,
+      "rate": 1,
+      "ci95": [
+        0.43849391955098227,
+        1
+      ]
+    }
+  },
+  "natural": {
+    "calibration": {
+      "exactSource": {
+        "k": 4,
+        "n": 4,
+        "rate": 1,
+        "ci95": [
+          0.5100999795960008,
+          1
+        ]
+      },
+      "exactPosition": {
+        "k": 4,
+        "n": 4,
+        "rate": 1,
+        "ci95": [
+          0.5100999795960008,
+          1
+        ]
+      },
+      "lemma": {
+        "k": 2,
+        "n": 4,
+        "rate": 0.5,
+        "ci95": [
+          0.15003570882017148,
+          0.8499642911798285
+        ]
+      },
+      "pos": {
+        "k": 4,
+        "n": 4,
+        "rate": 1,
+        "ci95": [
+          0.5100999795960008,
+          1
+        ]
+      },
+      "nonEnglishFallback": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      }
+    },
+    "heldout": {
+      "exactSource": {
+        "k": 4,
+        "n": 4,
+        "rate": 1,
+        "ci95": [
+          0.5100999795960008,
+          1
+        ]
+      },
+      "exactPosition": {
+        "k": 4,
+        "n": 4,
+        "rate": 1,
+        "ci95": [
+          0.5100999795960008,
+          1
+        ]
+      },
+      "lemma": {
+        "k": 4,
+        "n": 4,
+        "rate": 1,
+        "ci95": [
+          0.5100999795960008,
+          1
+        ]
+      },
+      "pos": {
+        "k": 4,
+        "n": 4,
+        "rate": 1,
+        "ci95": [
+          0.5100999795960008,
+          1
+        ]
+      },
+      "nonEnglishFallback": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "ci95": null
+      }
+    }
+  },
+  "phrase": {
+    "strictRecall": {
+      "k": 13,
+      "n": 16,
+      "rate": 0.8125,
+      "ci95": [
+        0.5699064013154177,
+        0.9340852122641324
+      ]
+    },
+    "strictPrecision": {
+      "k": 13,
+      "n": 17,
+      "rate": 0.7647058823529411,
+      "ci95": [
+        0.5273775411082839,
+        0.9044511092832406
+      ]
+    },
+    "targetSpansAligned": {
+      "k": 16,
+      "n": 16,
+      "rate": 1,
+      "ci95": [
+        0.8063865817272802,
+        1
+      ]
+    },
+    "negativeWithoutPrediction": {
+      "k": 4,
+      "n": 8,
+      "rate": 0.5,
+      "ci95": [
+        0.21521252682444186,
+        0.7847874731755582
+      ]
+    }
+  },
+  "negativeAssertions": 4,
+  "cases": {
+    "phase1": [
+      {
+        "id": "bank-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bank",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bank",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bank-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bank",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bank",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bank-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bank",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bank",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bank-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bank",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bank",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bank-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bank",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bank",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bark-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "bark",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bark",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bark-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "bark",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bark",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bark-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "bark",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bark",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bark-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "bark",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bark",
+        "pos": "VERB"
+      },
+      {
+        "id": "bark-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "bark",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bark",
+        "pos": "VERB"
+      },
+      {
+        "id": "charge-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "charge",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "charge",
+        "pos": "VERB"
+      },
+      {
+        "id": "charge-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "charge",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "charge",
+        "pos": "VERB"
+      },
+      {
+        "id": "charge-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "charge",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "charge",
+        "pos": "VERB"
+      },
+      {
+        "id": "charge-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "charge",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "charge",
+        "pos": "VERB"
+      },
+      {
+        "id": "charge-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "charge",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "charge",
+        "pos": "VERB"
+      },
+      {
+        "id": "seal-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "seal",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "seal",
+        "pos": "NOUN"
+      },
+      {
+        "id": "seal-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "seal",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "seal",
+        "pos": "NOUN"
+      },
+      {
+        "id": "seal-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "seal",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "seal",
+        "pos": "NOUN"
+      },
+      {
+        "id": "seal-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "seal",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "seal",
+        "pos": "VERB"
+      },
+      {
+        "id": "seal-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "seal",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "seal",
+        "pos": "VERB"
+      },
+      {
+        "id": "match-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "match",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "match",
+        "pos": "VERB"
+      },
+      {
+        "id": "match-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "match",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "match",
+        "pos": "NOUN"
+      },
+      {
+        "id": "match-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "match",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "match",
+        "pos": "VERB"
+      },
+      {
+        "id": "match-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "match",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "match",
+        "pos": "NOUN"
+      },
+      {
+        "id": "match-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "match",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "match",
+        "pos": "NOUN"
+      },
+      {
+        "id": "spring-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "spring",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "spring",
+        "pos": "NOUN"
+      },
+      {
+        "id": "spring-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "spring",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "spring",
+        "pos": "NOUN"
+      },
+      {
+        "id": "spring-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "spring",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "spring",
+        "pos": "NOUN"
+      },
+      {
+        "id": "spring-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "spring",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "spring",
+        "pos": "NOUN"
+      },
+      {
+        "id": "spring-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "spring",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "spring",
+        "pos": "NOUN"
+      },
+      {
+        "id": "address-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "address",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "address",
+        "pos": "NOUN"
+      },
+      {
+        "id": "address-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "address",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "address",
+        "pos": "NOUN"
+      },
+      {
+        "id": "address-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "address",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "address",
+        "pos": "VERB"
+      },
+      {
+        "id": "address-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "address",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "address",
+        "pos": "VERB"
+      },
+      {
+        "id": "address-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "address",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "address",
+        "pos": "VERB"
+      },
+      {
+        "id": "conduct-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "conduct",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "conduct",
+        "pos": "VERB"
+      },
+      {
+        "id": "conduct-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "conduct",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "conduct",
+        "pos": "VERB"
+      },
+      {
+        "id": "conduct-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "conduct",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "conduct",
+        "pos": "VERB"
+      },
+      {
+        "id": "conduct-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "conduct",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "conduct",
+        "pos": "VERB"
+      },
+      {
+        "id": "conduct-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "conduct",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "conduct",
+        "pos": "VERB"
+      },
+      {
+        "id": "issue-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "issue",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "issue",
+        "pos": "NOUN"
+      },
+      {
+        "id": "issue-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "issue",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "issue",
+        "pos": "NOUN"
+      },
+      {
+        "id": "issue-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "issue",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "issue",
+        "pos": "NOUN"
+      },
+      {
+        "id": "issue-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "issue",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "issue",
+        "pos": "VERB"
+      },
+      {
+        "id": "issue-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "issue",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "issue",
+        "pos": "VERB"
+      },
+      {
+        "id": "run-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "run",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "run",
+        "pos": "VERB"
+      },
+      {
+        "id": "run-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "run",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "run",
+        "pos": "VERB"
+      },
+      {
+        "id": "run-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "run",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "run",
+        "pos": "VERB"
+      },
+      {
+        "id": "run-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "run",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "run",
+        "pos": "VERB"
+      },
+      {
+        "id": "run-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "run",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "run",
+        "pos": "VERB"
+      },
+      {
+        "id": "found-1",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "find",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "find",
+        "pos": "VERB"
+      },
+      {
+        "id": "found-2",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "find",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "find",
+        "pos": "VERB"
+      },
+      {
+        "id": "found-3",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "find",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "find",
+        "pos": "VERB"
+      },
+      {
+        "id": "found-4",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "found",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "find",
+        "pos": "VERB"
+      },
+      {
+        "id": "found-5",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "found",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "find",
+        "pos": "VERB"
+      },
+      {
+        "id": "leaves-1",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "leaf",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "leave",
+        "pos": "VERB"
+      },
+      {
+        "id": "leaves-2",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "leaf",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "leaf",
+        "pos": "NOUN"
+      },
+      {
+        "id": "leaves-3",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "leaf",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "leaf",
+        "pos": "NOUN"
+      },
+      {
+        "id": "leaves-4",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "leave",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "leave",
+        "pos": "VERB"
+      },
+      {
+        "id": "leaves-5",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "leave",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "leave",
+        "pos": "VERB"
+      },
+      {
+        "id": "better-1",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "good",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "good",
+        "pos": "ADJ"
+      },
+      {
+        "id": "better-2",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "good",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "good",
+        "pos": "ADJ"
+      },
+      {
+        "id": "better-3",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "good",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "good",
+        "pos": "ADJ"
+      },
+      {
+        "id": "better-4",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "better",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "good",
+        "pos": "ADJ"
+      },
+      {
+        "id": "better-5",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "better",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "good",
+        "pos": "ADJ"
+      },
+      {
+        "id": "lead-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "lead",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "lead",
+        "pos": "VERB"
+      },
+      {
+        "id": "lead-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "lead",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "lead",
+        "pos": "VERB"
+      },
+      {
+        "id": "lead-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "lead",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "lead",
+        "pos": "VERB"
+      },
+      {
+        "id": "lead-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "lead",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "lead",
+        "pos": "VERB"
+      },
+      {
+        "id": "lead-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "lead",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "lead",
+        "pos": "VERB"
+      },
+      {
+        "id": "object-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "object",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "object",
+        "pos": "NOUN"
+      },
+      {
+        "id": "object-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "object",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "object",
+        "pos": "NOUN"
+      },
+      {
+        "id": "object-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "object",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "object",
+        "pos": "NOUN"
+      },
+      {
+        "id": "object-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "object",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "object",
+        "pos": "VERB"
+      },
+      {
+        "id": "object-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "object",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "object",
+        "pos": "VERB"
+      },
+      {
+        "id": "crane-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "crane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "crane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "crane-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "crane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "crane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "crane-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "crane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "crane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "crane-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "crane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "crane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "crane-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "crane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "crane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bat-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bat",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bat",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bat-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bat",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bat",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bat-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bat",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bat",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bat-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bat",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bat",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bat-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bat",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bat",
+        "pos": "NOUN"
+      },
+      {
+        "id": "draft-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "draft",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "draft",
+        "pos": "NOUN"
+      },
+      {
+        "id": "draft-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "draft",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "draft",
+        "pos": "NOUN"
+      },
+      {
+        "id": "draft-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "draft",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "draft",
+        "pos": "NOUN"
+      },
+      {
+        "id": "draft-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "draft",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "draft",
+        "pos": "NOUN"
+      },
+      {
+        "id": "draft-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "draft",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "draft",
+        "pos": "NOUN"
+      },
+      {
+        "id": "mouse-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "mouse",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "mouse",
+        "pos": "NOUN"
+      },
+      {
+        "id": "mouse-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "mouse",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "mouse",
+        "pos": "NOUN"
+      },
+      {
+        "id": "mouse-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "mouse",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "mouse",
+        "pos": "NOUN"
+      },
+      {
+        "id": "mouse-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "mouse",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "mouse",
+        "pos": "NOUN"
+      },
+      {
+        "id": "mouse-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "mouse",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "mouse",
+        "pos": "NOUN"
+      },
+      {
+        "id": "plot-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "plot",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plot",
+        "pos": "NOUN"
+      },
+      {
+        "id": "plot-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "plot",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plot",
+        "pos": "NOUN"
+      },
+      {
+        "id": "plot-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "plot",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plot",
+        "pos": "NOUN"
+      },
+      {
+        "id": "plot-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "plot",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plot",
+        "pos": "NOUN"
+      },
+      {
+        "id": "plot-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "plot",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plot",
+        "pos": "NOUN"
+      },
+      {
+        "id": "file-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "file",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "file",
+        "pos": "NOUN"
+      },
+      {
+        "id": "file-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "file",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "file",
+        "pos": "VERB"
+      },
+      {
+        "id": "file-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "file",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "file",
+        "pos": "NOUN"
+      },
+      {
+        "id": "file-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "file",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "file",
+        "pos": "VERB"
+      },
+      {
+        "id": "file-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "file",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "file",
+        "pos": "VERB"
+      },
+      {
+        "id": "light-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "light",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "light",
+        "pos": "ADV"
+      },
+      {
+        "id": "light-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "light",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "light",
+        "pos": "ADJ"
+      },
+      {
+        "id": "light-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "light",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "light",
+        "pos": "ADV"
+      },
+      {
+        "id": "light-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "light",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "light",
+        "pos": "ADJ"
+      },
+      {
+        "id": "light-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "light",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "light",
+        "pos": "VERB"
+      },
+      {
+        "id": "fair-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "fair",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "fair",
+        "pos": "ADJ"
+      },
+      {
+        "id": "fair-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "fair",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "fair",
+        "pos": "ADJ"
+      },
+      {
+        "id": "fair-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "fair",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "fair",
+        "pos": "ADJ"
+      },
+      {
+        "id": "fair-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "fair",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "fair",
+        "pos": "NOUN"
+      },
+      {
+        "id": "fair-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "fair",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "fair",
+        "pos": "ADJ"
+      },
+      {
+        "id": "port-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "port",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "port",
+        "pos": "NOUN"
+      },
+      {
+        "id": "port-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "port",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "port",
+        "pos": "ADJ"
+      },
+      {
+        "id": "port-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "port",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "port",
+        "pos": "NOUN"
+      },
+      {
+        "id": "port-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "port",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "port",
+        "pos": "NOUN"
+      },
+      {
+        "id": "port-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "port",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "port",
+        "pos": "NOUN"
+      },
+      {
+        "id": "jam-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "jam",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "jam",
+        "pos": "NOUN"
+      },
+      {
+        "id": "jam-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "jam",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "jam",
+        "pos": "NOUN"
+      },
+      {
+        "id": "jam-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "jam",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "jam",
+        "pos": "NOUN"
+      },
+      {
+        "id": "jam-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "jam",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "jam",
+        "pos": "NOUN"
+      },
+      {
+        "id": "jam-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "jam",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "jam",
+        "pos": "NOUN"
+      },
+      {
+        "id": "club-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "club",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "club",
+        "pos": "NOUN"
+      },
+      {
+        "id": "club-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "club",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "club",
+        "pos": "NOUN"
+      },
+      {
+        "id": "club-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "club",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "club",
+        "pos": "NOUN"
+      },
+      {
+        "id": "club-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "club",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "club",
+        "pos": "NOUN"
+      },
+      {
+        "id": "club-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "club",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "club",
+        "pos": "NOUN"
+      },
+      {
+        "id": "swallow-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "swallow",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "swallow",
+        "pos": "NOUN"
+      },
+      {
+        "id": "swallow-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "swallow",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "swallow",
+        "pos": "NOUN"
+      },
+      {
+        "id": "swallow-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "swallow",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "swallow",
+        "pos": "NOUN"
+      },
+      {
+        "id": "swallow-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "swallow",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "swallow",
+        "pos": "VERB"
+      },
+      {
+        "id": "swallow-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "swallow",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "swallow",
+        "pos": "VERB"
+      },
+      {
+        "id": "pupil-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "pupil",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "pupil",
+        "pos": "NOUN"
+      },
+      {
+        "id": "pupil-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "pupil",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "pupil",
+        "pos": "NOUN"
+      },
+      {
+        "id": "pupil-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "pupil",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "pupil",
+        "pos": "NOUN"
+      },
+      {
+        "id": "pupil-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "pupil",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "pupil",
+        "pos": "NOUN"
+      },
+      {
+        "id": "pupil-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "pupil",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "pupil",
+        "pos": "NOUN"
+      },
+      {
+        "id": "patient-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "patient",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "patient",
+        "pos": "NOUN"
+      },
+      {
+        "id": "patient-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "patient",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "patient",
+        "pos": "NOUN"
+      },
+      {
+        "id": "patient-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "patient",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "patient",
+        "pos": "NOUN"
+      },
+      {
+        "id": "patient-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "patient",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "patient",
+        "pos": "NOUN"
+      },
+      {
+        "id": "patient-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "patient",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "patient",
+        "pos": "NOUN"
+      },
+      {
+        "id": "key-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "key",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "key",
+        "pos": "ADJ"
+      },
+      {
+        "id": "key-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "key",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "key",
+        "pos": "ADJ"
+      },
+      {
+        "id": "key-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "key",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "key",
+        "pos": "ADJ"
+      },
+      {
+        "id": "key-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "key",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "key",
+        "pos": "ADJ"
+      },
+      {
+        "id": "key-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "key",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "key",
+        "pos": "ADJ"
+      },
+      {
+        "id": "cell-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "cell",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "cell",
+        "pos": "NOUN"
+      },
+      {
+        "id": "cell-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "cell",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "cell",
+        "pos": "NOUN"
+      },
+      {
+        "id": "cell-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "cell",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "cell",
+        "pos": "NOUN"
+      },
+      {
+        "id": "cell-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "cell",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "cell",
+        "pos": "NOUN"
+      },
+      {
+        "id": "cell-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "cell",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "cell",
+        "pos": "NOUN"
+      },
+      {
+        "id": "compact-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "compact",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "compact",
+        "pos": "ADJ"
+      },
+      {
+        "id": "compact-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "compact",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "compact",
+        "pos": "ADJ"
+      },
+      {
+        "id": "compact-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "compact",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "compact",
+        "pos": "ADJ"
+      },
+      {
+        "id": "compact-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "compact",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "compact",
+        "pos": "ADJ"
+      },
+      {
+        "id": "compact-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "compact",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "compact",
+        "pos": "ADJ"
+      },
+      {
+        "id": "plane-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "plane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "plane-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "plane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "plane-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "plane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "plane-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "plane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "plane-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "plane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bass-1",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bass",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bass",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bass-2",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bass",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bass",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bass-3",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bass",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bass",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bass-4",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bass",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bass",
+        "pos": "NOUN"
+      },
+      {
+        "id": "bass-5",
+        "kind": "same-pos",
+        "language": "en",
+        "expectedLemma": "bass",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bass",
+        "pos": "NOUN"
+      },
+      {
+        "id": "minute-1",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "minute",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "minute",
+        "pos": "NOUN"
+      },
+      {
+        "id": "minute-2",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "minute",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "minute",
+        "pos": "NOUN"
+      },
+      {
+        "id": "minute-3",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "minute",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "minute",
+        "pos": "NOUN"
+      },
+      {
+        "id": "minute-4",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "minute",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "minute",
+        "pos": "ADJ"
+      },
+      {
+        "id": "minute-5",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "minute",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "minute",
+        "pos": "ADJ"
+      },
+      {
+        "id": "given-1",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "give",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "give",
+        "pos": "VERB"
+      },
+      {
+        "id": "given-2",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "give",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "give",
+        "pos": "VERB"
+      },
+      {
+        "id": "given-3",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "give",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "give",
+        "pos": "VERB"
+      },
+      {
+        "id": "given-4",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "given",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "given",
+        "pos": "ADJ"
+      },
+      {
+        "id": "given-5",
+        "kind": "inflection",
+        "language": "en",
+        "expectedLemma": "given",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "given",
+        "pos": "ADJ"
+      },
+      {
+        "id": "figure-out-1",
+        "kind": "phrase",
+        "language": "en",
+        "expectedLemma": "figure out",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "figure out",
+        "pos": "VERB"
+      },
+      {
+        "id": "figure-out-2",
+        "kind": "phrase",
+        "language": "en",
+        "expectedLemma": "figure out",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "figure out",
+        "pos": "VERB"
+      },
+      {
+        "id": "figure-out-3",
+        "kind": "phrase",
+        "language": "en",
+        "expectedLemma": "figure out",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "figure out",
+        "pos": "VERB"
+      },
+      {
+        "id": "turn-down-1",
+        "kind": "discontinuous",
+        "language": "en",
+        "expectedLemma": "turn down",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "turn down",
+        "pos": "VERB"
+      },
+      {
+        "id": "turn-down-2",
+        "kind": "discontinuous",
+        "language": "en",
+        "expectedLemma": "turn down",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "turn down",
+        "pos": "VERB"
+      },
+      {
+        "id": "turn-down-3",
+        "kind": "discontinuous",
+        "language": "en",
+        "expectedLemma": "turn down",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "turn down",
+        "pos": "VERB"
+      },
+      {
+        "id": "take-off-1",
+        "kind": "phrase",
+        "language": "en",
+        "expectedLemma": "take off",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "take off",
+        "pos": "VERB"
+      },
+      {
+        "id": "take-off-2",
+        "kind": "phrase",
+        "language": "en",
+        "expectedLemma": "take off",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "take off",
+        "pos": "VERB"
+      },
+      {
+        "id": "take-off-3",
+        "kind": "phrase",
+        "language": "en",
+        "expectedLemma": "take off",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "take off",
+        "pos": "VERB"
+      },
+      {
+        "id": "set-aside-1",
+        "kind": "discontinuous",
+        "language": "en",
+        "expectedLemma": "set aside",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "set aside",
+        "pos": "VERB"
+      },
+      {
+        "id": "set-aside-2",
+        "kind": "discontinuous",
+        "language": "en",
+        "expectedLemma": "set aside",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "set aside",
+        "pos": "VERB"
+      },
+      {
+        "id": "record-1",
+        "kind": "repeated",
+        "language": "en",
+        "expectedLemma": "record",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "record",
+        "pos": "NOUN"
+      },
+      {
+        "id": "record-2",
+        "kind": "repeated",
+        "language": "en",
+        "expectedLemma": "record",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "record",
+        "pos": "VERB"
+      },
+      {
+        "id": "dispute-1",
+        "kind": "long",
+        "language": "en",
+        "expectedLemma": "dispute",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "dispute",
+        "pos": "NOUN"
+      },
+      {
+        "id": "dispute-2",
+        "kind": "long",
+        "language": "en",
+        "expectedLemma": "dispute",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "dispute",
+        "pos": "NOUN"
+      },
+      {
+        "id": "ground-1",
+        "kind": "negation",
+        "language": "en",
+        "expectedLemma": "ground",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "ground",
+        "pos": "NOUN"
+      },
+      {
+        "id": "ground-2",
+        "kind": "negation",
+        "language": "en",
+        "expectedLemma": "ground",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "ground",
+        "pos": "NOUN"
+      },
+      {
+        "id": "current-1",
+        "kind": "negation",
+        "language": "en",
+        "expectedLemma": "current",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "current",
+        "pos": "ADJ"
+      },
+      {
+        "id": "current-2",
+        "kind": "negation",
+        "language": "en",
+        "expectedLemma": "current",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "current",
+        "pos": "ADJ"
+      },
+      {
+        "id": "ambiguity-1",
+        "kind": "ambiguous",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "issue",
+        "pos": "NOUN"
+      },
+      {
+        "id": "ambiguity-2",
+        "kind": "ambiguous",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "crane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "ambiguity-3",
+        "kind": "ambiguous",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "mouse",
+        "pos": "NOUN"
+      },
+      {
+        "id": "ambiguity-4",
+        "kind": "ambiguous",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bat",
+        "pos": "NOUN"
+      },
+      {
+        "id": "ambiguity-5",
+        "kind": "ambiguous",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "port",
+        "pos": "NOUN"
+      },
+      {
+        "id": "ambiguity-6",
+        "kind": "ambiguous",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "plot",
+        "pos": "NOUN"
+      },
+      {
+        "id": "names-1",
+        "kind": "proper",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "nerisov",
+        "pos": "PROPN"
+      },
+      {
+        "id": "names-2",
+        "kind": "proper",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "aderville",
+        "pos": "PROPN"
+      },
+      {
+        "id": "names-3",
+        "kind": "proper",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "selvona",
+        "pos": "PROPN"
+      },
+      {
+        "id": "names-4",
+        "kind": "proper",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "mirenford",
+        "pos": "PROPN"
+      },
+      {
+        "id": "unknown-1",
+        "kind": "oov",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "qxzbrindle",
+        "pos": "NOUN"
+      },
+      {
+        "id": "unknown-2",
+        "kind": "oov",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "velstrunim",
+        "pos": "NOUN"
+      },
+      {
+        "id": "unknown-3",
+        "kind": "oov",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "drelvopt",
+        "pos": "NOUN"
+      },
+      {
+        "id": "unknown-4",
+        "kind": "oov",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "phramzilt",
+        "pos": "NOUN"
+      },
+      {
+        "id": "french-1",
+        "kind": "non-english",
+        "language": "fr",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": false,
+        "aligned": false,
+        "reason": "language"
+      },
+      {
+        "id": "french-2",
+        "kind": "non-english",
+        "language": "fr",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": false,
+        "aligned": false,
+        "reason": "language"
+      },
+      {
+        "id": "chinese-1",
+        "kind": "non-english",
+        "language": "zh",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": false,
+        "aligned": false,
+        "reason": "language"
+      },
+      {
+        "id": "chinese-2",
+        "kind": "non-english",
+        "language": "zh",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": false,
+        "aligned": false,
+        "reason": "language"
+      }
+    ],
+    "edge": [
+      {
+        "id": "edge-1",
+        "kind": "leading-trailing",
+        "language": "en",
+        "expectedLemma": "record",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "record",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-2",
+        "kind": "smart-quotes",
+        "language": "en",
+        "expectedLemma": "say",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "say",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-3",
+        "kind": "curly-contraction",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "could not",
+        "pos": "AUX"
+      },
+      {
+        "id": "edge-4",
+        "kind": "straight-contraction",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "can not",
+        "pos": "AUX"
+      },
+      {
+        "id": "edge-5",
+        "kind": "negative",
+        "language": "en",
+        "expectedLemma": "issue",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "issue",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-6",
+        "kind": "possessive",
+        "language": "en",
+        "expectedLemma": "leaf",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "leave",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-7",
+        "kind": "dash",
+        "language": "en",
+        "expectedLemma": "re-enter",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "re-entered",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-8",
+        "kind": "hyphen",
+        "language": "en",
+        "expectedLemma": "low-income",
+        "expectedPOS": "ADJ",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "low - income",
+        "pos": "ADJ"
+      },
+      {
+        "id": "edge-9",
+        "kind": "nonbreak-hyphen",
+        "language": "en",
+        "expectedLemma": "co‑op",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "co ‑ op",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-10",
+        "kind": "ellipsis",
+        "language": "en",
+        "expectedLemma": "ring",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "ring",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-11",
+        "kind": "decimal",
+        "language": "en",
+        "expectedLemma": "stop",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "stop",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-12",
+        "kind": "abbreviation",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "u.s.",
+        "pos": "PROPN"
+      },
+      {
+        "id": "edge-13",
+        "kind": "abbreviation",
+        "language": "en",
+        "expectedLemma": "find",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "find",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-14",
+        "kind": "crlf",
+        "language": "en",
+        "expectedLemma": "leave",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "leave",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-15",
+        "kind": "tab",
+        "language": "en",
+        "expectedLemma": "leave",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "leave",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-16",
+        "kind": "nbsp",
+        "language": "en",
+        "expectedLemma": "record",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "record",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-17",
+        "kind": "thin-space",
+        "language": "en",
+        "expectedLemma": "arrive",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "arrive",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-18",
+        "kind": "ideographic-space",
+        "language": "en",
+        "expectedLemma": "spread",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "spread",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-19",
+        "kind": "emoji",
+        "language": "en",
+        "expectedLemma": "leave",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "leave",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-20",
+        "kind": "astral-target",
+        "language": "en",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "🧭",
+        "pos": "SYM"
+      },
+      {
+        "id": "edge-21",
+        "kind": "nfc",
+        "language": "en",
+        "expectedLemma": "résumé",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "résumé",
+        "pos": "PROPN"
+      },
+      {
+        "id": "edge-22",
+        "kind": "nfd",
+        "language": "en",
+        "expectedLemma": "résumé",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "résumé",
+        "pos": "PROPN"
+      },
+      {
+        "id": "edge-23",
+        "kind": "script-mix",
+        "language": "en",
+        "expectedLemma": "leave",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "leave",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-24",
+        "kind": "repeat",
+        "language": "en",
+        "expectedLemma": "record",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "record",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-25",
+        "kind": "repeat",
+        "language": "en",
+        "expectedLemma": "record",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "record",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-26",
+        "kind": "repeat",
+        "language": "en",
+        "expectedLemma": "bank",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bank",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-27",
+        "kind": "repeat",
+        "language": "en",
+        "expectedLemma": "bank",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bank",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-28",
+        "kind": "word-boundary",
+        "language": "en",
+        "expectedLemma": "find",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "find",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-29",
+        "kind": "homograph",
+        "language": "en",
+        "expectedLemma": "found",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "find",
+        "pos": "VERB"
+      },
+      {
+        "id": "edge-30",
+        "kind": "punctuation",
+        "language": "en",
+        "expectedLemma": "crane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "crane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-31",
+        "kind": "newlines",
+        "language": "en",
+        "expectedLemma": "crane",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "crane",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-32",
+        "kind": "soft-hyphen",
+        "language": "en",
+        "expectedLemma": "issue",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "issue",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-33",
+        "kind": "punctuation",
+        "language": "en",
+        "expectedLemma": "draft",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "draft",
+        "pos": "NOUN"
+      },
+      {
+        "id": "edge-34",
+        "kind": "zh",
+        "language": "zh",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": false,
+        "aligned": false,
+        "reason": "language"
+      },
+      {
+        "id": "edge-35",
+        "kind": "ja",
+        "language": "ja",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": false,
+        "aligned": false,
+        "reason": "language"
+      },
+      {
+        "id": "edge-36",
+        "kind": "fr",
+        "language": "fr",
+        "expectedLemma": null,
+        "expectedPOS": null,
+        "reconstructed": false,
+        "aligned": false,
+        "reason": "language"
+      }
+    ],
+    "natural": [
+      {
+        "id": "natural-1",
+        "split": "calibration",
+        "language": "en",
+        "expectedLemma": "bank",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "bank",
+        "pos": "NOUN"
+      },
+      {
+        "id": "natural-2",
+        "split": "calibration",
+        "language": "en",
+        "expectedLemma": "daisy-chain",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "daisy - chain",
+        "pos": "NOUN"
+      },
+      {
+        "id": "natural-3",
+        "split": "calibration",
+        "language": "en",
+        "expectedLemma": "rabbit-hole",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "rabbit - hole",
+        "pos": "NOUN"
+      },
+      {
+        "id": "natural-4",
+        "split": "calibration",
+        "language": "en",
+        "expectedLemma": "passage",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "passage",
+        "pos": "NOUN"
+      },
+      {
+        "id": "natural-5",
+        "split": "heldout",
+        "language": "en",
+        "expectedLemma": "studio",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "studio",
+        "pos": "NOUN"
+      },
+      {
+        "id": "natural-6",
+        "split": "heldout",
+        "language": "en",
+        "expectedLemma": "easel",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "easel",
+        "pos": "NOUN"
+      },
+      {
+        "id": "natural-7",
+        "split": "heldout",
+        "language": "en",
+        "expectedLemma": "sitter",
+        "expectedPOS": "NOUN",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "sitter",
+        "pos": "NOUN"
+      },
+      {
+        "id": "natural-8",
+        "split": "heldout",
+        "language": "en",
+        "expectedLemma": "exhibit",
+        "expectedPOS": "VERB",
+        "reconstructed": true,
+        "aligned": true,
+        "lemma": "exhibit",
+        "pos": "VERB"
+      }
+    ],
+    "phrase": [
+      {
+        "id": "phrase-1",
+        "source": "Can you figure out the cause?",
+        "spans": [
+          [
+            8,
+            18
+          ]
+        ],
+        "lemma": "figure out",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "figure out",
+            "spans": [
+              [
+                8,
+                18
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-2",
+        "source": "She figured it out alone.",
+        "spans": [
+          [
+            4,
+            11
+          ],
+          [
+            15,
+            18
+          ]
+        ],
+        "lemma": "figure out",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "figure out",
+            "spans": [
+              [
+                4,
+                11
+              ],
+              [
+                15,
+                18
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-3",
+        "source": "The plane will take off at noon.",
+        "spans": [
+          [
+            15,
+            23
+          ]
+        ],
+        "lemma": "take off",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "take off",
+            "spans": [
+              [
+                15,
+                23
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-4",
+        "source": "Please take them off first.",
+        "spans": [
+          [
+            7,
+            11
+          ],
+          [
+            17,
+            20
+          ]
+        ],
+        "lemma": "take off",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "take off",
+            "spans": [
+              [
+                7,
+                11
+              ],
+              [
+                17,
+                20
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-5",
+        "source": "Use the index to look up the word.",
+        "spans": [
+          [
+            17,
+            24
+          ]
+        ],
+        "lemma": "look up",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "look up",
+            "spans": [
+              [
+                17,
+                24
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-6",
+        "source": "Why don't you look it up?",
+        "spans": [
+          [
+            14,
+            18
+          ],
+          [
+            22,
+            24
+          ]
+        ],
+        "lemma": "look up",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "look up",
+            "spans": [
+              [
+                14,
+                18
+              ],
+              [
+                22,
+                24
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-7",
+        "source": "Please look the unfamiliar term up.",
+        "spans": [
+          [
+            7,
+            11
+          ],
+          [
+            32,
+            34
+          ]
+        ],
+        "lemma": "look up",
+        "language": "en",
+        "found": [],
+        "match": false,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-8",
+        "source": "They might turn down the offer.",
+        "spans": [
+          [
+            11,
+            20
+          ]
+        ],
+        "lemma": "turn down",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "turn down",
+            "spans": [
+              [
+                11,
+                20
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-9",
+        "source": "She turned it down.",
+        "spans": [
+          [
+            4,
+            10
+          ],
+          [
+            14,
+            18
+          ]
+        ],
+        "lemma": "turn down",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "turn down",
+            "spans": [
+              [
+                4,
+                10
+              ],
+              [
+                14,
+                18
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-10",
+        "source": "We will not give up today.",
+        "spans": [
+          [
+            12,
+            19
+          ]
+        ],
+        "lemma": "give up",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "give up",
+            "spans": [
+              [
+                12,
+                19
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-11",
+        "source": "Do not put off the work.",
+        "spans": [
+          [
+            7,
+            14
+          ]
+        ],
+        "lemma": "put off",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "put off",
+            "spans": [
+              [
+                7,
+                14
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-12",
+        "source": "They put the quarterly meeting off until Friday.",
+        "spans": [
+          [
+            5,
+            8
+          ],
+          [
+            31,
+            34
+          ]
+        ],
+        "lemma": "put off",
+        "language": "en",
+        "found": [],
+        "match": false,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-13",
+        "source": "Don't bring it up after lunch.",
+        "spans": [
+          [
+            6,
+            11
+          ],
+          [
+            15,
+            17
+          ]
+        ],
+        "lemma": "bring up",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "bring up",
+            "spans": [
+              [
+                6,
+                11
+              ],
+              [
+                15,
+                17
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-14",
+        "source": "Can they carry out the plan?",
+        "spans": [
+          [
+            9,
+            18
+          ]
+        ],
+        "lemma": "carry out",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "carry out",
+            "spans": [
+              [
+                9,
+                18
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-15",
+        "source": "Can you pick them up?",
+        "spans": [
+          [
+            8,
+            12
+          ],
+          [
+            18,
+            20
+          ]
+        ],
+        "lemma": "pick up",
+        "language": "en",
+        "found": [
+          {
+            "lemma": "pick up",
+            "spans": [
+              [
+                8,
+                12
+              ],
+              [
+                18,
+                20
+              ]
+            ]
+          }
+        ],
+        "match": true,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-16",
+        "source": "Please set aside an hour for reading.",
+        "spans": [
+          [
+            7,
+            16
+          ]
+        ],
+        "lemma": "set aside",
+        "language": "en",
+        "found": [],
+        "match": false,
+        "givenSpansAligned": true
+      },
+      {
+        "id": "phrase-17",
+        "source": "The figure out front is a stone lion.",
+        "spans": [],
+        "lemma": null,
+        "language": "en",
+        "found": [],
+        "match": false,
+        "givenSpansAligned": null
+      },
+      {
+        "id": "phrase-18",
+        "source": "Look up at the stars.",
+        "spans": [],
+        "lemma": null,
+        "language": "en",
+        "found": [
+          {
+            "lemma": "look up",
+            "spans": [
+              [
+                0,
+                7
+              ]
+            ]
+          }
+        ],
+        "match": false,
+        "givenSpansAligned": null
+      },
+      {
+        "id": "phrase-19",
+        "source": "An extra take off the second reel helped the editor.",
+        "spans": [],
+        "lemma": null,
+        "language": "en",
+        "found": [],
+        "match": false,
+        "givenSpansAligned": null
+      },
+      {
+        "id": "phrase-20",
+        "source": "Bring up the staircase two boxes of books.",
+        "spans": [],
+        "lemma": null,
+        "language": "en",
+        "found": [
+          {
+            "lemma": "bring up",
+            "spans": [
+              [
+                0,
+                8
+              ]
+            ]
+          }
+        ],
+        "match": false,
+        "givenSpansAligned": null
+      },
+      {
+        "id": "phrase-21",
+        "source": "If you turn down the street, the shop is on your left.",
+        "spans": [],
+        "lemma": null,
+        "language": "en",
+        "found": [
+          {
+            "lemma": "turn down",
+            "spans": [
+              [
+                7,
+                16
+              ]
+            ]
+          }
+        ],
+        "match": false,
+        "givenSpansAligned": null
+      },
+      {
+        "id": "phrase-22",
+        "source": "The note you take off the notice board belongs to Jo.",
+        "spans": [],
+        "lemma": null,
+        "language": "en",
+        "found": [
+          {
+            "lemma": "take off",
+            "spans": [
+              [
+                13,
+                21
+              ]
+            ]
+          }
+        ],
+        "match": false,
+        "givenSpansAligned": null
+      },
+      {
+        "id": "phrase-23",
+        "source": "They look, up near the roof, for birds.",
+        "spans": [],
+        "lemma": null,
+        "language": "en",
+        "found": [],
+        "match": false,
+        "givenSpansAligned": null
+      },
+      {
+        "id": "phrase-24",
+        "source": "He did not give anything to the worker up the ladder.",
+        "spans": [],
+        "lemma": null,
+        "language": "en",
+        "found": [],
+        "match": false,
+        "givenSpansAligned": null
+      }
+    ]
+  }
+}
